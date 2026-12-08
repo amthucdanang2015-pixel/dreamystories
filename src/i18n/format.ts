@@ -26,3 +26,20 @@ export function formatSpeed(multiplier: number): string {
     return `${multiplier}×`;
   }
 }
+
+/** Storage size: 2_350_000 → "2.4 MB" (vi: "2,4 MB"). */
+export function formatBytes(bytes: number): string {
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let v = Math.max(0, bytes);
+  let u = 0;
+  while (v >= 1000 && u < units.length - 1) {
+    v /= 1000;
+    u++;
+  }
+  const digits = u >= 2 && v < 100 ? 1 : 0;
+  try {
+    return `${new Intl.NumberFormat(formattingLocale(), { maximumFractionDigits: digits }).format(v)} ${units[u]}`;
+  } catch {
+    return `${v.toFixed(digits)} ${units[u]}`;
+  }
+}

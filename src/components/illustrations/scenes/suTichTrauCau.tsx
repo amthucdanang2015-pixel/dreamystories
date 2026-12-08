@@ -23,6 +23,7 @@ import {
   gurl,
   rng,
 } from '../kit';
+import { M, both, bob, breathe, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -323,13 +324,31 @@ const pages = [
         <Areca key={px} x={px} y={170 + (i % 2) * 6} h={148 + (i % 3) * 10} lean={(i % 2 ? -1 : 1) * 4} nuts={i % 2 === 0} />
       ))}
       <Rays c={c} xs={[60, 160, 240]} color={c.p.glow} opacity={0.14} />
-      <Figure x={66} y={212} s={0.95} {...NEIGH_A} pose="wave" />
-      <Figure x={100} y={208} s={0.92} {...NEIGH_B} pose="out" />
-      <Puzzle x={66} y={140} color={c.p.ink} />
-      <Puzzle x={104} y={130} color={c.p.ink} />
-      <Figure x={200} y={212} s={1.08} {...TAN} pose="down" />
-      <Figure x={230} y={210} s={1.08} {...LANG} pose="down" />
-      <Bird x={240} y={60} s={0.7} color={c.p.groundDeep} />
+      {/* The neighbours wave and shrug, puzzled; their question marks wobble. */}
+      <M a={sway(3, 2)} o={[66, 212]}>
+        <Figure x={66} y={212} s={0.95} {...NEIGH_A} pose="wave" />
+      </M>
+      <M a={track([0, 0.3, 0.45, 0.6, 1], { y: [0, 0, -2, 0, 0], r: [0, 0, -3, 0, 0] })} o={[100, 208]}>
+        <Figure x={100} y={208} s={0.92} {...NEIGH_B} pose="out" />
+      </M>
+      <M a={sway(10, 1)} o={[66, 140]}>
+        <Puzzle x={66} y={140} color={c.p.ink} />
+      </M>
+      <M a={sway(10, 1, 0.5)} o={[104, 130]}>
+        <Puzzle x={104} y={130} color={c.p.ink} />
+      </M>
+      {/* The look-alike brothers stroll side by side, in step. */}
+      <M a={drift(10)} o={[215, 212]}>
+        <M a={both(bob(1.2, 4), sway(1.5, 4))} o={[200, 212]}>
+          <Figure x={200} y={212} s={1.08} {...TAN} pose="down" />
+        </M>
+        <M a={both(bob(1.2, 4), sway(1.5, 4))} o={[230, 210]}>
+          <Figure x={230} y={210} s={1.08} {...LANG} pose="down" />
+        </M>
+      </M>
+      <M a={both(drift(16, -4), bob(1.5, 3))}>
+        <Bird x={240} y={60} s={0.7} color={c.p.groundDeep} />
+      </M>
       <Grass c={c} y={200} seed={5} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -344,18 +363,31 @@ const pages = [
       <Areca x={262} y={168} h={140} lean={5} nuts={false} />
       <Rect x={0} y={164} width={c.W} height={78} fill={c.p.ground} />
       <StiltHouse x={156} y={170} s={1.7} wood={WOOD} roof="#7A6A44" dark={WOOD_DARK} />
+      {/* Wedding bunting flutters on its string. */}
       {[110, 132, 180, 202].map((bx, i) => (
-        <Path key={bx} d={`M${bx},${116 + (i % 2) * 2} l5,0 l-2.5,10 Z`} fill={i % 2 ? GOLD : RED} />
+        <M key={bx} a={sway(8, 2, i * 0.15)} o={[bx + 2.5, 116 + (i % 2) * 2]}>
+          <Path d={`M${bx},${116 + (i % 2) * 2} l5,0 l-2.5,10 Z`} fill={i % 2 ? GOLD : RED} />
+        </M>
       ))}
       <Path d="M100,116 Q156,124 212,116" stroke={RED_DEEP} strokeWidth={1} fill="none" />
       <Rect x={60} y={196} width={190} height={16} rx={4} fill="#C9B47A" opacity={0.7} />
       <RedTray x={84} y={200} s={0.75} />
       <Glow c={c} name="couple" cx={162} cy={170} r={58} color={c.p.glow} opacity={0.6} />
-      <Figure x={148} y={214} s={1.1} {...TAN} pose="hold" />
-      <Sash x={148} y={214} s={1.1} />
-      <Figure x={178} y={214} s={1.04} {...WIFE} pose="hold" flip />
-      <Figure x={224} y={210} s={0.85} {...NEIGH_A} pose="wave" flip />
-      <Figure x={322} y={212} s={1.02} {...LANG} pose="down" flip />
+      {/* The couple lean shyly toward each other; a neighbour bounces and waves. */}
+      <M a={track([0, 0.2, 0.45, 0.7, 1], { r: [0, 0, 3, 3, 0] })} o={[148, 214]}>
+        <Figure x={148} y={214} s={1.1} {...TAN} pose="hold" />
+        <Sash x={148} y={214} s={1.1} />
+      </M>
+      <M a={track([0, 0.2, 0.45, 0.7, 1], { r: [0, 0, -3, -3, 0] })} o={[178, 214]}>
+        <Figure x={178} y={214} s={1.04} {...WIFE} pose="hold" flip />
+      </M>
+      <M a={both(hops(3, [[0.1, 0.3], [0.55, 0.75]]), sway(3, 2))} o={[224, 210]}>
+        <Figure x={224} y={210} s={0.85} {...NEIGH_A} pose="wave" flip />
+      </M>
+      {/* Lang, a little apart, sighs quietly. */}
+      <M a={both(breathe(0.025, 1), track([0, 0.4, 0.7, 1], { r: [0, -2, -2, 0] }))} o={[322, 212]}>
+        <Figure x={322} y={212} s={1.02} {...LANG} pose="down" flip />
+      </M>
       <Grass c={c} y={204} seed={7} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -374,11 +406,25 @@ const pages = [
       {[154, 162, 170].map((ry, i) => (
         <Path key={ry} d={`M${143 + i * 4},${ry} l8,0`} stroke={WOOD_DARK} strokeWidth={1.4} />
       ))}
-      <Figure x={166} y={210} s={0.98} {...TAN} pose="out" />
-      <Figure x={196} y={214} s={1.04} {...WIFE} pose="out" />
-      <Figure x={236} y={214} s={1.08} {...LANG} pose="down" flip />
-      <Path d="M160,138 l-2,-6 M166,136 l0,-7 M172,138 l2,-6" stroke={c.p.accent} strokeWidth={1.4} strokeLinecap="round" />
-      <Bird x={268} y={70} s={0.7} color={c.p.groundDeep} wing="down" />
+      {/* Tân jolts in surprise as he sees his wife greet the wrong brother. */}
+      <M a={hops(3, [[0.4, 0.55]], 0.06)} o={[166, 210]}>
+        <Figure x={166} y={210} s={0.98} {...TAN} pose="out" />
+      </M>
+      {/* The wife hurries up to greet Lang with open arms. */}
+      <M a={both(track([0, 0.1, 0.4, 0.75, 1], { x: [0, 0, 6, 6, 0], r: [0, 0, 4, 4, 0] }), hops(1.5, [[0.12, 0.22], [0.25, 0.35]], 0))} o={[196, 214]}>
+        <Figure x={196} y={214} s={1.04} {...WIFE} pose="out" />
+      </M>
+      {/* Lang leans back, shy and unsure. */}
+      <M a={track([0, 0.3, 0.5, 0.75, 1], { r: [0, 0, 3, 3, 0] })} o={[236, 214]}>
+        <Figure x={236} y={214} s={1.08} {...LANG} pose="down" flip />
+      </M>
+      {/* The surprise marks pop above Tân's head as he jumps. */}
+      <M a={track([0, 0.38, 0.5, 0.8, 1], { y: [0, 0, -3, 0, 0], s: [1, 0.7, 1.15, 1, 1] })} o={[166, 136]}>
+        <Path d="M160,138 l-2,-6 M166,136 l0,-7 M172,138 l2,-6" stroke={c.p.accent} strokeWidth={1.4} strokeLinecap="round" />
+      </M>
+      <M a={both(drift(-14, -4), bob(1.5, 3))}>
+        <Bird x={268} y={70} s={0.7} color={c.p.groundDeep} wing="down" />
+      </M>
       <Grass c={c} y={204} seed={13} color={c.p.groundDeep} count={8} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -398,13 +444,18 @@ const pages = [
       <Areca x={318} y={206} h={180} lean={-6} />
       <Glow c={c} name="stone" cx={186} cy={196} r={70} color={c.p.glow} opacity={0.95} />
       <WhiteStone x={186} y={218} s={1.3} />
-      <G opacity={0.5}>
-        <Figure x={186} y={216} s={1.05} {...LANG} pose="hold" sitting flip />
-      </G>
-      <Sparkle x={168} y={150} r={3.4} color="#FFFFFF" />
-      <Sparkle x={206} y={140} r={2.6} color="#FFFFFF" />
-      <Sparkle x={196} y={120} r={2} color="#FFFFFF" />
-      <Sparkle x={160} y={176} r={2} color="#FFFFFF" />
+      {/* Lang's fading figure settles softly into the stone, then glimmers back. */}
+      <M a={track([0, 0.15, 0.6, 0.75, 1], { y: [0, 0, 4, 4, 0], sy: [1, 1, 0.9, 0.9, 1], o: [1, 1, 0.15, 0.15, 1] })} o={[186, 216]}>
+        <G opacity={0.5}>
+          <Figure x={186} y={216} s={1.05} {...LANG} pose="hold" sitting flip />
+        </G>
+      </M>
+      {/* The sparkles twinkle and rise around him. */}
+      {[[168, 150, 3.4], [206, 140, 2.6], [196, 120, 2], [160, 176, 2]].map(([sx, sy, sr], i) => (
+        <M key={i} a={both(flicker(0.25, 2, i * 0.2), bob(2, 1, i * 0.25))} o={[sx, sy]}>
+          <Sparkle x={sx} y={sy} r={sr} color="#FFFFFF" />
+        </M>
+      ))}
       <Grass c={c} y={204} seed={17} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -418,10 +469,15 @@ const pages = [
       <Stream c={c} y={128} h={60} seed={23} />
       <Path d="M-20,250 L-20,196 Q140,182 260,190 Q320,194 380,186 L380,250 Z" fill={c.p.ground} />
       <Glow c={c} name="rise" cx={200} cy={110} r={110} color={c.p.glow} opacity={0.95} />
-      <Areca x={202} y={214} h={190} lean={2} unfurl={0.85} />
-      <G opacity={0.4}>
-        <Figure x={204} y={214} s={1.1} {...TAN} pose="up" />
-      </G>
+      {/* The new palm sways gently while Tân's faint figure rises up into it. */}
+      <M a={sway(1.2, 1)} o={[202, 214]}>
+        <Areca x={202} y={214} h={190} lean={2} unfurl={0.85} />
+      </M>
+      <M a={track([0, 0.15, 0.7, 0.8, 0.81, 1], { y: [0, 0, -22, -26, 0, 0], sy: [1, 1, 1.08, 1.08, 1, 1], o: [1, 1, 0.4, 0, 0, 1] })} o={[204, 214]}>
+        <G opacity={0.4}>
+          <Figure x={204} y={214} s={1.1} {...TAN} pose="up" />
+        </G>
+      </M>
       <WhiteStone x={164} y={218} s={1.3} />
       {[
         [182, 160, 3.4],
@@ -430,9 +486,13 @@ const pages = [
         [216, 70, 3],
         [178, 50, 2],
       ].map(([sx, sy, sr], i) => (
-        <Sparkle key={i} x={sx} y={sy} r={sr} color="#FFFFFF" />
+        <M key={i} a={both(flicker(0.3, 1, i * 0.2), bob(3, 1, i * 0.2))} o={[sx, sy]}>
+          <Sparkle x={sx} y={sy} r={sr} color="#FFFFFF" />
+        </M>
       ))}
-      <Bird x={290} y={60} s={0.7} color={c.p.groundDeep} />
+      <M a={both(drift(14, -4), bob(1.5, 3))}>
+        <Bird x={290} y={60} s={0.7} color={c.p.groundDeep} />
+      </M>
       <Grass c={c} y={204} seed={19} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -450,14 +510,24 @@ const pages = [
       <Areca x={180} y={214} h={196} lean={0} />
       <BetelVine x={180} y={214} h={160} turns={4} w={6} progress={0.65} />
       <WhiteStone x={146} y={218} s={1.2} />
-      <G opacity={0.45}>
-        <Figure x={196} y={214} s={1.05} {...WIFE} pose="out" flip />
-      </G>
-      <HeartLeaf x={214} y={150} s={0.9} rot={30} color={BETEL_LIGHT} />
-      <HeartLeaf x={226} y={130} s={0.7} rot={-20} color={BETEL} />
-      <Sparkle x={210} y={170} r={3} color="#FFFFFF" />
-      <Sparkle x={156} y={120} r={2.6} color="#FFFFFF" />
-      <Sparkle x={200} y={96} r={2.2} color="#FFFFFF" />
+      {/* The wife reaches for the palm and melts into the vine, then glimmers back. */}
+      <M a={track([0, 0.1, 0.55, 0.7, 1], { x: [0, 0, -8, -8, 0], r: [0, 0, -4, -4, 0], o: [1, 1, 0.2, 0.2, 1] })} o={[196, 214]}>
+        <G opacity={0.45}>
+          <Figure x={196} y={214} s={1.05} {...WIFE} pose="out" flip />
+        </G>
+      </M>
+      {/* Two new heart leaves flutter toward the trunk. */}
+      <M a={both(sway(10, 1), drift(-4, 2))} o={[214, 150]}>
+        <HeartLeaf x={214} y={150} s={0.9} rot={30} color={BETEL_LIGHT} />
+      </M>
+      <M a={both(sway(-10, 1, 0.2), drift(-5, 3))} o={[226, 130]}>
+        <HeartLeaf x={226} y={130} s={0.7} rot={-20} color={BETEL} />
+      </M>
+      {[[210, 170, 3], [156, 120, 2.6], [200, 96, 2.2]].map(([sx, sy, sr], i) => (
+        <M key={i} a={flicker(0.25, 2, i * 0.3)}>
+          <Sparkle x={sx} y={sy} r={sr} color="#FFFFFF" />
+        </M>
+      ))}
       <Grass c={c} y={204} seed={26} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -473,14 +543,32 @@ const pages = [
       <Areca x={96} y={212} h={200} lean={-3} />
       <BetelVine x={96} y={212} h={170} turns={4.5} w={6} />
       <WhiteStone x={66} y={216} s={1.2} />
-      <Parasol x={292} y={210} h={84} />
-      <Figure x={266} y={210} s={0.98} {...ATTEND} pose="down" flip />
-      <Figure x={296} y={212} s={0.98} {...ATTEND} pose="hold" flip />
-      <Figure x={206} y={214} s={1.12} {...KING} pose="hold" flip />
-      <Glow c={c} name="red" cx={194} cy={182} r={30} color="#E8564A" opacity={0.85} />
-      <Quid x={195} y={182} s={1.1} />
-      <Sparkle x={182} y={166} r={2.4} color="#FFE2D8" />
-      <Sparkle x={208} y={170} r={2} color="#FFE2D8" />
+      {/* The royal parasol bobs as the attendant holds it; the other attendant bows. */}
+      <M a={sway(2, 1)} o={[292, 210]}>
+        <Parasol x={292} y={210} h={84} />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.65, 0.85, 1], { r: [0, 0, -6, -6, 0, 0] })} o={[266, 210]}>
+        <Figure x={266} y={210} s={0.98} {...ATTEND} pose="down" flip />
+      </M>
+      <M a={bob(0.8, 1)} o={[296, 212]}>
+        <Figure x={296} y={212} s={0.98} {...ATTEND} pose="hold" flip />
+      </M>
+      {/* The king nods kindly over the quid; it glows warm red as he folds it. */}
+      <M a={track([0, 0.25, 0.45, 0.65, 1], { r: [0, 0, -3, 0, 0] })} o={[206, 214]}>
+        <Figure x={206} y={214} s={1.12} {...KING} pose="hold" flip />
+      </M>
+      <M a={flicker(0.55, 1)}>
+        <Glow c={c} name="red" cx={194} cy={182} r={30} color="#E8564A" opacity={0.85} />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, 0, -12, 8, 0, 0], s: [1, 1, 0.92, 1.06, 1, 1] })} o={[195, 182]}>
+        <Quid x={195} y={182} s={1.1} />
+      </M>
+      <M a={flicker(0.2, 2)}>
+        <Sparkle x={182} y={166} r={2.4} color="#FFE2D8" />
+      </M>
+      <M a={flicker(0.2, 2, 0.5)}>
+        <Sparkle x={208} y={170} r={2} color="#FFE2D8" />
+      </M>
       <Grass c={c} y={200} seed={29} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -513,14 +601,29 @@ const pages = [
       <Rect x={146} y={186} width={68} height={8} rx={2} fill={RED_DEEP} />
       <Rect x={152} y={194} width={5} height={18} fill={RED_DEEP} />
       <Rect x={203} y={194} width={5} height={18} fill={RED_DEEP} />
-      <Glow c={c} name="tray" cx={180} cy={176} r={44} color={c.p.glow} opacity={0.8} />
+      <M a={flicker(0.6, 1)}>
+        <Glow c={c} name="tray" cx={180} cy={176} r={44} color={c.p.glow} opacity={0.8} />
+      </M>
       <RedTray x={180} y={180} s={1.25} />
-      <Figure x={66} y={214} s={1} {...ELDER_M} pose="down" />
-      <Figure x={112} y={214} s={1.08} {...GROOM} pose="out" />
-      <Figure x={248} y={214} s={1.06} {...BRIDE} pose="out" flip />
-      <Figure x={294} y={214} s={1.02} {...ELDER_F} pose="down" flip />
-      <Sparkle x={160} y={150} r={2.6} color="#FFFFFF" />
-      <Sparkle x={204} y={146} r={2} color="#FFFFFF" />
+      {/* The families smile and nod; groom and bride lean in to offer the tray. */}
+      <M a={track([0, 0.5, 0.65, 0.8, 1], { r: [0, 0, 3, 0, 0] })} o={[66, 214]}>
+        <Figure x={66} y={214} s={1} {...ELDER_M} pose="down" />
+      </M>
+      <M a={track([0, 0.15, 0.4, 0.7, 0.9, 1], { x: [0, 0, 4, 4, 0, 0], r: [0, 0, 4, 4, 0, 0] })} o={[112, 214]}>
+        <Figure x={112} y={214} s={1.08} {...GROOM} pose="out" />
+      </M>
+      <M a={track([0, 0.15, 0.4, 0.7, 0.9, 1], { x: [0, 0, -4, -4, 0, 0], r: [0, 0, -4, -4, 0, 0] })} o={[248, 214]}>
+        <Figure x={248} y={214} s={1.06} {...BRIDE} pose="out" flip />
+      </M>
+      <M a={track([0, 0.55, 0.7, 0.85, 1], { r: [0, 0, -3, 0, 0] })} o={[294, 214]}>
+        <Figure x={294} y={214} s={1.02} {...ELDER_F} pose="down" flip />
+      </M>
+      <M a={flicker(0.25, 2)}>
+        <Sparkle x={160} y={150} r={2.6} color="#FFFFFF" />
+      </M>
+      <M a={flicker(0.25, 2, 0.5)}>
+        <Sparkle x={204} y={146} r={2} color="#FFFFFF" />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),

@@ -1,11 +1,10 @@
 // ============================================================
-// Legal — in-app summary of Terms / Privacy.
-// DRAFT: replace with the final documents (or link out via
-// LEGAL_URLS in src/constants/iap.ts) before release.
+// Legal — in-app summary of Terms / Privacy, with a link to the
+// full document (LEGAL_URLS in src/constants/iap.ts).
 // ============================================================
 
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
@@ -14,6 +13,8 @@ import { BorderRadius, Layout, Palette, Spacing, Typography } from '../src/const
 import { createThemedStyles, useTheme } from '../src/theme';
 import { IconButton, PaperBackdrop } from '../src/components/ui';
 import { useResponsiveLayout } from '../src/hooks/useResponsiveLayout';
+import { useParentalGate } from '../src/components/payment/ParentalGate';
+import { LEGAL_URLS } from '../src/constants/iap';
 
 const DOCS = {
   terms: {
@@ -39,7 +40,9 @@ const DOCS = {
 
 export default function LegalScreen() {
   const { doc } = useLocalSearchParams<{ doc?: string }>();
-  const content = DOCS[doc === 'privacy' ? 'privacy' : 'terms'];
+  const kind = doc === 'privacy' ? 'privacy' : 'terms';
+  const content = DOCS[kind];
+  const { guard, gate } = useParentalGate();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -64,6 +67,15 @@ export default function LegalScreen() {
         </Text>
         <View style={styles.draft}>
           <Text style={styles.draftText}>{t('legal.draft')}</Text>
+          <Pressable
+            onPress={() =>
+              guard(() => Linking.openURL(LEGAL_URLS[kind]).catch(() => {}), t('parentalGate.reasonWebPage'))
+            }
+            accessibilityRole="link"
+            hitSlop={8}
+          >
+            <Text style={styles.fullLink}>{t(kind === 'privacy' ? 'legal.openFullPrivacy' : 'legal.openFullTerms')}</Text>
+          </Pressable>
         </View>
         {content.sections.map(([heading, text]) => (
           <View key={heading} style={styles.section}>
@@ -72,6 +84,7 @@ export default function LegalScreen() {
           </View>
         ))}
       </ScrollView>
+      {gate}
     </View>
   );
 }
@@ -91,6 +104,13 @@ const useStyles = createThemedStyles((t) => ({
     backgroundColor: t.colors.surfaceSunken,
   },
   draftText: { fontSize: Typography.sm, color: t.colors.textSecondary, lineHeight: 19 },
+  fullLink: {
+    marginTop: Spacing.sm,
+    fontSize: Typography.sm,
+    fontWeight: '600',
+    color: t.colors.textAccent,
+    textDecorationLine: 'underline',
+  },
   section: { marginTop: Spacing.lg, gap: 6 },
   text: { ...t.type.body },
 }));

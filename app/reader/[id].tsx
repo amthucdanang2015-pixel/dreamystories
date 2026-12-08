@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useCallback, useState } from 'react';
-import { View, Text, StyleSheet, FlatList, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Animated, Easing } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,10 +12,9 @@ import {
   Palette,
   getReaderTheme,
   ReaderThemes,
-  PremiumColors,
 } from '../../src/constants/theme';
-import { Button, IconButton, MoonMark } from '../../src/components/ui';
-import { getStoryById } from '../../src/data/stories';
+import { Button, IconButton, MoonMark, BrandMark } from '../../src/components/ui';
+import { useStoryById } from '../../src/hooks/useFreeStories';
 import { usePlaybackStore } from '../../src/store/playbackStore';
 import { usePreferencesStore } from '../../src/store/preferencesStore';
 import { useProgressStore } from '../../src/store/progressStore';
@@ -24,6 +23,8 @@ import { canAccessStory } from '../../src/constants/entitlements';
 import { paywallHref } from '../../src/hooks/usePremiumGate';
 import { usePlaybackKeepAwake } from '../../src/hooks/usePlaybackKeepAwake';
 import { ONLINE_AUDIO_ERROR, playbackController } from '../../src/services/playbackController';
+import { playableSentences } from '../../src/services/downloads/playback';
+import { isStoryOffline } from '../../src/store/downloadsStore';
 import { soundEffectService } from '../../src/services/soundEffectService';
 import { speechService } from '../../src/services/speechService';
 import { narrationAudioService } from '../../src/services/narrationAudioService';
@@ -31,7 +32,6 @@ import { HorizontalReader } from '../../src/components/reader/HorizontalReader';
 import { VerticalReader } from '../../src/components/reader/VerticalReader';
 import { ReaderControls } from '../../src/components/reader/ReaderControls';
 import { WordModal } from '../../src/components/reader/WordModal';
-import { ReaderShadow } from '../../src/components/reader/readerShadow';
 import { WordDefinition } from '../../src/data/vocabulary';
 import { useResponsiveLayout } from '../../src/hooks/useResponsiveLayout';
 import { readerColumn } from '../../src/utils/responsiveLayout';
@@ -74,6 +74,8 @@ export default function ReaderScreen() {
     reset,
   } = usePlaybackStore();
 
+  // Free stories resolve once the Cloudinary catalogue (or its cached copy) is in.
+  const { story: resolvedStory, failed: storyFailed, retry: retryCatalog } = useStoryById(id);
   const prefs = usePreferencesStore((s) => s.prefs);
   const { saveProgress, markCompleted } = useProgressStore();
   const isPremiumUser = useSubscriptionStore((s) => s.entitlement.isPremium);
@@ -84,8 +86,8 @@ export default function ReaderScreen() {
   const [sleepTimerEnded, setSleepTimerEnded] = useState(false);
   /** Online stories only: why narration could not be played (shown with Retry). */
   const [onlineError, setOnlineError] = useState<'notConfigured' | 'playbackFailed' | null>(null);
+  const completionFloat = useRef(new Animated.Value(0)).current;
 
-  const flatListRef = useRef<FlatList>(null);
   const isNarratingRef = useRef(false);
   const shouldAutoPlayRef = useRef(false);
   /** Bumped on every stop so pending auto page-turns from old narration are dropped. */
@@ -95,6 +97,20 @@ export default function ReaderScreen() {
 
   // Keep the screen on only while the story is being read aloud on this screen.
   usePlaybackKeepAwake(status);
+
+  useEffect(() => {
+    if (status !== 'finished') {
+      completionFloat.stopAnimation();
+      completionFloat.setValue(0);
+      return;
+    }
+    const animation = Animated.loop(Animated.sequence([
+      Animated.timing(completionFloat, { toValue: 1, duration: 1350, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+      Animated.timing(completionFloat, { toValue: 0, duration: 1350, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+    ]));
+    animation.start();
+    return () => animation.stop();
+  }, [status, completionFloat]);
 
   // Pick the narration voices before the first sentence is read.
   useEffect(() => {
@@ -117,8 +133,9 @@ export default function ReaderScreen() {
 
   // Load story if not already loaded, respecting pageParam if provided
   useEffect(() => {
-    const found = id ? getStoryById(id) : undefined;
-    if (found && !canAccessStory(found.id, isPremiumUser)) {
+    const found = resolvedStory;
+    // A fully downloaded premium story stays open after Premium ends.
+    if (found && !canAccessStory(found.id, isPremiumUser, isStoryOffline(found))) {
       // Premium gate for deep links / direct routes: never open a locked story.
       router.replace(paywallHref('premium_story', found.id));
       return;
@@ -132,7 +149,7 @@ export default function ReaderScreen() {
       }
       setViFirstPhase('vi');
     }
-  }, [id, pageParam]);
+  }, [id, pageParam, resolvedStory?.id]);
 
   // Save progress when page changes or story finishes
   useEffect(() => {
@@ -234,11 +251,11 @@ export default function ReaderScreen() {
   const startNarration = useCallback(async (opts?: { fromStart?: boolean }) => {
     if (!story || isNarratingRef.current) return;
 
-    // Online story without a usable HOST_ONLINE: say so instead of narrating.
+    // Online story with missing narration URLs: say so instead of narrating.
     // The text stays readable; bundled stories never take this path.
-    if (story.online && !story.online.audioReady) {
+    if (story.online && !story.online.audioReady && !story.online.ttsForMissing) {
       console.warn(
-        `[online] narration unavailable (${story.online.hostProblem}): add audioUrl entries to the story JSON or set HOST_ONLINE in src/constants/onlineStories.ts`
+        `[online] narration unavailable (${story.online.hostProblem}): every sentence needs an audioUrl in both languages in the free-story catalogue (docs/FREE_STORIES.md)`
       );
       shouldAutoPlayRef.current = false;
       setOnlineError('notConfigured');
@@ -287,12 +304,14 @@ export default function ReaderScreen() {
       {
         storyId: story.id,
         pageIndex: currentPageIndex,
-        sentences: page.sentences,
+        // Downloaded clips play from the device; others stream when allowed.
+        sentences: playableSentences(story, page.sentences, isPremiumUser),
         language: effectiveLang,
         readingMode,
         speed,
         startAt: resume,
         remoteAudio: !!story.online,
+        speechForMissing: !!story.online?.ttsForMissing,
       },
       {
         onSentenceStart: (sentenceIndex, phase) => {
@@ -332,7 +351,7 @@ export default function ReaderScreen() {
         },
       }
     );
-  }, [story, currentPageIndex, readingMode, viFirstPhase, language, speed, autoTurnPage, pageSoundEnabled]);
+  }, [story, currentPageIndex, readingMode, viFirstPhase, language, speed, autoTurnPage, pageSoundEnabled, isPremiumUser]);
 
   // Auto-start narration when page changes (if shouldAutoPlay is true)
   useEffect(() => {
@@ -488,7 +507,7 @@ export default function ReaderScreen() {
       if (!story) return;
       const page = story.pages[currentPageIndex];
       if (!page || !page.sentences[sentenceIndex]) return;
-      if (story.online && !story.online.audioReady) {
+      if (story.online && !story.online.audioReady && !story.online.ttsForMissing) {
         setOnlineError('notConfigured');
         return;
       }
@@ -505,12 +524,13 @@ export default function ReaderScreen() {
         {
           storyId: story.id,
           pageIndex: currentPageIndex,
-          sentences: [sentence],
+          sentences: playableSentences(story, [sentence], isPremiumUser),
           sentenceIndexBase: sentenceIndex,
           language: phase,
           readingMode: phase === 'vi' ? 'single_vi' : 'single_en',
           speed,
           remoteAudio: !!story.online,
+          speechForMissing: !!story.online?.ttsForMissing,
         },
         {
           onSentenceStart: () => { },
@@ -523,7 +543,7 @@ export default function ReaderScreen() {
         }
       );
     },
-    [story, currentPageIndex, speed, stopNarration]
+    [story, currentPageIndex, speed, stopNarration, isPremiumUser]
   );
 
   const handleOpenSettings = useCallback(() => {
@@ -574,7 +594,12 @@ export default function ReaderScreen() {
     return (
       <View style={[styles.loading, { backgroundColor: t.background }]}>
         <MoonMark size={48} color={t.highlightBar} halo={t.highlightBg} />
-        <Text style={[styles.loadingText, { color: t.textMuted }]}>{tr('reader.opening')}</Text>
+        <Text style={[styles.loadingText, { color: t.textMuted }]}>
+          {storyFailed ? tr('storyDetail.loadErrorMessage') : tr('reader.opening')}
+        </Text>
+        {storyFailed ? (
+          <Button label={tr('online.retry')} variant="secondary" onPress={retryCatalog} />
+        ) : null}
       </View>
     );
   }
@@ -676,7 +701,6 @@ export default function ReaderScreen() {
       <View style={styles.readerArea}>
         {layout === 'horizontal' ? (
           <HorizontalReader
-            ref={flatListRef}
             pages={story.pages}
             currentPageIndex={currentPageIndex}
             activeSentenceIndex={currentSentenceIndex}
@@ -727,15 +751,17 @@ export default function ReaderScreen() {
       {/* Finished */}
       {status === 'finished' && (
         <ScrollView
-          style={[styles.finishedOverlay, { backgroundColor: t.scrim }]}
+          style={[styles.finishedOverlay, { backgroundColor: Palette.charcoal }]}
           contentContainerStyle={[
             styles.finishedContent,
             { paddingTop: insets.top + Spacing.lg, paddingBottom: insets.bottom + Spacing.lg },
           ]}
           bounces={false}
         >
-          <View style={[styles.finishedCard, regular && styles.finishedCardRegular, { backgroundColor: t.name === 'paper' ? Palette.night : t.surface }]}>
-            <MoonMark size={64} color={Palette.moonGlow} halo="rgba(243,227,181,0.12)" />
+          <View style={[styles.finishedContentInner, { maxWidth: regular ? 560 : 440 }]}>
+            <Animated.View style={{ transform: [{ translateY: completionFloat.interpolate({ inputRange: [0, 1], outputRange: [0, -9] }) }, { scale: completionFloat.interpolate({ inputRange: [0, 1], outputRange: [1, 1.035] }) }] }}>
+              <BrandMark size={148} surface="night" />
+            </Animated.View>
             <Text style={styles.finishedTitle} accessibilityRole="header">
               {tr('reader.theEnd')}
             </Text>
@@ -823,28 +849,19 @@ const styles = StyleSheet.create({
   },
   onlineBannerText: { flex: 1, fontSize: Typography.xs, fontWeight: '600', paddingVertical: 6 },
   readerArea: { flex: 1 },
-  finishedOverlay: { ...StyleSheet.absoluteFill, zIndex: 100 },
-  // Scrolls when the card is taller than the screen (small phones, large text),
-  // so "Close the book" is always reachable.
+  finishedOverlay: { ...StyleSheet.absoluteFill, zIndex: 100, elevation: 100 },
+  // Scrolls on compact screens so every completion action stays reachable.
   finishedContent: {
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.lg,
   },
-  finishedCard: {
+  finishedContentInner: {
     width: '100%',
-    maxWidth: 380,
     alignItems: 'center',
-    borderRadius: BorderRadius.xxl,
-    paddingVertical: Spacing.xl,
-    paddingHorizontal: Spacing.lg,
     gap: 4,
-    borderWidth: 1,
-    borderColor: PremiumColors.borderMoon,
-    ...ReaderShadow.page,
   },
-  finishedCardRegular: { maxWidth: 440, paddingVertical: Spacing.xxl, paddingHorizontal: Spacing.xl },
   finishedTitle: {
     fontFamily: Typography.serif,
     fontSize: Typography.display,
@@ -852,17 +869,17 @@ const styles = StyleSheet.create({
     color: Palette.moonGlow,
     marginTop: Spacing.sm,
   },
-  finishedVi: { fontSize: Typography.base, color: PremiumColors.moonDim, fontWeight: '600', letterSpacing: 2 },
+  finishedVi: { fontSize: Typography.base, color: '#AAB5B2', fontWeight: '600', letterSpacing: 2 },
   finishedStory: {
     fontFamily: Typography.serif,
     fontSize: Typography.md,
-    color: Palette.candle,
+    color: '#E8F0EE',
     textAlign: 'center',
     marginTop: Spacing.md,
   },
   finishedSubtitle: {
     fontSize: Typography.sm,
-    color: NIGHT_CARD_TEXT_SECONDARY,
+    color: '#AAB5B2',
     textAlign: 'center',
     marginBottom: Spacing.lg,
     marginTop: 4,

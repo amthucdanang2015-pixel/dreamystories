@@ -28,11 +28,13 @@ export interface PageNarrationContext {
   /** Resume at this sentence/phase (e.g. after Pause) instead of the page start. */
   startAt?: NarrationPosition | null;
   /**
-   * Online story: clips are streamed from HOST_ONLINE. Gives them time to
+   * Online story: clips are streamed from Cloudinary. Gives them time to
    * buffer, and reports a failed clip through onError (narration stops at
    * that sentence so Retry resumes there) instead of reading it with TTS.
    */
   remoteAudio?: boolean;
+  /** With remoteAudio: sentences without any recording are read with TTS. */
+  speechForMissing?: boolean;
 }
 
 /** Streaming clips: allow for connection setup and buffering on slow networks. */
@@ -113,6 +115,7 @@ class PlaybackController {
           report: (event, it, loc) =>
             reportNarrationEvent(event, { ...it, sentenceIndex: it.sentenceIndex + base }, loc),
           fallbackToSpeech: !remote,
+          speechForMissing: !!ctx.speechForMissing,
         },
         failure
       );

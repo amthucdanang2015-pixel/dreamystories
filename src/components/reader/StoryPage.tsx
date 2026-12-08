@@ -27,6 +27,7 @@ interface StoryPageProps {
   readerTheme: ReaderTheme;
   isLearningMode?: boolean;
   isNarrating?: boolean;
+  animateIllustration?: boolean;
   pageWidth: number;
   /** Omit (or use variant "flow") for a natural-height page. */
   pageHeight?: number;
@@ -49,6 +50,7 @@ export const StoryPageView: React.FC<StoryPageProps> = ({
   readerTheme,
   isLearningMode = false,
   isNarrating = false,
+  animateIllustration = false,
   pageWidth,
   pageHeight,
   variant = 'paged',
@@ -119,7 +121,7 @@ export const StoryPageView: React.FC<StoryPageProps> = ({
 
   const art = (w: number, h: number, style?: object) => (
     <View style={[{ width: w, height: h, backgroundColor: t.pageEdge }, styles.art, style]}>
-      <StoryIllustration pageKey={page.image} width={w} height={h} />
+      <StoryIllustration pageKey={page.image} width={w} height={h} animated={animateIllustration} />
       {/* Moonlight: the art is gently dimmed so a bright page never flashes in a dark room. */}
       {t.artDim ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: t.artDim }]} pointerEvents="none" />

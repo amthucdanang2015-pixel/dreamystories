@@ -6,7 +6,7 @@ import { SPLASH_BACKGROUND } from '../../utils/appearanceScheme';
 
 // Must match the expo-splash-screen config in app.json (image + imageWidth) so
 // the overlay's first frame is identical to the native launch screen. The
-// splash is always the Light design, whatever the device or App Appearance.
+// splash is one night design, whatever the device or App Appearance.
 const LOGO = Platform.select({
   android: { size: 192, source: require('../../../assets/images/splash-logo-android.png') },
   default: { size: 300, source: require('../../../assets/images/splash-logo.png') },
@@ -128,9 +128,9 @@ export function LaunchTransition({ isReady }: { isReady: boolean }) {
       importantForAccessibility="no-hide-descendants"
       style={[StyleSheet.absoluteFill, styles.overlay, { opacity }]}
     >
-      {/* Dark status-bar content on the light splash, as at launch (Info.plist
-          UIStatusBarStyleDarkContent); the app's own style returns on unmount. */}
-      <StatusBar style="dark" />
+      {/* Light status-bar content on the night splash, as at launch (Info.plist
+          UIStatusBarStyleLightContent); the app's own style returns on unmount. */}
+      <StatusBar style="light" />
       <Animated.View
         style={{ transform: [{ translateY: breathingY }, { scale: Animated.multiply(scale, breathingScale) }] }}
       >

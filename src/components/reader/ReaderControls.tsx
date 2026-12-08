@@ -1,7 +1,8 @@
 // ============================================================
 // ReaderControls — the narration dock under the book.
-// Status line (page + what the narrator is doing), page track,
-// then: replay page · previous · PLAY · next · language badge.
+// Phones: one slim row — previous at the left edge, next at the right,
+// and in the middle replay · play · "4 / 7" with the narration language
+// and a thin progress line.
 //
 // Tablets (columnWidth set): a floating dock as wide as the page,
 // with the track on top and one row underneath — page and narrator
@@ -13,7 +14,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet, Animated } from 'react-native';
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { BorderRadius, Spacing, Typography, ReaderTheme } from '../../constants/theme';
 import { PlaybackStatus } from '../../store/playbackStore';
 import { PageTrack } from '../ui/ProgressBar';
@@ -70,15 +71,11 @@ export const ReaderControls: React.FC<ReaderControlsProps> = ({
   const tablet = typeof columnWidth === 'number' && columnWidth > 0;
   // Larger buttons when the dock has room; narrow tablet windows keep the 48 pt phone size.
   const roomy = tablet && columnWidth! >= 640;
-  const btn = roomy ? styles.navBtnLarge : null;
+  const btn = roomy ? styles.navBtnLarge : tablet ? null : styles.navBtnCompact;
 
   const pageText = (
     <Text style={[styles.pageText, tablet && styles.pageTextLarge, { color: t.textSecondary }]}>
-      <Trans
-        i18nKey="controls.pageOf"
-        values={{ page: currentPageIndex + 1, total: totalPages }}
-        components={{ muted: <Text style={{ color: t.textMuted }} /> }}
-      />
+      {currentPageIndex + 1} / {totalPages}
     </Text>
   );
   const narrState = (
@@ -92,38 +89,40 @@ export const ReaderControls: React.FC<ReaderControlsProps> = ({
       <RotateCcw size={tablet ? 20 : 18} color={t.textSecondary} strokeWidth={2} />
     </RoundButton>
   );
-  // previous · PLAY · next — symmetric, so Play sits on the centre line.
-  const transport = (
-    <>
-      <RoundButton t={t} onPress={onPrevPage} label={tr('controls.previousPage')} disabled={atStart} style={btn}>
-        <ChevronLeft size={tablet ? 26 : 24} color={atStart ? t.disabled : t.text} strokeWidth={2} />
-      </RoundButton>
-
-      <Pressable
-        style={({ pressed }) => [
-          styles.playBtn,
-          roomy && styles.playBtnLarge,
-          { backgroundColor: t.primary },
-          pressed && styles.pressed,
-        ]}
-        onPress={isPlaying ? onPause : onPlay}
-        accessibilityRole="button"
-        accessibilityLabel={
-          isPlaying ? tr('controls.pause') : status === 'finished' ? tr('controls.readAgain') : tr('controls.play')
-        }
-      >
-        {isPlaying ? (
-          <Pause size={tablet ? 28 : 26} color={t.onPrimary} fill={t.onPrimary} />
-        ) : (
-          <Play size={tablet ? 28 : 26} color={t.onPrimary} fill={t.onPrimary} style={{ marginLeft: 3 }} />
-        )}
-      </Pressable>
-
-      <RoundButton t={t} onPress={onNextPage} label={tr('controls.nextPage')} disabled={atEnd} style={btn}>
-        <ChevronRight size={tablet ? 26 : 24} color={atEnd ? t.disabled : t.text} strokeWidth={2} />
-      </RoundButton>
-    </>
+  const prevButton = (
+    <RoundButton t={t} onPress={onPrevPage} label={tr('controls.previousPage')} disabled={atStart} style={btn}>
+      <ChevronLeft size={tablet ? 26 : 22} color={atStart ? t.disabled : t.text} strokeWidth={2} />
+    </RoundButton>
   );
+  const playButton = (
+    <Pressable
+      style={({ pressed }) => [
+        styles.playBtn,
+        roomy && styles.playBtnLarge,
+        !tablet && styles.playBtnCompact,
+        { backgroundColor: t.primary },
+        pressed && styles.pressed,
+      ]}
+      onPress={isPlaying ? onPause : onPlay}
+      accessibilityRole="button"
+      accessibilityLabel={
+        isPlaying ? tr('controls.pause') : status === 'finished' ? tr('controls.readAgain') : tr('controls.play')
+      }
+    >
+      {isPlaying ? (
+        <Pause size={tablet ? 24 : 18} color={t.onPrimary} fill={t.onPrimary} />
+      ) : (
+        <Play size={tablet ? 24 : 18} color={t.onPrimary} fill={t.onPrimary} style={{ marginLeft: 2 }} />
+      )}
+    </Pressable>
+  );
+  const nextButton = (
+    <RoundButton t={t} onPress={onNextPage} label={tr('controls.nextPage')} disabled={atEnd} style={btn}>
+      <ChevronRight size={tablet ? 26 : 22} color={atEnd ? t.disabled : t.text} strokeWidth={2} />
+    </RoundButton>
+  );
+  // Tablet transport keeps the play control between symmetric page arrows.
+  const transport = <>{prevButton}{playButton}{nextButton}</>;
   const langBadge = (
     <View
       style={[styles.langBadge, btn, { borderColor: t.border }]}
@@ -169,6 +168,9 @@ export const ReaderControls: React.FC<ReaderControlsProps> = ({
     );
   }
 
+  // Phone: one slim row. Page arrows sit at the edges (the same place a thumb
+  // turns a page); the middle holds replay · play and where you are in the book.
+  const progress = totalPages > 1 ? (currentPageIndex + 1) / totalPages : 1;
   return (
     <View
       style={[
@@ -176,22 +178,41 @@ export const ReaderControls: React.FC<ReaderControlsProps> = ({
         {
           backgroundColor: t.controlBg,
           borderColor: t.border,
-          paddingBottom: Math.max(insets.bottom, Spacing.sm) + 6,
+          paddingBottom: Math.max(insets.bottom, Spacing.sm),
         },
         t.name === 'paper' ? styles.daylift : null,
       ]}
     >
-      <View style={styles.statusRow}>
-        {pageText}
-        {narrState}
-      </View>
-
-      <PageTrack total={totalPages} current={currentPageIndex} active={t.highlightBar} inactive={t.dotInactive} />
-
       <View style={styles.controls}>
-        {replay}
-        {transport}
-        {langBadge}
+        <RoundButton t={t} onPress={onPrevPage} label={tr('controls.previousPage')} disabled={atStart} style={styles.edgeBtn}>
+          <ChevronLeft size={24} color={atStart ? t.disabled : t.text} strokeWidth={2.2} />
+        </RoundButton>
+
+        <View style={styles.center}>
+          <RoundButton t={t} onPress={onReplay} label={tr('controls.replayPage')} style={styles.ghostBtn}>
+            <RotateCcw size={17} color={t.textSecondary} strokeWidth={2.2} />
+          </RoundButton>
+          {playButton}
+          <View style={styles.pageBlock}>
+            <View style={styles.pageLine}>
+              {pageText}
+              <Text
+                style={[styles.langChip, { color: narrationLanguage === 'vi' ? t.vi : t.textSecondary, borderColor: t.border }]}
+                accessibilityLabel={tr('controls.narrationLanguage', { language: languageName })}
+                maxFontSizeMultiplier={1.3}
+              >
+                {narrationLanguage.toUpperCase()}
+              </Text>
+            </View>
+            <View style={[styles.miniTrack, { backgroundColor: t.dotInactive }]}>
+              <View style={[styles.miniFill, { width: `${progress * 100}%`, backgroundColor: t.highlightBar }]} />
+            </View>
+          </View>
+        </View>
+
+        <RoundButton t={t} onPress={onNextPage} label={tr('controls.nextPage')} disabled={atEnd} style={styles.edgeBtn}>
+          <ChevronRight size={24} color={atEnd ? t.disabled : t.text} strokeWidth={2.2} />
+        </RoundButton>
       </View>
     </View>
   );
@@ -243,9 +264,8 @@ function PulseDot({ color }: { color: string }) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: Spacing.md,
-    paddingHorizontal: Spacing.gutter,
-    gap: Spacing.sm + 4,
+    paddingTop: 6,
+    paddingHorizontal: Spacing.md,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopLeftRadius: BorderRadius.xxl,
     borderTopRightRadius: BorderRadius.xxl,
@@ -286,6 +306,7 @@ const styles = StyleSheet.create({
   },
   pageText: { fontFamily: Typography.serif, fontSize: Typography.sm, fontWeight: '700' },
   pageTextLarge: { fontSize: Typography.base },
+  compactPlayPage: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   narrState: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
   narrText: { fontSize: Typography.xs, fontWeight: '600', flexShrink: 1, textAlign: 'right' },
   narrStateLeft: { alignSelf: 'flex-start' },
@@ -295,11 +316,29 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    maxWidth: 420,
+    maxWidth: 460,
     width: '100%',
     alignSelf: 'center',
-    marginTop: 2,
   },
+  center: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  // Arrows and replay are quiet (no outline); play is the one solid control.
+  edgeBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: 0 },
+  ghostBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 0 },
+  pageBlock: { minWidth: 64, gap: 5 },
+  pageLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  langChip: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    borderWidth: 1,
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  miniTrack: { height: 3, borderRadius: 1.5, overflow: 'hidden', width: '100%' },
+  miniFill: { height: 3, borderRadius: 1.5 },
+  navBtnCompact: { width: 36, height: 36, borderRadius: 18 },
   navBtn: {
     width: 48,
     height: 48,
@@ -309,11 +348,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   navBtnLarge: { width: 54, height: 54, borderRadius: 27 },
-  playBtnLarge: { width: 76, height: 76, borderRadius: 38 },
+  playBtnLarge: { width: 60, height: 60, borderRadius: 30 },
+  playBtnCompact: { width: 40, height: 40, borderRadius: 20, shadowOpacity: 0, elevation: 0 },
   playBtn: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
+    width: 54,
+    height: 54,
+    borderRadius: 27,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',

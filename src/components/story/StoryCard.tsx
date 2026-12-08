@@ -20,6 +20,7 @@ import { ProgressBar } from '../ui/ProgressBar';
 import { MetaPill } from '../ui/MetaPill';
 import { FreeBadge, PremiumBadge } from '../payment/PremiumBadge';
 import { OnlineBadge } from './OnlineBadge';
+import { DownloadChip } from '../downloads/DownloadChip';
 import { useStoryAccess } from '../../hooks/usePremiumGate';
 import { storyAge, storyCategory, storyDuration, storyPages } from '../../i18n/storyMeta';
 
@@ -60,8 +61,8 @@ function a11yLabel(t: TFunction, story: Story, info: StoryProgressInfo, locked: 
   return [
     story.title.en,
     story.title.vi,
-    story.online ? t('online.badgeA11y') : null,
-    locked ? t('story.premiumLocked') : free && !story.online ? t('story.free') : null,
+    locked ? t('story.premiumLocked') : free ? t('story.free') : null,
+    story.online && !free ? t('online.badgeA11y') : null,
     storyCategory(t, story.category),
     storyAge(t, story.ageRange),
     storyDuration(t, story.duration),
@@ -123,14 +124,15 @@ export function BookCover({
             <Lock size={10} color={Palette.moonGlow} strokeWidth={2.6} />
           </View>
         )
-      ) : story.online && width >= 100 ? (
-        // Online stories: "needs internet" matters more than "free".
-        <View style={coverStyles.premium}>
-          <OnlineBadge />
-        </View>
       ) : !premium && width >= 100 ? (
+        // The whole free shelf streams from Cloudinary (its intro says so),
+        // so "free" is the useful mark here, not "online".
         <View style={coverStyles.premium}>
           <FreeBadge />
+        </View>
+      ) : story.online && width >= 100 ? (
+        <View style={coverStyles.premium}>
+          <OnlineBadge />
         </View>
       ) : null}
       {info?.state === 'finished' ? (
@@ -194,6 +196,8 @@ function ShelfCard({
         <Text style={shelfStyles.meta} numberOfLines={1}>
           {info.state === 'reading' ? info.label : shortMeta(t, story)}
         </Text>
+        {/* Offline narration at a glance: Download · 42% · Offline · No download. */}
+        <DownloadChip story={story} />
       </View>
     </Pressable>
   );

@@ -8,10 +8,13 @@ import { AppState, StyleSheet, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { usePreferencesStore } from '../src/store/preferencesStore';
 import { useProgressStore } from '../src/store/progressStore';
+import { useFreeStoriesStore } from '../src/store/freeStoriesStore';
 import { useSubscriptionStore } from '../src/store/subscriptionStore';
+import { refreshDownloadPlans, useDownloadsStore } from '../src/store/downloadsStore';
 import { Palette } from '../src/constants/theme';
 import { AppThemeProvider, useTheme, type AppTheme } from '../src/theme';
 import { LaunchTransition } from '../src/components/ui/LaunchTransition';
+import { StorageCheckModal } from '../src/components/downloads/StorageCheckModal';
 import { SPLASH_BACKGROUND } from '../src/utils/appearanceScheme';
 import { useUILanguageSync } from '../src/hooks/useUILanguageSync';
 
@@ -26,13 +29,26 @@ export default function RootLayout() {
   const prefsLoaded = usePreferencesStore((s) => s.isLoaded);
   const progressLoaded = useProgressStore((s) => s.isLoaded);
   const subscriptionHydrated = useSubscriptionStore((s) => s.isHydrated);
-  const isReady = prefsLoaded && progressLoaded && subscriptionHydrated;
+  // Offline downloads decide whether an expired subscriber can still open a
+  // premium story, so they load before the first screen (local only, fast).
+  const downloadsLoaded = useDownloadsStore((s) => s.ready || !s.supported);
+  const isReady = prefsLoaded && progressLoaded && subscriptionHydrated && downloadsLoaded;
   useUILanguageSync();
 
   useEffect(() => {
     // Both loaders swallow storage errors and still flip isLoaded.
     usePreferencesStore.getState().loadPreferences();
     useProgressStore.getState().loadProgress();
+    // Free stories come from Cloudinary: cached copy first, then a refresh.
+    // Not part of isReady, so a slow network never holds the splash screen.
+    useFreeStoriesStore.getState().load();
+    // Downloaded narration: manifest + interrupted queue (comes back paused).
+    useDownloadsStore.getState().init();
+    // A refreshed catalogue may carry new URLs: queued downloads follow them
+    // (files are matched by story/sentence/language, never by URL).
+    const unsubFree = useFreeStoriesStore.subscribe((s, prev) => {
+      if (s.stories !== prev.stories) refreshDownloadPlans(s.stories);
+    });
     // Cached entitlement first (fast, so locks don't flicker), then the
     // store connection refreshes it in the background.
     useSubscriptionStore
@@ -42,9 +58,17 @@ export default function RootLayout() {
     // Back from the background (e.g. after cancelling in Apple's subscription
     // settings, or a renewal/expiry while away): re-read the entitlement.
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') useSubscriptionStore.getState().refreshEntitlement();
+      if (state === 'active') {
+        useSubscriptionStore.getState().refreshEntitlement();
+        // Retry a catalogue that failed (or is a stale device copy) on return.
+        const free = useFreeStoriesStore.getState();
+        if (free.status === 'error' || free.stale) free.load({ force: true });
+      }
     });
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      unsubFree();
+    };
   }, []);
 
   return (
@@ -104,6 +128,13 @@ function ThemedRoot() {
           }}
         />
         <Stack.Screen
+          name="downloads"
+          options={{
+            headerShown: false,
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
           name="reader/[id]"
           options={{
             headerShown: false,
@@ -137,6 +168,8 @@ function ThemedRoot() {
           }}
         />
       </Stack>
+      {/* "Will it fit?" before any download (shown only when a decision is needed). */}
+      <StorageCheckModal />
       </NavigationThemeProvider>
     </GestureHandlerRootView>
   );
@@ -144,7 +177,7 @@ function ThemedRoot() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  // Same colour as the native splash (always the Light design).
+  // Same colour as the native splash (one night design in every appearance).
   splash: { flex: 1, backgroundColor: SPLASH_BACKGROUND },
 });
 

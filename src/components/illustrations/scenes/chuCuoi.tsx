@@ -22,6 +22,7 @@ import {
   Sun,
   Water,
 } from '../kit';
+import { M, both, bob, breathe, drift, hops, sway, track } from '../motion';
 
 const CUOI = { top: '#7A5236', bottom: '#5A4130', hairStyle: 'short' as const };
 const WIFE = { top: '#46588F', bottom: '#2E3A63', hairStyle: 'bun' as const, hat: 'khan' as const, hatColor: '#262B45' };
@@ -99,11 +100,23 @@ const pages = [
       <Banyan x={312} y={176} s={0.62} trunk="#4A4A63" leaf="#566C8C" leafLight="#6F86A6" />
       <Ridge c={c} y={186} amp={12} seed={9} color="#3C5368" />
       <Ridge c={c} y={212} amp={8} seed={12} color={LEAF} />
-      <Figure x={168} y={214} s={0.95} {...CUOI} pose="hold" />
-      <Axe x={170} y={180} s={1.1} />
-      <Bird x={210} y={86} s={1} color="#3C4A6E" />
-      <Bird x={228} y={98} s={0.8} color="#3C4A6E" wing="down" />
-      <Bird x={196} y={104} s={0.7} color="#3C4A6E" />
+      {/* Cuội strides off toward the forest with his axe, then the walk starts again. */}
+      <M a={track([0, 0.8, 0.88, 0.89, 1], { x: [0, 28, 31, 0, 0], o: [1, 1, 0, 0, 1] })} o={[168, 214]}>
+        <M a={hops(2, [[0.02, 0.18], [0.22, 0.38], [0.42, 0.58], [0.62, 0.78], [0.82, 0.98]], 0.03)} o={[168, 214]}>
+          <Figure x={168} y={214} s={0.95} {...CUOI} pose="hold" />
+          <Axe x={170} y={180} s={1.1} />
+        </M>
+      </M>
+      {/* dawn birds glide over the treetops */}
+      <M a={both(drift(14, -4), bob(2, 3))}>
+        <Bird x={210} y={86} s={1} color="#3C4A6E" />
+      </M>
+      <M a={both(drift(12, -3), bob(2, 3, 0.3))}>
+        <Bird x={228} y={98} s={0.8} color="#3C4A6E" wing="down" />
+      </M>
+      <M a={both(drift(16, -5), bob(1.5, 3, 0.6))}>
+        <Bird x={196} y={104} s={0.7} color="#3C4A6E" />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),
@@ -116,13 +129,20 @@ const pages = [
       <Glow c={c} name="sapling" cx={196} cy={160} r={70} color={c.p.glow} opacity={0.45} />
       <Banyan x={200} y={196} s={0.6} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#86A6B8" />
       <Ridge c={c} y={196} amp={8} seed={6} color={LEAF} />
-      <Tiger x={220} y={210} s={1.05} flip />
-      <Tiger x={168} y={214} s={0.55} />
-      {[[176, 196], [184, 199], [170, 200]].map(([x, y], i) => (
-        <Path key={i} d={`M${x},${y} q4,-5 8,0 q-4,5 -8,0 Z`} fill="#7FB59A" />
-      ))}
-      {/* Cuội peeking from a bush */}
-      <Figure x={72} y={214} s={0.9} {...CUOI} />
+      {/* The mother tiger bends to tend her cub, twice; the cub stirs and lifts itself up. */}
+      <M a={track([0, 0.12, 0.3, 0.42, 0.6, 0.75, 1], { r: [0, -7, -7, 0, -7, 0, 0] })} o={[220, 210]}>
+        <Tiger x={220} y={210} s={1.05} flip />
+      </M>
+      <M a={track([0, 0.55, 0.7, 0.85, 1], { y: [0, 0, -3, -3, 0], r: [0, 0, -4, -4, 0] })} o={[168, 214]}>
+        <Tiger x={168} y={214} s={0.55} />
+        {[[176, 196], [184, 199], [170, 200]].map(([x, y], i) => (
+          <Path key={i} d={`M${x},${y} q4,-5 8,0 q-4,5 -8,0 Z`} fill="#7FB59A" />
+        ))}
+      </M>
+      {/* Cuội rises to peek over the bush, then ducks back down */}
+      <M a={track([0, 0.15, 0.3, 0.7, 0.85, 1], { y: [0, 0, -6, -6, 0, 0] })} o={[72, 214]}>
+        <Figure x={72} y={214} s={0.9} {...CUOI} />
+      </M>
       <Ellipse cx={78} cy={208} rx={36} ry={18} fill="#22364A" />
       <Ellipse cx={58} cy={204} rx={18} ry={12} fill="#2C4558" />
       <Fireflies c={c} color={c.p.glow} count={10} area={[120, 120, 200, 80]} />
@@ -136,13 +156,24 @@ const pages = [
       <Ridge c={c} y={160} amp={16} seed={31} color="#7887AE" />
       <Hut x={92} y={196} s={1.1} wall="#C7B49A" roof="#8E7A5F" door="#5A4632" />
       <Glow c={c} name="tree" cx={196} cy={150} r={64} color={c.p.glow} opacity={0.5} />
-      <Banyan x={200} y={198} s={0.62} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
+      <M a={sway(1.2, 1)} o={[200, 198]}>
+        <Banyan x={200} y={198} s={0.62} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
+      </M>
       <Rect x={0} y={196} width={c.W} height={50} fill="#3C5368" />
       <Ellipse cx={200} cy={200} rx={18} ry={4} fill="#5A4632" />
-      <Figure x={176} y={210} s={0.9} {...CUOI} pose="out" />
-      <Figure x={256} y={212} s={0.88} top="#8D6F9E" bottom="#4E3F5E" hairStyle="bun" pose="out" flip />
-      <Figure x={292} y={214} s={0.66} top="#C27D5A" bottom="#5E4430" hairStyle="topknot" flip pose="wave" />
-      <Path d="M232,182 q4,-5 8,0 q-4,5 -8,0 Z" fill="#7FB59A" />
+      {/* Cuội holds out a healing leaf; the neighbour leans in to take it; the child waves. */}
+      <M a={track([0, 0.15, 0.45, 0.65, 1], { r: [0, 4, 4, 0, 0] })} o={[176, 210]}>
+        <Figure x={176} y={210} s={0.9} {...CUOI} pose="out" />
+      </M>
+      <M a={track([0, 0.2, 0.45, 0.65, 1], { r: [0, 0, -5, 0, 0] })} o={[256, 212]}>
+        <Figure x={256} y={212} s={0.88} top="#8D6F9E" bottom="#4E3F5E" hairStyle="bun" pose="out" flip />
+      </M>
+      <M a={both(sway(4, 3), hops(3, [[0.6, 0.8]]))} o={[292, 214]}>
+        <Figure x={292} y={214} s={0.66} top="#C27D5A" bottom="#5E4430" hairStyle="topknot" flip pose="wave" />
+      </M>
+      <M a={track([0, 0.15, 0.45, 0.65, 0.8, 1], { x: [0, 0, 8, 8, 0, 0], y: [0, -3, -1, -1, 0, 0], o: [1, 1, 1, 0, 0, 1] })} o={[236, 182]}>
+        <Path d="M232,182 q4,-5 8,0 q-4,5 -8,0 Z" fill="#7FB59A" />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -156,11 +187,18 @@ const pages = [
       <Glow c={c} name="tree" cx={250} cy={150} r={66} color={c.p.glow} opacity={0.45} />
       <Banyan x={252} y={198} s={0.7} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
       <Rect x={0} y={194} width={c.W} height={50} fill="#2E3E58" />
-      <Figure x={150} y={212} s={0.95} {...CUOI} pose="hold" />
-      <Figure x={196} y={212} s={0.9} {...WIFE} flip />
+      {/* Cuội lifts the clay jar to show it; his wife leans in and nods. */}
+      <M a={track([0, 0.15, 0.35, 0.7, 0.85, 1], { y: [0, 0, -4, -4, 0, 0] })} o={[150, 212]}>
+        <Figure x={150} y={212} s={0.95} {...CUOI} pose="hold" />
+      </M>
+      <M a={track([0, 0.4, 0.5, 0.6, 0.7, 0.85, 1], { r: [0, 0, -5, 0, -5, 0, 0] })} o={[196, 212]}>
+        <Figure x={196} y={212} s={0.9} {...WIFE} flip />
+      </M>
       {/* clay jar */}
-      <Path d="M160,188 Q152,196 158,206 L170,206 Q176,196 168,188 Z" fill="#B0643E" />
-      <Ellipse cx={164} cy={188} rx={5} ry={1.6} fill="#BFE0F0" />
+      <M a={track([0, 0.15, 0.35, 0.7, 0.85, 1], { y: [0, 0, -4, -4, 0, 0], r: [0, 0, 6, 6, 0, 0] })} o={[164, 206]}>
+        <Path d="M160,188 Q152,196 158,206 L170,206 Q176,196 168,188 Z" fill="#B0643E" />
+        <Ellipse cx={164} cy={188} rx={5} ry={1.6} fill="#BFE0F0" />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -171,15 +209,23 @@ const pages = [
       <Hut x={74} y={192} s={0.95} wall="#8C7C6C" roof="#5E4E40" door="#3E3428" />
       <Water c={c} y={196} top="#7A5C3E" bottom="#5A4128" shimmer="#B08A62" name="mud" />
       <Glow c={c} name="tree" cx={236} cy={140} r={70} color={c.p.glow} opacity={0.5} />
-      <G transform="rotate(-8 236 196)">
-        <Banyan x={236} y={190} s={0.72} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
-      </G>
-      {[214, 228, 246, 258].map((x, i) => (
-        <Path key={i} d={`M${x},190 q${i % 2 ? 4 : -4},8 ${i % 2 ? 2 : -2},14`} stroke="#4C4560" strokeWidth={1.6} fill="none" strokeLinecap="round" />
-      ))}
-      <Path d="M280,112 q8,4 6,12 M292,128 q8,4 6,12 M184,108 q-8,4 -6,12" stroke={c.p.glow} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.7} />
-      <Figure x={150} y={206} s={0.9} {...WIFE} pose="out" />
-      <Path d="M160,170 L170,176 L168,184 L158,180 Z" fill="#6B4A2E" />
+      {/* The banyan rocks and starts to tug loose, roots and all. */}
+      <M a={both(sway(3, 2), track([0, 0.3, 0.6, 0.85, 1], { y: [0, -2, -5, -5, 0] }))} o={[236, 196]}>
+        <G transform="rotate(-8 236 196)">
+          <Banyan x={236} y={190} s={0.72} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
+        </G>
+        {[214, 228, 246, 258].map((x, i) => (
+          <Path key={i} d={`M${x},190 q${i % 2 ? 4 : -4},8 ${i % 2 ? 2 : -2},14`} stroke="#4C4560" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        ))}
+        <Path d="M280,112 q8,4 6,12 M292,128 q8,4 6,12 M184,108 q-8,4 -6,12" stroke={c.p.glow} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.7} />
+      </M>
+      {/* The wife starts back in surprise as the bucket tips from her hand. */}
+      <M a={track([0, 0.2, 0.35, 0.75, 1], { r: [0, 0, -4, -4, 0] })} o={[150, 206]}>
+        <Figure x={150} y={206} s={0.9} {...WIFE} pose="out" />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.75, 1], { r: [0, 0, 18, 18, 0] })} o={[160, 172]}>
+        <Path d="M160,170 L170,176 L168,184 L158,180 Z" fill="#6B4A2E" />
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -190,10 +236,15 @@ const pages = [
       <Stars c={c} count={40} seed={61} maxY={150} color={SILVER} />
       <Glow c={c} name="moon" cx={290} cy={40} r={70} color={c.p.glow} opacity={0.4} />
       <MoonDisc cx={290} cy={40} r={34} color="#E9ECF4" />
-      <Glow c={c} name="tree" cx={176} cy={80} r={60} color={c.p.glow} opacity={0.4} />
-      <Banyan x={176} y={118} s={0.62} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
-      <Path d="M182,118 Q186,146 180,170" stroke="#4C4560" strokeWidth={1.8} fill="none" />
-      <Figure x={180} y={204} s={0.62} {...CUOI} pose="up" />
+      {/* The banyan floats slowly upward (its glow travels with it); Cuội swings gently from the root. */}
+      <M a={bob(5, 1)} o={[176, 118]}>
+        <Glow c={c} name="tree" cx={176} cy={80} r={60} color={c.p.glow} opacity={0.4} />
+        <Banyan x={176} y={118} s={0.62} trunk={TRUNK} leaf={LEAF_LIGHT} leafLight="#9BB9C9" />
+        <M a={sway(4, 1, 0.25)} o={[182, 118]}>
+          <Path d="M182,118 Q186,146 180,170" stroke="#4C4560" strokeWidth={1.8} fill="none" />
+          <Figure x={180} y={204} s={0.62} {...CUOI} pose="up" />
+        </M>
+      </M>
       <Ridge c={c} y={222} amp={10} seed={4} color="#2A3556" />
       <Hut x={84} y={228} s={0.4} wall="#4A5272" roof="#2E3556" door="#1C2240" lit={c.p.glow} />
       <Finish c={c} vignette={0.38} />
@@ -211,8 +262,13 @@ const pages = [
       <Ellipse cx={90} cy={206} rx={14} ry={4} fill="#AEB8D0" />
       <Ellipse cx={268} cy={196} rx={10} ry={3} fill="#AEB8D0" />
       <Glow c={c} name="tree" cx={190} cy={120} r={80} color={c.p.glow} opacity={0.4} />
-      <Banyan x={196} y={182} s={0.9} trunk={TRUNK} leaf={LEAF} leafLight={LEAF_LIGHT} root="#4C4560" />
-      <Figure x={156} y={186} s={0.72} {...CUOI} sitting />
+      <M a={sway(0.8, 1)} o={[196, 182]}>
+        <Banyan x={196} y={182} s={0.9} trunk={TRUNK} leaf={LEAF} leafLight={LEAF_LIGHT} root="#4C4560" />
+      </M>
+      {/* Cuội sits quietly, breathing slowly and leaning to gaze toward the far-off earth. */}
+      <M a={both(breathe(0.03, 1), track([0, 0.25, 0.65, 0.9, 1], { r: [0, 0, 4, 4, 0] }))} o={[156, 186]}>
+        <Figure x={156} y={186} s={0.72} {...CUOI} sitting />
+      </M>
       <Finish c={c} vignette={0.4} />
     </G>
   ),
@@ -233,11 +289,14 @@ const pages = [
         { x: 204, top: '#5E8C7A', hair: 'braid' as const, k: 'round' as const },
         { x: 248, top: '#8D6F9E', hair: 'short' as const, k: 'star' as const },
       ].map((k, i) => (
-        <G key={i}>
-          <Path d={`M${k.x + 8},${176} L${k.x + 12},${152}`} stroke="#6B4A2E" strokeWidth={1.4} />
-          <Lantern x={k.x + 12} y={148} s={0.9} color={k.k === 'round' ? '#E7A14A' : k.k === 'carp' ? '#E46A4A' : '#E2C26A'} glow={c.p.glow} kind={k.k} />
+        // Each child bounces happily, swinging the lantern on its stick (the lantern's glow travels with it).
+        <M key={i} a={hops(3, [[0.1 + i * 0.12, 0.28 + i * 0.12], [0.55 + i * 0.08, 0.7 + i * 0.08]])} o={[k.x, 214]}>
+          <M a={sway(7, 2, i * 0.15)} o={[k.x + 8, 176]}>
+            <Path d={`M${k.x + 8},${176} L${k.x + 12},${152}`} stroke="#6B4A2E" strokeWidth={1.4} />
+            <Lantern x={k.x + 12} y={148} s={0.9} color={k.k === 'round' ? '#E7A14A' : k.k === 'carp' ? '#E46A4A' : '#E2C26A'} glow={c.p.glow} kind={k.k} />
+          </M>
           <Figure x={k.x} y={214} s={0.66} top={k.top} bottom="#3A3346" hairStyle={k.hair} pose="hold" flip={i % 2 === 1} />
-        </G>
+        </M>
       ))}
       <Finish c={c} vignette={0.36} />
     </G>

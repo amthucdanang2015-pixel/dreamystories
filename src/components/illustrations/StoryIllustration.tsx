@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image } from 'react-native';
+import { Animated, Easing, Image } from 'react-native';
 import Svg, {
   Circle,
   Ellipse,
@@ -15,12 +15,15 @@ import { IllustrationKey, PAGE_PALETTES } from '../../assets/illustrations/regis
 import { getStoryById, getStoryImageSource, getStoryPalette } from '../../data/stories';
 import { COVER_H, COVER_W, Finish, PAGE_H, PAGE_W, Ridge, SceneCtx, Sky, Stars as KitStars } from './kit';
 import { STORY_SCENES } from './scenes';
+import { SceneMotion } from './motion';
 
 interface IllustrationProps {
   /** SVG illustration key, or a bundled image key like '<storyId>/page-01'. */
   pageKey: IllustrationKey | string;
   width: number;
   height: number;
+  /** True only for the currently open frame in the reader. */
+  animated?: boolean;
 }
 
 // ─── Stars ────────────────────────────────────────────────────
@@ -168,6 +171,8 @@ const Burrow: React.FC<{ cx: number; cy: number }> = ({ cx, cy }) => (
   </G>
 );
 
+const AnimatedSvgGroup = Animated.createAnimatedComponent(G);
+
 // ─── Page Illustrations ───────────────────────────────────────
 
 function CoverIllustration({ w, h }: { w: number; h: number }) {
@@ -194,7 +199,64 @@ function CoverIllustration({ w, h }: { w: number; h: number }) {
   );
 }
 
-function Page1Illustration({ w, h }: { w: number; h: number }) {
+function Page1Illustration({ w, h, animated = false }: { w: number; h: number; animated?: boolean }) {
+  const rabbitX = React.useRef(new Animated.Value(w * 0.56)).current;
+  const rabbitY = React.useRef(new Animated.Value(h * 0.66)).current;
+  const grassOpacity = React.useRef([0, 1, 2].map(() => new Animated.Value(1))).current;
+
+  React.useEffect(() => {
+    rabbitX.setValue(w * 0.56);
+    rabbitY.setValue(h * 0.66);
+    grassOpacity.forEach((opacity) => opacity.setValue(1));
+    if (!animated) return;
+
+    const hopTo = (x: number) => Animated.parallel([
+      Animated.timing(rabbitX, {
+        toValue: x,
+        duration: 690,
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: false,
+      }),
+      Animated.sequence([
+        Animated.timing(rabbitY, {
+          toValue: h * 0.49,
+          duration: 280,
+          easing: Easing.out(Easing.quad),
+          useNativeDriver: false,
+        }),
+        Animated.timing(rabbitY, {
+          toValue: h * 0.66,
+          duration: 390,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: false,
+        }),
+      ]),
+    ]);
+    const feedAndHop = (patchIndex: number, nextX: number) => Animated.sequence([
+      // Mochi pauses to nibble, then the grass vanishes as he hops away.
+      Animated.delay(2500),
+      Animated.parallel([
+        Animated.timing(grassOpacity[patchIndex], {
+          toValue: 0,
+          duration: 520,
+          easing: Easing.out(Easing.quad),
+          useNativeDriver: false,
+        }),
+        hopTo(nextX),
+      ]),
+    ]);
+
+    const eatingHops = Animated.sequence([
+      feedAndHop(1, w * 0.35),
+      feedAndHop(0, w * 0.77),
+      feedAndHop(2, w * 0.56),
+      // A small settling pause at the meadow's now-cleared center.
+      Animated.delay(1200),
+    ]);
+    eatingHops.start();
+    return () => eatingHops.stop();
+  }, [animated, w, h, rabbitX, rabbitY, grassOpacity]);
+
   return (
     <G>
       <Defs>
@@ -209,13 +271,23 @@ function Page1Illustration({ w, h }: { w: number; h: number }) {
       <Hills width={w} height={h} y={h * 0.68} color="#BFE5D8" />
       <Rect x={0} y={h * 0.72} width={w} height={h * 0.28} fill="#BFE5D8" />
       <Tree x={w * 0.2} y={h * 0.68} h={110} trunkColor="#5A4A30" leafColor="#5A7048" />
-      {[w * 0.45, w * 0.55, w * 0.65, w * 0.75].map((fx, i) => (
+      {[w * 0.45, w * 0.64].map((fx, i) => (
         <Flower key={i} x={fx} y={h * 0.72} color={i % 2 === 0 ? '#E8C0C0' : '#C0D8E8'} />
       ))}
-      <RabbitFigure x={w * 0.52} y={h * 0.66} size={68} />
-      {[80, 140, 210, 270].map((gx) => (
-        <GrassTuft key={gx} x={gx} y={h * 0.74} color="#5A7048" />
+      {[w * 0.35, w * 0.56, w * 0.77].map((center, patchIndex) => (
+        <AnimatedSvgGroup key={patchIndex} opacity={animated ? grassOpacity[patchIndex] : 1}>
+          {[-7, 0, 7].map((offset) => (
+            <GrassTuft key={offset} x={center + offset} y={h * 0.74} color="#5A7048" />
+          ))}
+        </AnimatedSvgGroup>
       ))}
+      {animated ? (
+        <AnimatedSvgGroup translateX={rabbitX} translateY={rabbitY}>
+          <RabbitFigure x={0} y={0} size={68} />
+        </AnimatedSvgGroup>
+      ) : (
+        <RabbitFigure x={w * 0.56} y={h * 0.66} size={68} />
+      )}
     </G>
   );
 }
@@ -397,7 +469,7 @@ function Page6Illustration({ w, h }: { w: number; h: number }) {
 
 // ─── Illustration Map ─────────────────────────────────────────
 
-type IllPage = { w: number; h: number };
+type IllPage = { w: number; h: number; animated?: boolean };
 
 const ILLUSTRATION_MAP: Record<IllustrationKey, React.FC<IllPage>> = {
   rabbit_cover: CoverIllustration,
@@ -444,6 +516,7 @@ export const StoryIllustration: React.FC<IllustrationProps> = ({
   pageKey,
   width,
   height,
+  animated = false,
 }) => {
   // Gradient ids are document-global on web: give every instance its own prefix.
   const uid = 'i' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -473,7 +546,17 @@ export const StoryIllustration: React.FC<IllustrationProps> = ({
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
       >
-        {resolved.scene ? resolved.scene(ctx) : <PaletteFallback c={ctx} />}
+        {resolved.scene ? (
+          // Only the page open in the reader moves; covers, cards, thumbnails,
+          // the paywall and offscreen pages render the static art.
+          animated && !resolved.isCover ? (
+            <SceneMotion active>{resolved.scene(ctx)}</SceneMotion>
+          ) : (
+            resolved.scene(ctx)
+          )
+        ) : (
+          <PaletteFallback c={ctx} />
+        )}
       </Svg>
     );
   }
@@ -483,7 +566,7 @@ export const StoryIllustration: React.FC<IllustrationProps> = ({
   return (
     <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
       {IllComp ? (
-        <IllComp w={width} h={height} />
+        <IllComp w={width} h={height} animated={animated} />
       ) : (
         <G>
           <Rect width={width} height={height} fill="#1E2419" />

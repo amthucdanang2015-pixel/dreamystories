@@ -32,8 +32,6 @@ export const Palette = {
   charcoal: '#26271F',
   gold: '#C6A66B',
   goldLight: '#E2CB97',
-  /** The brand mark's book cover (app icon / splash). */
-  sage: '#7C8B6E',
   moonlight: '#B8C9B0',
   moonGlow: '#F3E3B5',
   night: '#141826',

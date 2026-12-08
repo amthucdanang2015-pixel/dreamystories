@@ -1,0 +1,5736 @@
+{
+ "files": {
+  "free/100-everyday-conversations/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.573333,
+   "lufs": -18.7,
+   "tp": -3.9,
+   "wps": 2.54,
+   "asr": "Hello, TowerU.",
+   "match": 0.333
+  },
+  "free/100-everyday-conversations/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.2,
+   "tp": -2.8,
+   "wps": 2.58,
+   "asr": "I'm good, thank you.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.296,
+   "lufs": -19.1,
+   "tp": -2.9,
+   "wps": 2.31,
+   "asr": "What's your name?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.488,
+   "lufs": -18.6,
+   "tp": -4.1,
+   "wps": 2.69,
+   "asr": "My name is Lin.",
+   "match": 0.75
+  },
+  "free/100-everyday-conversations/page-01/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.466667,
+   "lufs": -19.0,
+   "tp": -3.1,
+   "wps": 2.73,
+   "asr": "Nice to meet you.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.36,
+   "lufs": -18.4,
+   "tp": -4.7,
+   "wps": 2.94,
+   "asr": "Where are you from?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 1.93,
+   "asr": "I'm from Vietnam.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.488,
+   "lufs": -18.8,
+   "tp": -3.0,
+   "wps": 2.69,
+   "asr": "Do you live nearby?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.106667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 2.37,
+   "asr": "Yes, just around the corner.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-01/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.402667,
+   "lufs": -18.3,
+   "tp": -3.7,
+   "wps": 2.14,
+   "asr": "See you around!",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.426667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.88,
+   "asr": "Excuse me, may I ask you something?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "Of course, what do you need?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -19.3,
+   "tp": -2.8,
+   "wps": 3.22,
+   "asr": "Could you help me please?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.850667,
+   "lufs": -18.5,
+   "tp": -3.5,
+   "wps": 3.24,
+   "asr": "Sure, I'd be happy to help.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.509333,
+   "lufs": -19.1,
+   "tp": -2.8,
+   "wps": 2.65,
+   "asr": "Thank you so much.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.296,
+   "lufs": -18.6,
+   "tp": -4.3,
+   "wps": 1.54,
+   "asr": "You're welcome.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.5,
+   "tp": -4.9,
+   "wps": 2.58,
+   "asr": "I'm sorry I'm late.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.36,
+   "lufs": -19.3,
+   "tp": -4.5,
+   "wps": 2.21,
+   "asr": "That's all right.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.914667,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "Could you say that again, please?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-02/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.338667,
+   "lufs": -18.1,
+   "tp": -4.2,
+   "wps": 1.49,
+   "asr": "No problem.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.466667,
+   "lufs": -19.1,
+   "tp": -3.1,
+   "wps": 2.73,
+   "asr": "What time is it?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.3,
+   "tp": -4.1,
+   "wps": 1.93,
+   "asr": "It's seven o'clock.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.8,
+   "tp": -4.6,
+   "wps": 2.58,
+   "asr": "I'm getting ready now.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.594667,
+   "lufs": -19.4,
+   "tp": -2.8,
+   "wps": 2.51,
+   "asr": "Have you had breakfast?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.021333,
+   "lufs": -18.5,
+   "tp": -5.3,
+   "wps": 2.47,
+   "asr": "Not yet, I'm still hungry.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.488,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.02,
+   "asr": "Let's eat together.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.424,
+   "lufs": -18.8,
+   "tp": -4.4,
+   "wps": 2.81,
+   "asr": "Where are my keys?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.509333,
+   "lufs": -18.9,
+   "tp": -2.1,
+   "wps": 2.65,
+   "asr": "They're on the table.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.509333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.31,
+   "asr": "I have to go now.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-03/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.466667,
+   "lufs": -18.8,
+   "tp": -3.5,
+   "wps": 2.73,
+   "asr": "Have a nice day!",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.594667,
+   "lufs": -19.2,
+   "tp": -2.5,
+   "wps": 2.51,
+   "asr": "Welcome to our home.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.402667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.14,
+   "asr": "Please come in.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.701333,
+   "lufs": -18.8,
+   "tp": -5.1,
+   "wps": 2.94,
+   "asr": "Would you like some water?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.32,
+   "asr": "Yes, please, thank you.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.786667,
+   "lufs": -18.8,
+   "tp": -3.0,
+   "wps": 1.68,
+   "asr": "Make yourself comfortable.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.616,
+   "lufs": -18.9,
+   "tp": -4.4,
+   "wps": 3.09,
+   "asr": "Where should I put this?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.701333,
+   "lufs": -18.7,
+   "tp": -3.5,
+   "wps": 3.53,
+   "asr": "You can put it over there.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.594667,
+   "lufs": -19.1,
+   "tp": -4.6,
+   "wps": 3.76,
+   "asr": "Can I give you a hand?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.445333,
+   "lufs": -18.8,
+   "tp": -4.2,
+   "wps": 2.77,
+   "asr": "That would be great.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-04/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.424,
+   "lufs": -18.0,
+   "tp": -4.6,
+   "wps": 2.11,
+   "asr": "Dinner is ready.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.616,
+   "lufs": -19.1,
+   "tp": -2.9,
+   "wps": 3.71,
+   "asr": "What would you like to eat?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.893333,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.64,
+   "asr": "I'd like a sandwich, please.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "Would you like something to drink?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.808,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.77,
+   "asr": "A glass of water, please.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.616,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 2.48,
+   "asr": "Is this seat taken?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.658667,
+   "lufs": -18.3,
+   "tp": -3.8,
+   "wps": 3.01,
+   "asr": "No, you can sit here.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.637333,
+   "lufs": -18.7,
+   "tp": -4.8,
+   "wps": 1.83,
+   "asr": "This smells delicious.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.48,
+   "asr": "Would you like to try some?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.616,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 2.48,
+   "asr": "Yes, just a little.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-05/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.701333,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 2.35,
+   "asr": "That was really tasty.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.530667,
+   "lufs": -18.8,
+   "tp": -5.2,
+   "wps": 2.61,
+   "asr": "How much is this?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.573333,
+   "lufs": -19.1,
+   "tp": -3.5,
+   "wps": 1.91,
+   "asr": "It's $5.",
+   "match": 0.4
+  },
+  "free/100-everyday-conversations/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.256,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.1,
+   "asr": "That's a little too expensive for me.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.7,
+   "tp": -3.2,
+   "wps": 3.48,
+   "asr": "Do you have a cheaper one?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.573333,
+   "lufs": -18.7,
+   "tp": -4.6,
+   "wps": 3.18,
+   "asr": "Can I try this on?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.658667,
+   "lufs": -18.7,
+   "tp": -4.2,
+   "wps": 3.01,
+   "asr": "Where is the fitting room?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.829333,
+   "lufs": -18.2,
+   "tp": -2.7,
+   "wps": 2.73,
+   "asr": "I'm just looking, thank you.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.296,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.31,
+   "asr": "I'll take it.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.98,
+   "asr": "Can I pay by card?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-06/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.488,
+   "lufs": -19.1,
+   "tp": -3.7,
+   "wps": 2.02,
+   "asr": "Here's your change.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.298667,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.05,
+   "asr": "Excuse me, where's the bus stop?",
+   "match": 0.769
+  },
+  "free/100-everyday-conversations/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.445333,
+   "lufs": -18.7,
+   "tp": -4.0,
+   "wps": 2.08,
+   "asr": "Go straight ahead.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.21,
+   "asr": "Turn left at the next street.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.594667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.14,
+   "asr": "Is it far from here?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.298667,
+   "lufs": -18.6,
+   "tp": -2.3,
+   "wps": 3.05,
+   "asr": "No, it's about a five minute walk.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.0,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.0,
+   "asr": "which bus goes to the museum.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.744,
+   "lufs": -18.8,
+   "tp": -4.1,
+   "wps": 2.29,
+   "asr": "Take bus number 12.",
+   "match": 0.75
+  },
+  "free/100-everyday-conversations/page-07/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.488,
+   "lufs": -18.7,
+   "tp": -5.1,
+   "wps": 3.36,
+   "asr": "Where should I get off?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.701333,
+   "lufs": -18.1,
+   "tp": -4.4,
+   "wps": 3.53,
+   "asr": "Get off at the next stop.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-07/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.064,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.39,
+   "asr": "Does this bus stop near the park?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.658667,
+   "lufs": -18.9,
+   "tp": -3.5,
+   "wps": 3.01,
+   "asr": "What are we learning today?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.829333,
+   "lufs": -19.1,
+   "tp": -3.6,
+   "wps": 2.19,
+   "asr": "We're learning about animals.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.5,
+   "tp": -4.7,
+   "wps": 2.67,
+   "asr": "May I borrow your pencil?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.9,
+   "asr": "Of course, here you are.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.0,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 2.5,
+   "asr": "I don't understand this question.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.829333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.73,
+   "asr": "Let's work it out together.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.765333,
+   "lufs": -18.9,
+   "tp": -4.7,
+   "wps": 3.4,
+   "asr": "How do you spell that word?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.957333,
+   "lufs": -18.8,
+   "tp": -2.6,
+   "wps": 3.58,
+   "asr": "It's spelled S-D-O-R-Y.",
+   "match": 0.857
+  },
+  "free/100-everyday-conversations/page-08/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -18.8,
+   "tp": -5.0,
+   "wps": 2.98,
+   "asr": "Can I join your game?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-08/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.042667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 2.94,
+   "asr": "Yes, there's room for one more.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.9,
+   "asr": "How are you feeling today?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.658667,
+   "lufs": -19.0,
+   "tp": -2.8,
+   "wps": 3.01,
+   "asr": "I feel a little tired.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -19.5,
+   "tp": -2.8,
+   "wps": 2.98,
+   "asr": "Are you feeling alright?",
+   "match": 0.667
+  },
+  "free/100-everyday-conversations/page-09/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.722667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 2.9,
+   "asr": "I have a small headache.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -18.1,
+   "tp": -5.5,
+   "wps": 2.38,
+   "asr": "I'm sorry that happened.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.277333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.63,
+   "asr": "It's okay, I'm feeling better now.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.4,
+   "tp": -4.3,
+   "wps": 2.67,
+   "asr": "I'm excited about the trip.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -19.6,
+   "tp": -2.9,
+   "wps": 2.98,
+   "asr": "I feel a little nervous.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.149333,
+   "lufs": -19.3,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "Take your time, there's no rush.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-09/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -18.6,
+   "tp": -1.7,
+   "wps": 2.98,
+   "asr": "I'm glad you told me.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.829333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.28,
+   "asr": "What are you doing this weekend?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.298667,
+   "lufs": -18.9,
+   "tp": -3.2,
+   "wps": 2.61,
+   "asr": "I'm going to visit my grandparents.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.765333,
+   "lufs": -19.1,
+   "tp": -3.3,
+   "wps": 3.97,
+   "asr": "Would you like to come with us?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-04-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.68,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.98,
+   "asr": "I'd love to, thank you.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-05-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.637333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.05,
+   "asr": "What time shall we meet?",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-06-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.936,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.62,
+   "asr": "Let's meet at 10 in the morning.",
+   "match": 0.857
+  },
+  "free/100-everyday-conversations/page-10/sentence-07-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.765333,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.4,
+   "asr": "I'm afraid I can't make it.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-08-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.552,
+   "lufs": -18.8,
+   "tp": -2.4,
+   "wps": 1.93,
+   "asr": "Maybe another time.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-09-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.658667,
+   "lufs": -19.0,
+   "tp": -1.4,
+   "wps": 3.01,
+   "asr": "I had a lovely time.",
+   "match": 1.0
+  },
+  "free/100-everyday-conversations/page-10/sentence-10-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.128,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.29,
+   "asr": "Take care and talk to you soon.",
+   "match": 1.0
+  },
+  "free/ca-vang-dem-sao/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.944,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.24,
+   "asr": "In a quiet pond, a little goldfish named Com loved looking up at the night sky.",
+   "match": 0.938
+  },
+  "free/ca-vang-dem-sao/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.597333,
+   "lufs": -18.3,
+   "tp": -4.4,
+   "wps": 2.7,
+   "asr": "How many stars are there? Calm wondered.",
+   "match": 0.857
+  },
+  "free/ca-vang-dem-sao/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.090667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 2.69,
+   "asr": "One, two, three, calm counted the stars reflected on the water.",
+   "match": 0.909
+  },
+  "free/ca-vang-dem-sao/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 2.89,
+   "asr": "But every time a breeze passed, the stars wobbled and calm lost count.",
+   "match": 0.923
+  },
+  "free/ca-vang-dem-sao/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.789333,
+   "lufs": -18.6,
+   "tp": -3.6,
+   "wps": 2.87,
+   "asr": "An old turtle swam by and smiled kindly.",
+   "match": 1.0
+  },
+  "free/ca-vang-dem-sao/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.112,
+   "lufs": -18.5,
+   "tp": -3.3,
+   "wps": 3.16,
+   "asr": "Some things are not for counting, little one, only for loving, he said.",
+   "match": 1.0
+  },
+  "free/ca-vang-dem-sao/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.642667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.75,
+   "asr": "So calm stopped counting and simply watch the stars twinkle.",
+   "match": 0.8
+  },
+  "free/ca-vang-dem-sao/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.03,
+   "asr": "Soon his eyes grew heavy and he drifted into a sparkling dream.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.898667,
+   "lufs": -18.5,
+   "tp": -3.0,
+   "wps": 2.82,
+   "asr": "On summer evenings, children flew kites on the long green dyke.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.2,
+   "tp": -3.4,
+   "wps": 3.75,
+   "asr": "Naa had a new kite that she and dad had made from bamboo and paper.",
+   "match": 0.933
+  },
+  "free/canh-dieu-cua-na/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.194667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.76,
+   "asr": "She held the string tight and ran as fast as she could.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.642667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.02,
+   "asr": "But the kite wobbled, flipped and landed, plop in the grass.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.298667,
+   "lufs": -18.7,
+   "tp": -4.9,
+   "wps": 3.05,
+   "asr": "Na tried again, and again it fell.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.25,
+   "asr": "My kite doesn't want to fly,\" she sighed, sitting down on the dyke.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.730667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.38,
+   "asr": "Dad sat beside her. Kites need the wind, and the wind likes to take its time.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.341333,
+   "lufs": -18.7,
+   "tp": -3.3,
+   "wps": 2.99,
+   "asr": "Let's wait and listen for it together.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.0,
+   "asr": "They watched the buffalo walking home and the river turning gold.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.450667,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 2.9,
+   "asr": "Then the rice began to sway and gnaws pigtails fluttered.",
+   "match": 0.9
+  },
+  "free/canh-dieu-cua-na/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.872,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "Boaayi, the wind is here.",
+   "match": 0.727
+  },
+  "free/canh-dieu-cua-na/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.365333,
+   "lufs": -18.7,
+   "tp": -4.1,
+   "wps": 3.86,
+   "asr": "Gnaw let out the string little by little, and up went the kite.",
+   "match": 0.923
+  },
+  "free/canh-dieu-cua-na/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.02,
+   "asr": "Higher and higher it went, until it danced among the pink evening clouds.",
+   "match": 1.0
+  },
+  "free/canh-dieu-cua-na/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.46,
+   "asr": "It's little bamboo flute saying, Vee-voo, Vee-voo in the wind.",
+   "match": 0.5
+  },
+  "free/canh-dieu-cua-na/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.941333,
+   "lufs": -18.6,
+   "tp": -4.0,
+   "wps": 3.3,
+   "asr": "When the first star appeared, non-dad brought the kite gently down.",
+   "match": 0.88
+  },
+  "free/canh-dieu-cua-na/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.4,
+   "asr": "Good night, sky,\" Nau whispered. I'll fly again tomorrow.",
+   "match": 0.889
+  },
+  "free/canh-dieu-cua-na/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.002667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.66,
+   "asr": "And that night, she dreamed she was soaring with the kites.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "Once upon a time, two brothers lived in a quiet village.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.75,
+   "asr": "When they grew up, the older brother took the big house and the rice fields.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-01/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.133333,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.39,
+   "asr": "The younger brother kept only a small hut and an old star fruit tree.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.730667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "The younger brother cared for the tree every day, and it grew sweet golden fruit.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.114667,
+   "lufs": -18.5,
+   "tp": -2.3,
+   "wps": 2.93,
+   "asr": "One morning, a huge, beautiful bird flew down and began to eat the star fruit.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.4,
+   "tp": -3.8,
+   "wps": 3.21,
+   "asr": "Dear bird, this tree is all I have. The younger brother said softly.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.904,
+   "lufs": -18.4,
+   "tp": -2.6,
+   "wps": 3.39,
+   "asr": "The bird answered, eat one fruit, pay back with gold, so a bag three hands long to carry at home.",
+   "match": 0.9
+  },
+  "free/cay-khe/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.33,
+   "asr": "The younger brothers sewed a small bag, just as the bird said.",
+   "match": 0.917
+  },
+  "free/cay-khe/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.24,
+   "lufs": -18.7,
+   "tp": -2.4,
+   "wps": 3.3,
+   "asr": "The bird carried him over the sea to an island that sparkled with gold.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-04/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.16,
+   "asr": "He filled his little bag, thanked the bird, and flew home happily.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.57,
+   "asr": "He used the gold to help poor neighbors and to build a cozy home.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.965333,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.63,
+   "asr": "The older brother heard the story and asked to trade his big house for the star fruit tree.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.2,
+   "tp": -3.0,
+   "wps": 3.73,
+   "asr": "When the bird came, the older brother sewed a bag that was much too big.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.61,
+   "asr": "On the island, he stuffed it so full of gold that the bird could hardly fly.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.37,
+   "asr": "Your bag is too heavy,\" said the bird. Please let some gold go.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.23,
+   "asr": "The older brother opened his hands and the gold dropped into the sea.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.557333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.09,
+   "asr": "The bird brought him safely home and his heart felt lighter.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.178667,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.48,
+   "asr": "From then on, the two brothers shared what they had and cared for the star fruit tree together.",
+   "match": 1.0
+  },
+  "free/cay-khe/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.344,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 2.99,
+   "asr": "and the sweet star fruit was always enough for everyone.",
+   "match": 1.0
+  },
+  "free/cay-tre-tram-dot/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.93,
+   "asr": "Long ago, a hard-working young man named Kwai worked for a rich landlord.",
+   "match": 0.815
+  },
+  "free/cay-tre-tram-dot/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.368,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "Work hard for three years, said the landlord, and you may marry my daughter.",
+   "match": 1.0
+  },
+  "free/cay-tre-tram-dot/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.645333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.8,
+   "asr": "Kwae worked from sunrise to sunset, and the landlord grew richer and richer.",
+   "match": 0.923
+  },
+  "free/cay-tre-tram-dot/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.389333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.65,
+   "asr": "But when the three years were over, the landlord did not want to keep his promise.",
+   "match": 1.0
+  },
+  "free/cay-tre-tram-dot/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.285333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.22,
+   "asr": "First, bring me a bamboo with 100 knots,\" he said, knowing there was no such thing.",
+   "match": 0.909
+  },
+  "free/cay-tre-tram-dot/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.581333,
+   "lufs": -18.4,
+   "tp": -3.2,
+   "wps": 3.06,
+   "asr": "Kwi searched the forest all day, then sat down beside the bamboo and cried.",
+   "match": 0.929
+  },
+  "free/cay-tre-tram-dot/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.224,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.7,
+   "asr": "A kind spirit called Boot appeared and said, Cut 100 pieces then say, cock knee up, cock knee up.",
+   "match": 0.524
+  },
+  "free/cay-tre-tram-dot/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.837333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.89,
+   "asr": "Kwae said the magic words, and the hundred pieces joined into one long bamboo.",
+   "match": 0.929
+  },
+  "free/cay-tre-tram-dot/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.434667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.5,
+   "asr": "When the landlord touched it, Kwai said, cockney up, and the landlord stuck fast to the bamboo.",
+   "match": 0.778
+  },
+  "free/cay-tre-tram-dot/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.541333,
+   "lufs": -18.5,
+   "tp": -3.0,
+   "wps": 3.43,
+   "asr": "The landlord said sorry and kept his promise, so Kwai said cockswit and set him free.",
+   "match": 0.8
+  },
+  "free/chiec-o-mau-vang/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.24,
+   "lufs": -18.7,
+   "tp": -1.9,
+   "wps": 2.59,
+   "asr": "One rainy afternoon, Naa walked home under her bright yellow umbrella.",
+   "match": 0.909
+  },
+  "free/chiec-o-mau-vang/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.576,
+   "lufs": -18.6,
+   "tp": -4.2,
+   "wps": 2.72,
+   "asr": "pitter-patter, saying the rain drops on top.",
+   "match": 0.667
+  },
+  "free/chiec-o-mau-vang/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.834667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "By the pond, a little duckling was shivering under a lotus leaf.",
+   "match": 1.0
+  },
+  "free/chiec-o-mau-vang/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.512,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.58,
+   "asr": "Come in, there is room for you,\" said Naa.",
+   "match": 0.889
+  },
+  "free/chiec-o-mau-vang/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.450667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.48,
+   "asr": "Soon as snail, a frog and a tiny bird join them too.",
+   "match": 0.833
+  },
+  "free/chiec-o-mau-vang/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.728,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.68,
+   "asr": "The umbrella was small, but everyone squeezed close and laughed.",
+   "match": 1.0
+  },
+  "free/chiec-o-mau-vang/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 2.85,
+   "asr": "When the rain stopped, a rainbow stretched across the sky.",
+   "match": 1.0
+  },
+  "free/chiec-o-mau-vang/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.770667,
+   "lufs": -18.5,
+   "tp": -3.4,
+   "wps": 2.65,
+   "asr": "Sharing makes even a small umbrella big enough. Na smiled.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.858667,
+   "lufs": -18.4,
+   "tp": -2.5,
+   "wps": 3.29,
+   "asr": "Long ago, a kind woodcutter named Kwai lived at the edge of a green forest.",
+   "match": 0.903
+  },
+  "free/chu-cuoi/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.5,
+   "asr": "Every morning, he walked into the woods with his axe and a happy song.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.130667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 4.15,
+   "asr": "One day, Quice are a little tiger cub with a sore paw.",
+   "match": 0.8
+  },
+  "free/chu-cuoi/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.25,
+   "asr": "Soon the mother tiger came and laid some banyan leaves on the cub's paw.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-02/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.322667,
+   "lufs": -18.3,
+   "tp": -2.1,
+   "wps": 3.91,
+   "asr": "In a moment, the Cub was well again and ran off to play.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.837333,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.51,
+   "asr": "Kwae was amazed, so he carefully dug up the little banyan tree and carried it home.",
+   "match": 0.909
+  },
+  "free/chu-cuoi/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.752,
+   "lufs": -18.8,
+   "tp": -2.5,
+   "wps": 3.16,
+   "asr": "He planted it beside his house, and its leaves helped many sick neighbors feel better.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.88,
+   "asr": "The banyan tree was magical, so it needed special care.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.25,
+   "asr": "Kwae told his wife, please water it only with clean, fresh water.",
+   "match": 0.88
+  },
+  "free/chu-cuoi/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.754667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.48,
+   "asr": "One evening, while Kwai was still in the forest, his wife forgot and used water from the muddy pond.",
+   "match": 0.923
+  },
+  "free/chu-cuoi/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.19,
+   "asr": "Suddenly, the banyan tree began to sway, and its roots lifted out of the ground.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.53,
+   "asr": "Kauai came running home just as the tree floated up into the sky.",
+   "match": 0.889
+  },
+  "free/chu-cuoi/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.261333,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 4.22,
+   "asr": "He held onto a root, and up, up, up they went all the way to the moon.",
+   "match": 0.914
+  },
+  "free/chu-cuoi/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.325333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.7,
+   "asr": "Now Kwae sits under the banyan tree on the moon, caring for it every night.",
+   "match": 0.903
+  },
+  "free/chu-cuoi/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 4.45,
+   "asr": "When you look at the full moon, you might see a tree with a little man beneath it.",
+   "match": 1.0
+  },
+  "free/chu-cuoi/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.136,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.31,
+   "asr": "At the Mid-Autumn Festival, children carry glowing lanterns to send their love up to Kwae.",
+   "match": 0.909
+  },
+  "free/chu-cuoi/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.448,
+   "lufs": -18.4,
+   "tp": -3.4,
+   "wps": 2.45,
+   "asr": "Good night, Kwae. Good night, Bright Moon.",
+   "match": 0.308
+  },
+  "free/den-ong-sao-cua-ba/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.24,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.07,
+   "asr": "The Mid-Autumn Festival was coming, and the old town smelled of mooncakes.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.6,
+   "tp": -2.1,
+   "wps": 3.06,
+   "asr": "My ran to grandma. Ba'ai can we make a star lantern?",
+   "match": 0.783
+  },
+  "free/den-ong-sao-cua-ba/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.773333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.93,
+   "asr": "Grandma brought thin bamboo sticks, red paper, and a little bowl of rice glue.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.301333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.33,
+   "asr": "Together they tied the sticks into a star with five points.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.576,
+   "lufs": -18.6,
+   "tp": -3.4,
+   "wps": 3.49,
+   "asr": "But one point of my star came out crooked.",
+   "match": 0.889
+  },
+  "free/den-ong-sao-cua-ba/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.408,
+   "lufs": -18.3,
+   "tp": -3.4,
+   "wps": 3.52,
+   "asr": "Oh, it's not as pretty as yours, my said with a pout.",
+   "match": 0.917
+  },
+  "free/den-ong-sao-cua-ba/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.53,
+   "asr": "Grandma smiled, a lantern made with love shines just as bright.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.47,
+   "asr": "On the night of the full moon, Grandma lit a little candle inside.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.490667,
+   "lufs": -18.9,
+   "tp": -2.7,
+   "wps": 2.81,
+   "asr": "The Crooked Star glowed warm and red.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.941333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "might join the children walking with their lanterns along the river.",
+   "match": 0.818
+  },
+  "free/den-ong-sao-cua-ba/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.218667,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 3.79,
+   "asr": "The drums went tune tune cock and little lanterns floated on the water.",
+   "match": 0.69
+  },
+  "free/den-ong-sao-cua-ba/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.069333,
+   "lufs": -18.5,
+   "tp": -2.6,
+   "wps": 3.44,
+   "asr": "Then a little boy stopped. A gust of wind had blown out his candle.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.450667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.9,
+   "asr": "My held-outter star. Here, light yours from mine.",
+   "match": 0.737
+  },
+  "free/den-ong-sao-cua-ba/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.597333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.7,
+   "asr": "Soon his carp lantern was glowing again.",
+   "match": 1.0
+  },
+  "free/den-ong-sao-cua-ba/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.090667,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 2.69,
+   "asr": "Walking home, my held grandma's hand and her crooked little star.",
+   "match": 0.909
+  },
+  "free/den-ong-sao-cua-ba/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.173333,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 3.15,
+   "asr": "Ba'aui, you were right. It shines just as bright.",
+   "match": 0.842
+  },
+  "free/den-ong-sao-cua-ba/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.898667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.33,
+   "asr": "That night, Mai hung her lantern by the window and fell asleep smiling.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.282667,
+   "lufs": -18.8,
+   "tp": -2.5,
+   "wps": 3.5,
+   "asr": "At the edge of a rice field lived a little green frog called Ekkon.",
+   "match": 0.897
+  },
+  "free/ech-con-hat-ru/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.03,
+   "asr": "Every evening, the big frogs sang loud songs to the first stars.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.31,
+   "asr": "Ek Khan wanted to sing too, but his voice was very small.",
+   "match": 0.833
+  },
+  "free/ech-con-hat-ru/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.152,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 2.54,
+   "asr": "Ope, ope, he tried softly and nobody heard.",
+   "match": 0.75
+  },
+  "free/ech-con-hat-ru/page-02/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.088,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.24,
+   "asr": "So he sat quietly on his lily leaf and listened.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -19.1,
+   "tp": -1.1,
+   "wps": 3.03,
+   "asr": "One night, a little duckling came paddling along the canal all alone.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.4,
+   "tp": -3.2,
+   "wps": 3.5,
+   "asr": "She had drifted away from her mother and could not fall asleep.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.904,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.05,
+   "asr": "Ope, ope, ope, saying the big frogs so loudly that the duckling tucked her head under her wing.",
+   "match": 0.778
+  },
+  "free/ech-con-hat-ru/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.149333,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "I want my mama,\" she peeped.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.368,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.21,
+   "asr": "Ekkon hopped close and sang his tiny song as soft as a breeze.",
+   "match": 0.889
+  },
+  "free/ech-con-hat-ru/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 3.15,
+   "asr": "Ope, Ope, sleep now, little one. Your mama will find you.",
+   "match": 0.818
+  },
+  "free/ech-con-hat-ru/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.2,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "The duckling's eyes grew heavy, and she fell asleep beside the lily leaf.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.578667,
+   "lufs": -18.6,
+   "tp": -1.9,
+   "wps": 3.35,
+   "asr": "At dawn, Mother Duck came paddling along the canal and found her.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.96,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.38,
+   "asr": "Thank you for singing to my baby,\" said Mother Duck.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.069333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.44,
+   "asr": "That night, the big frogs asked Ekkon to sing the very last song.",
+   "match": 0.889
+  },
+  "free/ech-con-hat-ru/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.306667,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 2.64,
+   "asr": "His small, soft lullaby drifted over the rice field, and everyone fell fast asleep.",
+   "match": 1.0
+  },
+  "free/ech-con-hat-ru/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.984,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.26,
+   "asr": "Ek Khan smiled. A small voice can sing a whole field to sleep.",
+   "match": 0.846
+  },
+  "free/gio-bac-va-mat-troi/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.157333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.1,
+   "asr": "One cool morning, the north wind and the sun began to argue about who was stronger.",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.22,
+   "asr": "Just then, a traveler came walking down the road, wrapped in a warm cloak.",
+   "match": 0.929
+  },
+  "free/gio-bac-va-mat-troi/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.069333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.44,
+   "asr": "Whoever can make him take off his cloak is the strongest,\" said the sun.",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.237333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.71,
+   "asr": "The north wind went first, and he blew with all his might.",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.941333,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 3.55,
+   "asr": "But the harder he blew, the tighter the traveler held on to his cloak.",
+   "match": 0.929
+  },
+  "free/gio-bac-va-mat-troi/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.31,
+   "asr": "At last, the tired wind gave up and grew quiet.",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.16,
+   "asr": "Then the sun came out from behind the clouds and shone softly and warmly.",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.06,
+   "asr": "Soon the traveler smiled, wiped his brow, and took off his cloak.",
+   "match": 0.917
+  },
+  "free/gio-bac-va-mat-troi/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.24,
+   "asr": "The north wind was surprised. How did you do that so gently?",
+   "match": 1.0
+  },
+  "free/gio-bac-va-mat-troi/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.5,
+   "tp": -3.2,
+   "wps": 3.22,
+   "asr": "Kindness and warmth can do what force cannot. The sun said with a smile.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.4,
+   "tp": -3.6,
+   "wps": 2.78,
+   "asr": "One spring morning, Grandpa gave Sue a flat white seed.",
+   "match": 0.9
+  },
+  "free/hat-bi-cua-be-su/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.002667,
+   "lufs": -19.0,
+   "tp": -2.8,
+   "wps": 3.0,
+   "asr": "This is a pumpkin seed. Let's plant it together.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.35,
+   "asr": "Sue dug a little hole, dropped in the seed and padded the soil gently.",
+   "match": 0.857
+  },
+  "free/hat-bi-cua-be-su/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.7,
+   "tp": -3.5,
+   "wps": 3.64,
+   "asr": "Then he gave it a drink from his small watering can.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.832,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 2.47,
+   "asr": "The next morning, Sue ran outside, nothing.",
+   "match": 0.857
+  },
+  "free/hat-bi-cua-be-su/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.277333,
+   "lufs": -18.2,
+   "tp": -3.2,
+   "wps": 2.63,
+   "asr": "The morning after that, still nothing.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.597333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.85,
+   "asr": "Maybe I should dig it up and look,\" Sue said.",
+   "match": 0.9
+  },
+  "free/hat-bi-cua-be-su/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.221333,
+   "lufs": -18.6,
+   "tp": -3.1,
+   "wps": 2.68,
+   "asr": "Grandpa laughed softly. Seeds grow in the dark first. It is busy making roots.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.28,
+   "asr": "All it needs from you is water, sunshine, and a little patience.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.877333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.35,
+   "asr": "So Sue watered the soil each morning and sang to it each evening.",
+   "match": 0.923
+  },
+  "free/hat-bi-cua-be-su/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.365333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.27,
+   "asr": "One day, two tiny green leaves peaked out of the ground.",
+   "match": 0.909
+  },
+  "free/hat-bi-cua-be-su/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.533333,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 2.37,
+   "asr": "Ong a'i it's awake, Su shouted.",
+   "match": 0.667
+  },
+  "free/hat-bi-cua-be-su/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.197333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.86,
+   "asr": "The vine climbed up the bamboo trellies, curling and growing every day.",
+   "match": 0.917
+  },
+  "free/hat-bi-cua-be-su/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.76,
+   "asr": "Big Yellow Flowers opened and bees came to visit.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.93,
+   "asr": "Under the leaves, a round green pumpkin grew bigger and bigger.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.130667,
+   "lufs": -18.5,
+   "tp": -4.3,
+   "wps": 2.87,
+   "asr": "At last, Sue and Grandpa picked the pumpkin together.",
+   "match": 0.889
+  },
+  "free/hat-bi-cua-be-su/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.86,
+   "asr": "That evening, the whole family shared a warm pumpkin soup.",
+   "match": 1.0
+  },
+  "free/hat-bi-cua-be-su/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.112,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.68,
+   "asr": "Sue smiled. The best things grow slowly with the little patience.",
+   "match": 0.818
+  },
+  "free/little-rabbit-moon/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.946667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.2,
+   "asr": "Once upon a time, in a meadow full of soft green grass, there lived a little rabbit named Mochi.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.666667,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.0,
+   "asr": "Mochi had the fluffiest white ears and the brightest eyes you have ever seen.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-01/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.096,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.61,
+   "asr": "Every evening, when the sun went to sleep, Mochi would sit by the old oak tree and gaze up at the sky.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 2.97,
+   "asr": "High above, a round golden moon smiled down at the meadow.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.52,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.54,
+   "asr": "Hello Moon, Mochi whispered softly. You are so beautiful and so very far away.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-02/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.73,
+   "asr": "The moon shimmered and seemed to wink as if it had heard every word.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.917333,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 2.74,
+   "asr": "One night, Mochi decided to be very brave.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.330667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.48,
+   "asr": "He hopped to the top of the tallest hill, stretched his ears up high and called out, Moon, can we be friends?",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.93,
+   "asr": "The whole meadow fell silent. Even the crickets stopped their singing to listen.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.736,
+   "lufs": -18.7,
+   "tp": -3.6,
+   "wps": 2.52,
+   "asr": "Then something magical happened. The moon glowed brighter and brighter, filling the meadow with warm silver light.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.434667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.94,
+   "asr": "A gentle voice floated down like a lullaby. Little Rabbit, I have always been your friend.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-04/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.56,
+   "asr": "Every night, I shine my light so you can see the path and dream sweet dreams.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.67,
+   "asr": "Mochi smiled the biggest smile a rabbit has ever smiled.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.392,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.34,
+   "asr": "He hopped back to his cozy burrow, curled up in his soft hay bed, and closed his eyes.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.202667,
+   "lufs": -18.5,
+   "tp": -3.5,
+   "wps": 2.74,
+   "asr": "Above, the moon kept watch all night long, and Mochi slept peacefully, knowing he was never alone.",
+   "match": 1.0
+  },
+  "free/little-rabbit-moon/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.045333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 1.97,
+   "asr": "Good night, little mochi. Good night, golden moon.",
+   "match": 0.571
+  },
+  "free/little-rabbit-moon/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.626667,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 3.02,
+   "asr": "And good night to you, dear reader. Close your eyes and dream of meadows, moons, and new friends.",
+   "match": 0.914
+  },
+  "free/meo-con-chuc-ngu-ngon/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.282667,
+   "lufs": -18.4,
+   "tp": -3.2,
+   "wps": 3.04,
+   "asr": "When the sky turned violet, Little Kitten Moon yawned a big, round yawn.",
+   "match": 0.923
+  },
+  "free/meo-con-chuc-ngu-ngon/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.97,
+   "asr": "Before I sleep, I will say good night to everyone,\" she whispered.",
+   "match": 0.87
+  },
+  "free/meo-con-chuc-ngu-ngon/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.002667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 2.66,
+   "asr": "Good night, little fish, swimming slowly in your bowl.",
+   "match": 0.824
+  },
+  "free/meo-con-chuc-ngu-ngon/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.65,
+   "asr": "Good night, old clock, ticking softly on the wall.",
+   "match": 0.824
+  },
+  "free/meo-con-chuc-ngu-ngon/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.898667,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 2.82,
+   "asr": "Good night, flowers on the windowsill, folding your petals for the night.",
+   "match": 0.87
+  },
+  "free/meo-con-chuc-ngu-ngon/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.045333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.3,
+   "asr": "Good night, round moon, shining over the rooftops.",
+   "match": 0.8
+  },
+  "free/meo-con-chuc-ngu-ngon/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.3,
+   "tp": -3.9,
+   "wps": 3.28,
+   "asr": "Then Moon curled up in her basket, warm and soft as a cloud.",
+   "match": 0.923
+  },
+  "free/meo-con-chuc-ngu-ngon/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.8,
+   "tp": -3.3,
+   "wps": 2.65,
+   "asr": "The whole house whispered back, good night, little moon.",
+   "match": 0.706
+  },
+  "free/rua-con-ra-bien/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.56,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.73,
+   "asr": "On a quiet beach at Khandao, a little egg cracked open in the warm sand.",
+   "match": 0.875
+  },
+  "free/rua-con-ra-bien/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.21,
+   "asr": "Out wriggled a baby sea turtle, no bigger than a leaf.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.87,
+   "asr": "Zua Khan looked around. His brothers and sisters had already gone.",
+   "match": 0.783
+  },
+  "free/rua-con-ra-bien/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.341333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.99,
+   "asr": "Which way is the sea, he wondered.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.490667,
+   "lufs": -18.6,
+   "tp": -3.8,
+   "wps": 3.61,
+   "asr": "A little ghost crab popped out of its hole.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.11,
+   "asr": "Follow the silver light,\" said the crab. The moon always shines on the sea.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 3.59,
+   "asr": "Zua Khan looked up and saw a shining path of moonlight on the water.",
+   "match": 0.828
+  },
+  "free/rua-con-ra-bien/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.06,
+   "asr": "He began to crawl, flip-flap, flip-flap across the sand.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.554667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.52,
+   "asr": "The sand was soft and the way was long.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.112,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.16,
+   "asr": "Zoua Khan stopped to rest by a seashell. His little flippers tired.",
+   "match": 0.8
+  },
+  "free/rua-con-ra-bien/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.981333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.35,
+   "asr": "Then he heard the waves whispering, shesh, shh, come home.",
+   "match": 0.8
+  },
+  "free/rua-con-ra-bien/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.456,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.3,
+   "asr": "With one last push, Zoua Khan reached the wet sand and a gentle wave lifted him up.",
+   "match": 0.857
+  },
+  "free/rua-con-ra-bien/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.33,
+   "asr": "He was swimming, the sea felt cool and soft like a blanket.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.97,
+   "asr": "Out in the moonlit water, his brothers and sisters were waiting.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.112,
+   "lufs": -18.7,
+   "tp": -2.3,
+   "wps": 3.16,
+   "asr": "Together they swam toward their new home under a sky full of stars.",
+   "match": 1.0
+  },
+  "free/rua-con-ra-bien/page-07/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.21,
+   "asr": "And the moon kept shining softly, lighting the way for every little one.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.498667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.46,
+   "asr": "On a sunny farm, a mother duck sat on her nest until, one by one, her eggs cracked open.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.133333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.15,
+   "asr": "Out came fluffy yellow ducklings, and last of all, a big gray one.",
+   "match": 0.923
+  },
+  "free/vit-con-xau-xi/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.59,
+   "asr": "The other animals laughed. What an ugly duckling they quacked.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.090667,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 3.18,
+   "asr": "The grey duckling felt so sad that he waddled far away from home.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.154667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.37,
+   "asr": "All through the cold winter, he hid among the reeds by a frozen lake.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.237333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.09,
+   "asr": "He was lonely, but he never stopped hoping for spring.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.645333,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.23,
+   "asr": "When the warm days came back, he saw beautiful white swans gliding on the water.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.453333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.37,
+   "asr": "He bowed his head shyly, and there in the water he saw his own reflection.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.410667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.4,
+   "asr": "He was not an ugly duckling at all. He had grown into a graceful swan.",
+   "match": 1.0
+  },
+  "free/vit-con-xau-xi/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.837333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.1,
+   "asr": "The swans welcomed him and he spread his wings, happier than he had ever dreamed.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.32,
+   "asr": "In the forest of Bondone, lived a baby elephant named Bin.",
+   "match": 0.833
+  },
+  "free/voi-con-ban-don/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.152,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "Been loved splashing in the cool stream more than anything.",
+   "match": 0.9
+  },
+  "free/voi-con-ban-don/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.5,
+   "tp": -2.5,
+   "wps": 3.45,
+   "asr": "But that year the dry season was long, and the stream grew thinner and thinner.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.48,
+   "asr": "Only one small pool was left, deep in the shade of the big trees.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.154667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.89,
+   "asr": "Ben found it first and drank and drank, happily flapping his ears.",
+   "match": 0.917
+  },
+  "free/voi-con-ban-don/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.021333,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 2.97,
+   "asr": "This is my pool,\" he thought.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.73,
+   "asr": "Then a little deer, a squirrel and two sunbirds came out of the bushes.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.858667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.7,
+   "asr": "They were very thirsty, but the banks were steep and they were too small to reach the water.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.41,
+   "asr": "Ben looked at their dry little faces and thought for a moment.",
+   "match": 0.917
+  },
+  "free/voi-con-ban-don/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 4.08,
+   "asr": "Then he dipped his trunk into the pool and filled it to the brim.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.86,
+   "asr": "Wush, been sprayed a gentle shower over his new friends.",
+   "match": 0.8
+  },
+  "free/voi-con-ban-don/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.282667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.04,
+   "asr": "The deer drank, the squirrel giggled, and the sunbirds bathed in the sparkles.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 2.59,
+   "asr": "Bin Laugh 2, sharing felt even better than splashing alone.",
+   "match": 0.8
+  },
+  "free/voi-con-ban-don/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.242667,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.24,
+   "asr": "That evening, clouds rolled over the hills, and the first rain of the season began to fall.",
+   "match": 1.0
+  },
+  "free/voi-con-ban-don/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.584,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.4,
+   "asr": "The friends danced together in the rain, and that night they slept side by side under the big trees.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.56,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.73,
+   "asr": "Long ago, the sixth Hoon King wanted to choose which son would be king after him.",
+   "match": 0.909
+  },
+  "premium/banh-chung-banh-giay/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.221333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.45,
+   "asr": "He said, bring a gift for our ancestors at Tet, and the most meaningful gift will win.",
+   "match": 0.914
+  },
+  "premium/banh-chung-banh-giay/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.34,
+   "asr": "The princes searched far and wide for rare treasures from the forests and the sea.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.645333,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.01,
+   "asr": "But the youngest prince, Long Leo, was poor and lived simply, growing rice.",
+   "match": 0.815
+  },
+  "premium/banh-chung-banh-giay/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.53,
+   "asr": "Long Leo worried, I have no treasures, so what can I give?",
+   "match": 0.8
+  },
+  "premium/banh-chung-banh-giay/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.066667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.59,
+   "asr": "One night, a kind spirit came to him in a dream.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.066667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 2.93,
+   "asr": "Nothing is more precious than rice, said the Spirit.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 1.744,
+   "lufs": -18.5,
+   "tp": -4.1,
+   "wps": 3.44,
+   "asr": "Use it to make your gift.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.669333,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "Long Leo wrapped sticky rice, green beans, and pork in green leaves to make a square cake.",
+   "match": 0.857
+  },
+  "premium/banh-chung-banh-giay/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.728,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.95,
+   "asr": "Then he pounded sticky rice into a soft, round, white cake.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.19,
+   "asr": "On Tet, the king tasted every gift and smiled at the two simple cakes.",
+   "match": 0.897
+  },
+  "premium/banh-chung-banh-giay/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.434667,
+   "lufs": -18.7,
+   "tp": -2.6,
+   "wps": 3.5,
+   "asr": "The square cake is like the Earth, and the round cake is like the sky, Long Leo explained.",
+   "match": 0.865
+  },
+  "premium/banh-chung-banh-giay/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.178667,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 3.48,
+   "asr": "The king was moved and said, these cakes show love for our land and thanks to our parents.",
+   "match": 1.0
+  },
+  "premium/banh-chung-banh-giay/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.426667,
+   "lufs": -18.7,
+   "tp": -4.8,
+   "wps": 4.12,
+   "asr": "He chose Long Leo to be the next king.",
+   "match": 0.737
+  },
+  "premium/banh-chung-banh-giay/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.837333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.51,
+   "asr": "Ever since, Vietnamese families make banh chung and banh xe for tet.",
+   "match": 0.483
+  },
+  "premium/banh-chung-banh-giay/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.93,
+   "asr": "They share them together, giving thanks for rice, family, and home.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.53,
+   "asr": "Long ago, there was a long, dry summer with no rain at all.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.984,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.01,
+   "asr": "The rivers were empty and the plants and animals were very thirsty.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.61,
+   "asr": "A little toad said, let's go up to the sky and ask the Jade Emperor for rain.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 3.61,
+   "asr": "Along the way, a crab, a bear, a tiger, some bees, and a fox came along too.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.28,
+   "asr": "When they reached the Sky Palace, the toad bravely beat the big drum.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.9,
+   "tp": -2.7,
+   "wps": 2.62,
+   "asr": "Boom, boom, boom, the sound echoed through the clouds.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.178667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.09,
+   "asr": "The thunder god came out grumbling, but the bees buzzed and the friends stood close together.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.25,
+   "asr": "Seeing them so united, the Thunder God took them to see the Jade Emperor.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.370667,
+   "lufs": -18.4,
+   "tp": -3.3,
+   "wps": 3.17,
+   "asr": "The little toad bowed and said, Your Majesty, the earth has had no rain for so long.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.474667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "The plants are dry and the animals are thirsty, so please send us rain.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.11,
+   "asr": "The Jade Emperor was surprised that such a small toad was so brave.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.642667,
+   "lufs": -18.8,
+   "tp": -3.1,
+   "wps": 3.29,
+   "asr": "He called the rain god, and soon cool rain began to fall.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.114667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.32,
+   "asr": "From now on, said the jade emperor, when the toad grinds his teeth, I will send rain.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.301333,
+   "lufs": -18.9,
+   "tp": -2.5,
+   "wps": 3.03,
+   "asr": "The friends cheered and hurried home through the falling rain.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.194667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "The rivers filled up and the fields turned green again.",
+   "match": 1.0
+  },
+  "premium/coc-kien-troi/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "That is why people say, the toad is the sky's uncle.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.7,
+   "tp": -2.5,
+   "wps": 3.21,
+   "asr": "At the edge of a bamboo grove lived a little firefly named Ma.",
+   "match": 0.923
+  },
+  "premium/dom-dom-soi-duong/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.72,
+   "asr": "Muzz Light was still very small and it flickered on and off.",
+   "match": 0.88
+  },
+  "premium/dom-dom-soi-duong/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 2.64,
+   "asr": "Every evening, the big fireflies twinkled over the rice fields.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.6,
+   "tp": -3.8,
+   "wps": 3.44,
+   "asr": "Mo watched them and wished, when will my light shine like that?",
+   "match": 0.917
+  },
+  "premium/dom-dom-soi-duong/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.344,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.29,
+   "asr": "One night, Ma heard a tiny sniffle near the bamboo roots.",
+   "match": 0.909
+  },
+  "premium/dom-dom-soi-duong/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.37,
+   "asr": "It was little Hedgehog who had wandered too far and lost his way.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.344,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.29,
+   "asr": "It's so dark I can't find my way home,\" he whispered.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.384,
+   "lufs": -18.7,
+   "tp": -3.5,
+   "wps": 3.36,
+   "asr": "I'll light the way for you, said Ma.",
+   "match": 0.875
+  },
+  "premium/dom-dom-soi-duong/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.4,
+   "tp": -3.0,
+   "wps": 3.41,
+   "asr": "but Ma hurried so much that her little light sputtered and blinked.",
+   "match": 0.917
+  },
+  "premium/dom-dom-soi-duong/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.152,
+   "lufs": -18.5,
+   "tp": -3.9,
+   "wps": 3.49,
+   "asr": "Must stopped and took a slow deep breath in and out.",
+   "match": 0.909
+  },
+  "premium/dom-dom-soi-duong/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.728,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.95,
+   "asr": "Her light grew calm and steady, like a tiny warm lantern.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.816,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 2.49,
+   "asr": "Slowly, slowly, Ma flew ahead, and little hedgehog followed the gentle glow.",
+   "match": 0.917
+  },
+  "premium/dom-dom-soi-duong/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.197333,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.34,
+   "asr": "Passed the old stone well and over the little wooden bridge, they went together.",
+   "match": 0.929
+  },
+  "premium/dom-dom-soi-duong/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.578667,
+   "lufs": -18.6,
+   "tp": -4.2,
+   "wps": 3.07,
+   "asr": "At last, they saw mother hedgehog waiting under the banana tree.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.49,
+   "asr": "Little hedgehog ran into her arms and everyone smiled.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.28,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.35,
+   "asr": "On the way home, must light glowed softly and steadily.",
+   "match": 0.857
+  },
+  "premium/dom-dom-soi-duong/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.3,
+   "tp": -3.0,
+   "wps": 3.68,
+   "asr": "It was still a small light, but tonight it was just enough.",
+   "match": 1.0
+  },
+  "premium/dom-dom-soi-duong/page-08/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.813333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.88,
+   "asr": "Good night bamboo grove, maw whispered and curled up to sleep.",
+   "match": 0.909
+  },
+  "premium/ho-guom/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.770667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.92,
+   "asr": "Long ago, the land was troubled and people longed for peace.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.965333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.02,
+   "asr": "The dragon king, who lived beneath the waters, decided to lend them a magic sword.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.282667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.5,
+   "asr": "A fisherman named Leitun cast his net and pulled up a shiny blade.",
+   "match": 0.857
+  },
+  "premium/ho-guom/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.47,
+   "asr": "On it were two words, 20n, which mean following heaven.",
+   "match": 0.783
+  },
+  "premium/ho-guom/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.45,
+   "asr": "Later, the leader lay lye saw a strange light shining in a banyan tree.",
+   "match": 0.828
+  },
+  "premium/ho-guom/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.23,
+   "asr": "There he found a jeweled sword handle, and it fit the blade perfectly.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.3,
+   "tp": -3.7,
+   "wps": 3.46,
+   "asr": "With the magic sword, Leiloi and his friends grew brave and strong.",
+   "match": 0.846
+  },
+  "premium/ho-guom/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.554667,
+   "lufs": -18.4,
+   "tp": -3.1,
+   "wps": 3.13,
+   "asr": "Together, they brought peace back to the land.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.642667,
+   "lufs": -18.5,
+   "tp": -3.3,
+   "wps": 3.84,
+   "asr": "Once sunny day, King Le Lai went boating on Ta Vong Lake.",
+   "match": 0.538
+  },
+  "premium/ho-guom/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.237333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.78,
+   "asr": "Suddenly, a great golden turtle rose from the water.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.541333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.43,
+   "asr": "The dragon king lent you his sword, said the turtle. Now that there is peace, please give it back.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.96,
+   "lufs": -18.7,
+   "tp": -3.4,
+   "wps": 3.04,
+   "asr": "The king smiled and gently held out the sword.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.688,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.41,
+   "asr": "The turtle took the sword in its mouth and dove down into the deep, quiet water.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.874667,
+   "lufs": -18.5,
+   "tp": -3.0,
+   "wps": 3.83,
+   "asr": "A soft glow shimmered on the lake for a long time.",
+   "match": 1.0
+  },
+  "premium/ho-guom/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.2,
+   "tp": -2.9,
+   "wps": 3.72,
+   "asr": "From then on, the lake was called Ho Giam, the lake of the returned sword.",
+   "match": 0.839
+  },
+  "premium/ho-guom/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.221333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.45,
+   "asr": "It still sits in the heart of Hanoi, calm and green, reminding us to cherish peace.",
+   "match": 0.882
+  },
+  "premium/mai-an-tiem/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 3.38,
+   "asr": "Long ago, a young man named Myon Teum lived at the King's Palace.",
+   "match": 0.786
+  },
+  "premium/mai-an-tiem/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.33,
+   "asr": "He believed that everything we have comes from our own hard work.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.882667,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.4,
+   "asr": "The king did not like these words, so he sent An-Tiam and his family to a faraway island.",
+   "match": 0.923
+  },
+  "premium/mai-an-tiem/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.0,
+   "asr": "The island had only sand, rocks and the wide blue sea.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.389333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 4.1,
+   "asr": "On, T.M. did not give up, so he built a little hut and caught fish to eat.",
+   "match": 0.889
+  },
+  "premium/mai-an-tiem/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 2.59,
+   "asr": "His wife and children gathered shells and planted small gardens.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.56,
+   "asr": "One day, a flock of birds flew by and dropped some black seeds on the sand.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.75,
+   "asr": "On T.M. thought, if the birds can eat it, people can eat it too.",
+   "match": 0.867
+  },
+  "premium/mai-an-tiem/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.938667,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.06,
+   "asr": "He planted the seeds and watered them every day.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.453333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.69,
+   "asr": "Soon, long green vines grew big round fruits with dark green stripes.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.237333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.78,
+   "asr": "Inside, the fruit was bright red, juicy and sweet.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.512,
+   "lufs": -18.7,
+   "tp": -4.2,
+   "wps": 3.58,
+   "asr": "They called it Zoua Hau, the watermelon.",
+   "match": 0.625
+  },
+  "premium/mai-an-tiem/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.474667,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.58,
+   "asr": "Antium carved his name on some melons and set them floating on the sea.",
+   "match": 0.867
+  },
+  "premium/mai-an-tiem/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.901333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.06,
+   "asr": "Sailors found them and came to the island to trade rice and cloth for watermelons.",
+   "match": 1.0
+  },
+  "premium/mai-an-tiem/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.901333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.06,
+   "asr": "When the king heard the story, he understood and welcomed An Tiam's family home.",
+   "match": 0.897
+  },
+  "premium/mai-an-tiem/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.109333,
+   "lufs": -18.3,
+   "tp": -2.7,
+   "wps": 3.22,
+   "asr": "And that is how the sweet watermelon came to Vietnam.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.877333,
+   "lufs": -18.8,
+   "tp": -2.1,
+   "wps": 3.35,
+   "asr": "High above a green tea hill floated a little cloud named Bone.",
+   "match": 0.88
+  },
+  "premium/may-nho-lam-mua/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.2,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "Bone was very shy and often hid behind the hilltop.",
+   "match": 0.857
+  },
+  "premium/may-nho-lam-mua/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.216,
+   "lufs": -18.7,
+   "tp": -2.5,
+   "wps": 2.8,
+   "asr": "The big clouds rumbled and poured down heavy rain.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.045333,
+   "lufs": -18.4,
+   "tp": -3.1,
+   "wps": 3.28,
+   "asr": "I could never be that loud. Bone thought quietly.",
+   "match": 0.842
+  },
+  "premium/may-nho-lam-mua/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.917333,
+   "lufs": -18.8,
+   "tp": -1.5,
+   "wps": 3.09,
+   "asr": "One hot summer, the T-hill grew very dry.",
+   "match": 0.889
+  },
+  "premium/may-nho-lam-mua/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.770667,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 2.92,
+   "asr": "The little tea buds drooped and the wildflowers bowed their heads.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-03/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.85,
+   "asr": "A tiny sprout looked up and whispered, I'm so thirsty.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.490667,
+   "lufs": -18.6,
+   "tp": -3.5,
+   "wps": 3.61,
+   "asr": "Boen wanted to help, but she was afraid.",
+   "match": 0.824
+  },
+  "premium/may-nho-lam-mua/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.682667,
+   "lufs": -18.6,
+   "tp": -3.6,
+   "wps": 3.35,
+   "asr": "What if my reign is too small?\" she wondered.",
+   "match": 0.889
+  },
+  "premium/may-nho-lam-mua/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.813333,
+   "lufs": -18.4,
+   "tp": -3.3,
+   "wps": 3.15,
+   "asr": "A gentle breeze came by and said, small rain is still rain.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.810667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 2.85,
+   "asr": "Just begin softly one drop at a time.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.642667,
+   "lufs": -18.6,
+   "tp": -3.0,
+   "wps": 3.84,
+   "asr": "So, Bone took a breath and let go of one little drop. Pit.",
+   "match": 0.889
+  },
+  "premium/may-nho-lam-mua/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.661333,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.01,
+   "asr": "Then another and another, soft as a whisper.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.810667,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.2,
+   "asr": "A fine, gentle rain fell over the whole hill.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.728,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 2.95,
+   "asr": "The tea buds lifted their leaves, and the flowers opened again.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.322667,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 3.31,
+   "asr": "The tiny sprout stretched up and said, Thank you, BONG!",
+   "match": 0.857
+  },
+  "premium/may-nho-lam-mua/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.31,
+   "asr": "As the sun went down, a soft rainbow appeared over the hill.",
+   "match": 1.0
+  },
+  "premium/may-nho-lam-mua/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.97,
+   "asr": "That evening, Bone did not hide. She floated gently, feeling light and happy.",
+   "match": 0.889
+  },
+  "premium/nang-tien-oc/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.898667,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.08,
+   "asr": "Long ago, a poor old woman lived alone beside a lotus pond.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.5,
+   "asr": "Every day she caught snails and crabs to sell at the market.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-01/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.282667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.04,
+   "asr": "One dawn, she found a little snail whose shell shimmered like green jade.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.666667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.86,
+   "asr": "You are too lovely to sell,\" she said, and she placed it in the water jar at home.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.365333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.57,
+   "asr": "Every day she gave it fresh water and talked to it softly.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.71,
+   "asr": "From then on, something wonderful happened whenever she came home.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.34,
+   "asr": "The floor was swept, the garden was watered, and warm rice waited on the tray.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.837333,
+   "lufs": -18.3,
+   "tp": -2.7,
+   "wps": 3.1,
+   "asr": "One morning, she pretended to go out, then tiptoed back and hid behind the door.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.47,
+   "asr": "She watched as a lovely young woman stepped out of the snail shell.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.877333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.35,
+   "asr": "The fairy swept the floor, cooked the rice and hummed a gentle song.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.218667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.32,
+   "asr": "The old woman crept to the jar and tucked the empty shells safely away.",
+   "match": 0.929
+  },
+  "premium/nang-tien-oc/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.69,
+   "asr": "Then she hugged the fairy and said, please stay with me, my dear daughter.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.085333,
+   "lufs": -18.6,
+   "tp": -3.5,
+   "wps": 2.88,
+   "asr": "The fairy smiled and she stayed.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.264,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 3.42,
+   "asr": "From then on, the two of them lived happily together, caring for each other as mother and daughter.",
+   "match": 1.0
+  },
+  "premium/nang-tien-oc/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.984,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 2.76,
+   "asr": "And every summer, the lotus pond bloomed pink outside their door.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.64,
+   "asr": "High in the night, Sky lived a young star named T.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.090667,
+   "lufs": -19.0,
+   "tp": -3.1,
+   "wps": 3.42,
+   "asr": "Tea was the smallest star of all, no bigger than a grain of rice.",
+   "match": 0.929
+  },
+  "premium/ngoi-sao-be-ti/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.31,
+   "asr": "Every night, tea watched the round moon light up the whole valley.",
+   "match": 0.917
+  },
+  "premium/ngoi-sao-be-ti/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.41,
+   "asr": "My light is so small, who could it ever help? T-Side.",
+   "match": 0.917
+  },
+  "premium/ngoi-sao-be-ti/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.045333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.28,
+   "asr": "One night, thick clouds rolled in and covered the moon.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.917333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.74,
+   "asr": "The valley became very dark and very quiet.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.197333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.34,
+   "asr": "In a little stilt house on the mountainside, a girl named Lawn woke up.",
+   "match": 0.929
+  },
+  "premium/ngoi-sao-be-ti/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.7,
+   "tp": -3.2,
+   "wps": 3.98,
+   "asr": "She looked out of the window, but she could not see anything at all.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-04/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.578667,
+   "lufs": -18.7,
+   "tp": -3.3,
+   "wps": 3.07,
+   "asr": "Where has all the light gone? She whispered, holding her blanket.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.450667,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 2.9,
+   "asr": "High above, T spotted a tiny gap between the clouds.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.96,
+   "lufs": -18.7,
+   "tp": -3.3,
+   "wps": 3.04,
+   "asr": "T. Sean is brightly as a small star can.",
+   "match": 0.778
+  },
+  "premium/ngoi-sao-be-ti/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.877333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.09,
+   "asr": "A thin silver beam slipped through the gap and into Lawn's window.",
+   "match": 0.917
+  },
+  "premium/ngoi-sao-be-ti/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.301333,
+   "lufs": -18.5,
+   "tp": -4.2,
+   "wps": 2.73,
+   "asr": "Lawn smiled, there you are little star, she said.",
+   "match": 0.889
+  },
+  "premium/ngoi-sao-be-ti/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.7,
+   "tp": -3.8,
+   "wps": 3.03,
+   "asr": "Lawn was not worried anymore. She lay down and closed her eyes.",
+   "match": 0.917
+  },
+  "premium/ngoi-sao-be-ti/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.008,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.79,
+   "asr": "In the garden, a sleepy mother bird saw the light too, and found her way back to her nest.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.76,
+   "asr": "All night long, tea globes softly, small and warm.",
+   "match": 0.778
+  },
+  "premium/ngoi-sao-be-ti/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.794667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "T no longer wished to be bigger. A small light could still warm someone's dreams.",
+   "match": 1.0
+  },
+  "premium/ngoi-sao-be-ti/page-08/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 2.45,
+   "asr": "And far below, Lon slept peacefully until morning.",
+   "match": 0.875
+  },
+  "premium/qua-va-binh-nuoc/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.48,
+   "asr": "On a hot summer day, a thirsty crow flew over a sunny stone path.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -19.0,
+   "tp": -1.7,
+   "wps": 3.04,
+   "asr": "He looked everywhere for water, but every puddle had dried up.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.06,
+   "asr": "At last, he spotted a tall clay pitcher beside a garden wall.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.5,
+   "tp": -3.9,
+   "wps": 3.89,
+   "asr": "But the water was right at the bottom, and his beak could not reach it.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.386667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.84,
+   "asr": "Crow tried to tip the pitcher over, but it was far too heavy.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.490667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 4.01,
+   "asr": "So he sat on the wall and thought very hard.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.066667,
+   "lufs": -18.3,
+   "tp": -4.4,
+   "wps": 3.26,
+   "asr": "Then he noticed the little pebbles scattered along the path.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.69,
+   "asr": "He picked one up in his beak and dropped it into the pitcher. Plink.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.981333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.35,
+   "asr": "1 pebble, 2 pebbles, 10 pebbles, 20.",
+   "match": 0.429
+  },
+  "premium/qua-va-binh-nuoc/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.981333,
+   "lufs": -19.2,
+   "tp": -2.9,
+   "wps": 3.02,
+   "asr": "With every pebble, the water rose a little higher.",
+   "match": 1.0
+  },
+  "premium/qua-va-binh-nuoc/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.4,
+   "tp": -3.7,
+   "wps": 3.21,
+   "asr": "At last, the cool water reach the top and crow drank and drank.",
+   "match": 0.923
+  },
+  "premium/qua-va-binh-nuoc/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.770667,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.71,
+   "asr": "He fluffed his feathers and caught a happy thank you to the little pebbles.",
+   "match": 0.929
+  },
+  "premium/rua-va-tho/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.050667,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.56,
+   "asr": "In a bright green woodland lived a hare, who loved to boast about how fast he could run.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.0,
+   "asr": "No one is quicker than me,\" he said, bouncing in circles.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.96,
+   "lufs": -19.1,
+   "tp": -2.8,
+   "wps": 2.7,
+   "asr": "Tordis smiled slowly, shall we have a race?",
+   "match": 0.875
+  },
+  "premium/rua-va-tho/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.322667,
+   "lufs": -18.4,
+   "tp": -3.0,
+   "wps": 3.01,
+   "asr": "Hair laughs so hard that both his ears flop down.",
+   "match": 0.7
+  },
+  "premium/rua-va-tho/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.517333,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 2.88,
+   "asr": "Squirrel drew a starting line, and all the woodland animals gathered to watch.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "Ready, set, go! Hair zoomed away and tortoise took one small step.",
+   "match": 0.917
+  },
+  "premium/rua-va-tho/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 2.98,
+   "asr": "Halfway along, Hare looked back and could not even see tortoise.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.410667,
+   "lufs": -18.4,
+   "tp": -2.7,
+   "wps": 3.63,
+   "asr": "I have time for a nap,\" he yawned, and he lay down under a shady tree.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.11,
+   "asr": "Tordis kept walking, step by step, across the brook and up the hill.",
+   "match": 0.923
+  },
+  "premium/rua-va-tho/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.130667,
+   "lufs": -18.3,
+   "tp": -3.8,
+   "wps": 3.19,
+   "asr": "Even when his legs felt tired, he did not stop.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.73,
+   "asr": "When hair woke up, the sun was low, and he dashed toward the finish.",
+   "match": 0.929
+  },
+  "premium/rua-va-tho/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.834667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.87,
+   "asr": "but tortoise was already crossing the line as the animals cheered.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.261333,
+   "lufs": -18.8,
+   "tp": -3.5,
+   "wps": 3.05,
+   "asr": "Hare's ears drooped. You were slow, but you never gave up, he said.",
+   "match": 1.0
+  },
+  "premium/rua-va-tho/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "Tordis smiled, and the two friends walked home together, nice and slow.",
+   "match": 0.917
+  },
+  "premium/so-dua/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.5,
+   "tp": -3.6,
+   "wps": 3.04,
+   "asr": "Long ago, a kind old couple lived beside the rice fields.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.245333,
+   "lufs": -18.6,
+   "tp": -3.3,
+   "wps": 3.04,
+   "asr": "They longed for child and one day a baby boy arrived, snug and round inside a coconut shell.",
+   "match": 0.973
+  },
+  "premium/so-dua/page-01/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.045333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.61,
+   "asr": "His mother hugged him close and named him Sazua.",
+   "match": 0.8
+  },
+  "premium/so-dua/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.368,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 4.12,
+   "asr": "When Sawzua grew bigger, he asked to herd goats for the rich man of the village.",
+   "match": 0.882
+  },
+  "premium/so-dua/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.688,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.77,
+   "asr": "Everyone laughed, but every evening his goats came home round, full and happy.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.624,
+   "lufs": -18.6,
+   "tp": -2.5,
+   "wps": 3.46,
+   "asr": "The rich man had three daughters, and they took turns bringing Sazua his lunch.",
+   "match": 0.867
+  },
+  "premium/so-dua/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.306667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.83,
+   "asr": "The two older sisters wrinkled their noses, but the youngest always spoke to him kindly.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.602667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.04,
+   "asr": "One noon, the youngest sister heard sweet flute music drifting down from the hill.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.096,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.44,
+   "asr": "She saw a gentle young man playing under a tree, but when she came closer, only saw Zua was there.",
+   "match": 0.878
+  },
+  "premium/so-dua/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 4.04,
+   "asr": "Sazua asked his mother to tell the rich man that he wished to marry.",
+   "match": 0.867
+  },
+  "premium/so-dua/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.352,
+   "lufs": -18.6,
+   "tp": -3.0,
+   "wps": 3.62,
+   "asr": "The rich man asked for a jar of gold, 10 rolls of silk and 10 fat pigs, sure it could never be done.",
+   "match": 0.913
+  },
+  "premium/so-dua/page-05/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.3,
+   "tp": -2.8,
+   "wps": 3.48,
+   "asr": "On the wedding day, every gift was there, laid out neatly in the yard.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.88,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.07,
+   "asr": "The older sisters turned away, but the youngest smiled and said, I will marry him.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.368,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.89,
+   "asr": "At the wedding feast, Saw Zua stepped out of his shell as a handsome young man.",
+   "match": 0.848
+  },
+  "premium/so-dua/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.917333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 2.74,
+   "asr": "Everyone gasped and then the whole village cheered.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.770667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.98,
+   "asr": "Saw Zua study day and night by the light of a little oil lamp.",
+   "match": 0.759
+  },
+  "premium/so-dua/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.285333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.22,
+   "asr": "He came first in the rile exam and became a wise official who cared for the people.",
+   "match": 0.941
+  },
+  "premium/so-dua/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.6,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.61,
+   "asr": "The two older sisters felt ashamed of how they had laughed at him.",
+   "match": 1.0
+  },
+  "premium/so-dua/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.234667,
+   "lufs": -18.5,
+   "tp": -4.4,
+   "wps": 3.58,
+   "asr": "Saw Zua forgave them with a smile.",
+   "match": 0.667
+  },
+  "premium/so-dua/page-08/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.56,
+   "lufs": -18.3,
+   "tp": -2.6,
+   "wps": 3.07,
+   "asr": "And the village remembered the youngest sister's kind heart for a long, long time.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.197333,
+   "lufs": -18.9,
+   "tp": -2.0,
+   "wps": 3.57,
+   "asr": "Long ago, the 18th Hoon King had a lovely daughter named Mi Nuong.",
+   "match": 0.643
+  },
+  "premium/son-tinh-thuy-tinh/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.576,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.49,
+   "asr": "Two mighty spirits came to ask to marry her.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.453333,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.37,
+   "asr": "Sun Tin, the mountain spirit, could raise hills with a wave of his hand.",
+   "match": 0.828
+  },
+  "premium/son-tinh-thuy-tinh/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.514667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.7,
+   "asr": "Tweet in the water spirit could call the rain and the wind.",
+   "match": 0.8
+  },
+  "premium/son-tinh-thuy-tinh/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 3.23,
+   "asr": "The king said, whoever brings the wedding gifts first may marry my daughter.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.416,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.12,
+   "asr": "He asked for an elephant with nine tusks, a rooster with nine spurs, and a horse with nine red mains.",
+   "match": 0.95
+  },
+  "premium/son-tinh-thuy-tinh/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.28,
+   "asr": "Early the next morning, Sun Tin arrived first with all the gifts.",
+   "match": 0.8
+  },
+  "premium/son-tinh-thuy-tinh/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.362667,
+   "lufs": -19.1,
+   "tp": -3.0,
+   "wps": 3.81,
+   "asr": "He took me new-ung home to his mountain.",
+   "match": 0.667
+  },
+  "premium/son-tinh-thuy-tinh/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.981333,
+   "lufs": -18.7,
+   "tp": -5.0,
+   "wps": 3.35,
+   "asr": "When Tweetin arrived late, he was very upset.",
+   "match": 0.778
+  },
+  "premium/son-tinh-thuy-tinh/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.7,
+   "tp": -2.3,
+   "wps": 3.53,
+   "asr": "He called the rain and the wind, and the river rose higher and higher.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.898667,
+   "lufs": -18.3,
+   "tp": -3.3,
+   "wps": 3.33,
+   "asr": "But Sun Tin calmly raised the hills even higher, one by one.",
+   "match": 0.8
+  },
+  "premium/son-tinh-thuy-tinh/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.538667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.86,
+   "asr": "The villagers worked together, carrying earth and stones to keep their homes safe.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.624,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.46,
+   "asr": "At last, Tweetin grew tired, and the water flowed slowly back to the sea.",
+   "match": 0.867
+  },
+  "premium/son-tinh-thuy-tinh/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.21,
+   "asr": "The sun came out and the rice fields turned green again.",
+   "match": 1.0
+  },
+  "premium/son-tinh-thuy-tinh/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.581333,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 3.49,
+   "asr": "Some say Tweet-In still remembers, and that is why the rains come each summer.",
+   "match": 0.839
+  },
+  "premium/son-tinh-thuy-tinh/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.11,
+   "asr": "And each year, people help one another stay safe, just like long ago.",
+   "match": 1.0
+  },
+  "premium/su-tich-trau-cau/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.776,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.29,
+   "asr": "Long ago, two brothers named Ton and Long look so alike that even their neighbors mix them up.",
+   "match": 0.757
+  },
+  "premium/su-tich-trau-cau/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -19.0,
+   "tp": -2.6,
+   "wps": 2.92,
+   "asr": "They went everywhere together, like two leaves on one branch.",
+   "match": 1.0
+  },
+  "premium/su-tich-trau-cau/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.008,
+   "lufs": -18.5,
+   "tp": -1.7,
+   "wps": 3.39,
+   "asr": "Ton, the older brother, married a kind young woman, and the three of them lived together.",
+   "match": 0.909
+  },
+  "premium/su-tich-trau-cau/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.6,
+   "tp": -4.1,
+   "wps": 3.83,
+   "asr": "But Tan was busier now, and Long began to feel a little left out.",
+   "match": 0.828
+  },
+  "premium/su-tich-trau-cau/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.434667,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 2.94,
+   "asr": "One evening, the young wife greeted Long as her husband, because the brothers look so alike.",
+   "match": 0.875
+  },
+  "premium/su-tich-trau-cau/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.048,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.46,
+   "asr": "The house fell quiet and long thought sadly, maybe I am in the way.",
+   "match": 0.929
+  },
+  "premium/su-tich-trau-cau/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.474667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 2.91,
+   "asr": "Long quietly left home and walked until he reached a wide, rushing stream.",
+   "match": 0.923
+  },
+  "premium/su-tich-trau-cau/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.669333,
+   "lufs": -18.5,
+   "tp": -2.6,
+   "wps": 3.35,
+   "asr": "He sat on the bank, missing his brother, and waited so long that he became a smooth white stone.",
+   "match": 1.0
+  },
+  "premium/su-tich-trau-cau/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.789333,
+   "lufs": -18.5,
+   "tp": -3.4,
+   "wps": 3.94,
+   "asr": "Tan missed his brother and set out to find him.",
+   "match": 0.857
+  },
+  "premium/su-tich-trau-cau/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.754667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "At the stream, he stood beside the white stone until he grew into a tall, slender Erika palm.",
+   "match": 0.944
+  },
+  "premium/su-tich-trau-cau/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.426667,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.3,
+   "asr": "The young wife search for her husband too.",
+   "match": 0.875
+  },
+  "premium/su-tich-trau-cau/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 6.608,
+   "lufs": -18.5,
+   "tp": -2.3,
+   "wps": 3.03,
+   "asr": "When she found the palm, she wrapped her arms around it and became a green betel vine, winding gently upward.",
+   "match": 1.0
+  },
+  "premium/su-tich-trau-cau/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.15,
+   "asr": "Years later, a kind king passed by and heard the story.",
+   "match": 1.0
+  },
+  "premium/su-tich-trau-cau/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 7.248,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.59,
+   "asr": "He folded a betel leaf around a slice of Erica with a pinch of white lime, and it turned a warm red like a loving heart.",
+   "match": 0.962
+  },
+  "premium/su-tich-trau-cau/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 7.525333,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 2.92,
+   "asr": "Since then, at Vietnamese weddings and at Tet, B'telle and Erika are offered first, as a wish for love and togetherness.",
+   "match": 0.837
+  },
+  "premium/su-tich-trau-cau/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.453333,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 2.25,
+   "asr": "As grandparents still say, a betel leaf begins every conversation.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.133333,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.15,
+   "asr": "On the Golden Savanna, a great lion lay sleeping in the warm sun.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.386667,
+   "lufs": -18.8,
+   "tp": -3.5,
+   "wps": 3.25,
+   "asr": "A tiny mouse scampered by and ran right over his nose.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.6,
+   "tp": -3.0,
+   "wps": 3.68,
+   "asr": "The lion woke up and caught the mouse under one big paw.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.3,
+   "tp": -2.6,
+   "wps": 3.24,
+   "asr": "Please let me go, Squeak Mouse. One day I might help you.",
+   "match": 0.917
+  },
+  "premium/su-tu-va-chuot/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.93,
+   "asr": "The lion chuckled, how could someone so small ever help me?",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.832,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.18,
+   "asr": "but he lifted his paw and mouse dashed away.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.28,
+   "asr": "A few days later, the lion stepped into a hunter's rope net.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.8,
+   "tp": -2.8,
+   "wps": 3.04,
+   "asr": "He pulled and roared, but the ropes only held him tighter.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.365333,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.57,
+   "asr": "Mouse heard the roar and came running as fast as she could.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 2.58,
+   "asr": "She nibbled and nibbled, snipping one rope after another.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.194667,
+   "lufs": -18.4,
+   "tp": -3.7,
+   "wps": 3.13,
+   "asr": "Soon the lion stepped free and bowed his great head.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.86,
+   "asr": "Thank you, little friend,\" he said. Small can be mighty.",
+   "match": 1.0
+  },
+  "premium/su-tu-va-chuot/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.7,
+   "tp": -3.4,
+   "wps": 3.8,
+   "asr": "From that day on, the lion and the mouse were the best of friends.",
+   "match": 1.0
+  },
+  "premium/tam-cam/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.474667,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.35,
+   "asr": "Long ago, there lived a gentle girl named Tum and her stepsister, Com.",
+   "match": 0.786
+  },
+  "premium/tam-cam/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.173333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.78,
+   "asr": "TUM worked hard all day while COM liked to play.",
+   "match": 0.727
+  },
+  "premium/tam-cam/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.114667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.13,
+   "asr": "One day, their stepmother said, whoever catches the most fish will win a red silk top.",
+   "match": 1.0
+  },
+  "premium/tam-cam/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.3,
+   "tp": -3.3,
+   "wps": 3.89,
+   "asr": "Tum filled her basket, but calm tricked her and took the fish home.",
+   "match": 0.786
+  },
+  "premium/tam-cam/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.709333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.82,
+   "asr": "Tum sat by the pond and cried, and then a kind old fairy named boot appeared.",
+   "match": 0.824
+  },
+  "premium/tam-cam/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.264,
+   "lufs": -18.5,
+   "tp": -3.5,
+   "wps": 3.23,
+   "asr": "Don't cry, my child,\" said Boot. Look, one little goby fish is still in your basket.",
+   "match": 0.909
+  },
+  "premium/tam-cam/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 4.24,
+   "asr": "Tum put the little fish in the well and shared her rice with it every day.",
+   "match": 0.909
+  },
+  "premium/tam-cam/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.517333,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.54,
+   "asr": "She sang, boom, boom, bong, bong, come and eat my gold and silver rice.",
+   "match": 0.667
+  },
+  "premium/tam-cam/page-04/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.24,
+   "lufs": -18.7,
+   "tp": -3.6,
+   "wps": 3.77,
+   "asr": "Later, boot helped the little fish swim off to the wide river, safe and free.",
+   "match": 0.903
+  },
+  "premium/tam-cam/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.989333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.51,
+   "asr": "Soon the king held a grand festival, but the stepmother mixed two kinds of rice together for tum to sort.",
+   "match": 0.927
+  },
+  "premium/tam-cam/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.856,
+   "lufs": -18.7,
+   "tp": -2.7,
+   "wps": 3.37,
+   "asr": "Boots and a flock of little sparrows, and they sorted every grain.",
+   "match": 0.8
+  },
+  "premium/tam-cam/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.261333,
+   "lufs": -18.8,
+   "tp": -2.4,
+   "wps": 3.52,
+   "asr": "Boot also gave Tom a lovely dress and a pair of embroidered slippers.",
+   "match": 0.786
+  },
+  "premium/tam-cam/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.754667,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.3,
+   "asr": "On the way to the festival, one slipper fell into the water, right where the king's elephant was passing.",
+   "match": 1.0
+  },
+  "premium/tam-cam/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.816,
+   "lufs": -18.9,
+   "tp": -2.8,
+   "wps": 3.53,
+   "asr": "The king picked up the tiny slipper and said, whoever this slipper fits will be my bride.",
+   "match": 1.0
+  },
+  "premium/tam-cam/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.258667,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.68,
+   "asr": "Many girls tried it on, but it fit only Tum's foot.",
+   "match": 0.87
+  },
+  "premium/tam-cam/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "Tum became queen and kept her kind and gentle heart.",
+   "match": 0.857
+  },
+  "premium/tam-cam/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.962667,
+   "lufs": -18.8,
+   "tp": -2.7,
+   "wps": 3.53,
+   "asr": "She forgave Calm and her stepmother, and they learned to be kind too.",
+   "match": 0.889
+  },
+  "premium/thanh-giong/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.133333,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.87,
+   "asr": "In the village of Fudang, an old couple had a little boy named Song.",
+   "match": 0.8
+  },
+  "premium/thanh-giong/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.557333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.94,
+   "asr": "Zong was three years old, but he had not yet spoken a word.",
+   "match": 0.889
+  },
+  "premium/thanh-giong/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.688,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.2,
+   "asr": "One day, the king sent a messenger to find someone brave to protect the land.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 2.48,
+   "asr": "Suddenly, Zong spoke. Mother, please invite the messenger in.",
+   "match": 0.842
+  },
+  "premium/thanh-giong/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.84,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.25,
+   "asr": "Zong told the messenger, please ask the king for an iron horse, an iron whip, and iron armor.",
+   "match": 0.919
+  },
+  "premium/thanh-giong/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.024,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 3.31,
+   "asr": "The messenger hurried back to the palace with the news.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.216,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 3.42,
+   "asr": "From then on, Zong grew bigger and bigger every day.",
+   "match": 0.857
+  },
+  "premium/thanh-giong/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.706667,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 2.97,
+   "asr": "The whole village shared rice and vegetables to help feed him.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.218667,
+   "lufs": -18.4,
+   "tp": -2.8,
+   "wps": 3.79,
+   "asr": "When the iron horse arrived, Zong stretched and stood up as tall as a tree.",
+   "match": 0.903
+  },
+  "premium/thanh-giong/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.664,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 3.55,
+   "asr": "He jumped on the horse and it breathed out a bright warm glow.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.176,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 3.11,
+   "asr": "Zong rode bravely and chased the invaders far away from the land.",
+   "match": 0.88
+  },
+  "premium/thanh-giong/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.9,
+   "tp": -2.9,
+   "wps": 3.43,
+   "asr": "When his iron whip broke, he pulled up tall bamboo to keep going.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.92,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.83,
+   "asr": "When the land was peaceful again, Zong rode up Sok Sun Mountain.",
+   "match": 0.667
+  },
+  "premium/thanh-giong/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.24,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.77,
+   "asr": "He took off his armor, and he and his horse flew gently up into the sky.",
+   "match": 1.0
+  },
+  "premium/thanh-giong/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 5.434667,
+   "lufs": -18.9,
+   "tp": -2.7,
+   "wps": 3.31,
+   "asr": "People say the golden bamboo and the round ponds near the village were left by Zong's horse.",
+   "match": 0.914
+  },
+  "premium/thanh-giong/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.432,
+   "lufs": -18.7,
+   "tp": -2.5,
+   "wps": 2.93,
+   "asr": "And every spring, the village holds a festival to remember the brave by.",
+   "match": 0.923
+  },
+  "premium/thuyen-giay-dam-sen/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.112,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.16,
+   "asr": "By the lotus pond, a little girl named Naa folded a paper boat.",
+   "match": 0.923
+  },
+  "premium/thuyen-giay-dam-sen/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.792,
+   "lufs": -18.7,
+   "tp": -3.0,
+   "wps": 3.96,
+   "asr": "She said it on the water and whispered, Go and see the pond for me.",
+   "match": 0.933
+  },
+  "premium/thuyen-giay-dam-sen/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.026667,
+   "lufs": -18.7,
+   "tp": -2.8,
+   "wps": 2.73,
+   "asr": "The little boat drifted slowly between the big round lotus leaves.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.405333,
+   "lufs": -18.7,
+   "tp": -3.4,
+   "wps": 2.91,
+   "asr": "The evening breeze smelled sweet and cool.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.365333,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.67,
+   "asr": "As the first stars came out, something magical happened.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.496,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 2.89,
+   "asr": "One by one, the lotus buds began to glow like tiny pink lanterns.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.069333,
+   "lufs": -18.8,
+   "tp": -2.5,
+   "wps": 3.19,
+   "asr": "A green frog hopped onto a leaf and said, Good evening, little boat.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.853333,
+   "lufs": -18.6,
+   "tp": -3.0,
+   "wps": 3.86,
+   "asr": "He gave the boat a gentle push to help it along.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.581333,
+   "lufs": -18.6,
+   "tp": -3.2,
+   "wps": 2.62,
+   "asr": "A little paradise fish swam beside the boat, making tiny silver ripples.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.304,
+   "lufs": -18.5,
+   "tp": -3.1,
+   "wps": 3.02,
+   "asr": "A dragonfly rested on the bow, her wings shining in the lantern light.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.3,
+   "tp": -2.9,
+   "wps": 3.26,
+   "asr": "In the middle of the pond, a big white lotus slowly opened.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.002667,
+   "lufs": -18.2,
+   "tp": -2.6,
+   "wps": 3.33,
+   "asr": "Inside, a drop of Dushan like a little moon.",
+   "match": 0.842
+  },
+  "premium/thuyen-giay-dam-sen/page-06/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.152,
+   "lufs": -19.0,
+   "tp": -2.9,
+   "wps": 3.17,
+   "asr": "The boat stayed there for a while, quiet and amazed.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.429333,
+   "lufs": -18.5,
+   "tp": -3.0,
+   "wps": 3.21,
+   "asr": "Then the breeze turned and carried the boat back toward home.",
+   "match": 1.0
+  },
+  "premium/thuyen-giay-dam-sen/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.685333,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 2.44,
+   "asr": "Frog, the little fish in Dragonfly all waved goodbye.",
+   "match": 0.889
+  },
+  "premium/thuyen-giay-dam-sen/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.5,
+   "tp": -2.8,
+   "wps": 3.25,
+   "asr": "The little boat came to rest by the steps, just below Naa's window.",
+   "match": 0.923
+  },
+  "premium/thuyen-giay-dam-sen/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.877333,
+   "lufs": -18.7,
+   "tp": -3.9,
+   "wps": 2.32,
+   "asr": "Naa was already asleep, dreaming of glowing lotus lanterns.",
+   "match": 0.889
+  },
+  "premium/thuyen-giay-dam-sen/page-08/sentence-03-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.472,
+   "lufs": -18.6,
+   "tp": -2.7,
+   "wps": 2.88,
+   "asr": "and the pond grew still, holding the stars until morning.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-01/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.346667,
+   "lufs": -18.7,
+   "tp": -2.6,
+   "wps": 3.22,
+   "asr": "Long ago, a little boy named Tick-Chew lived with his loving grandmother.",
+   "match": 0.815
+  },
+  "premium/tich-chu/page-01/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.984,
+   "lufs": -18.5,
+   "tp": -2.7,
+   "wps": 3.26,
+   "asr": "Grandma gave Chu the best food and sang him to sleep every night.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-02/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.557333,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.37,
+   "asr": "As Chu grew bigger, he spent all day playing with his friends.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-02/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 2.384,
+   "lufs": -18.8,
+   "tp": -2.4,
+   "wps": 2.94,
+   "asr": "He forgot that Grandma was home alone.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-03/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.322667,
+   "lufs": -18.6,
+   "tp": -3.7,
+   "wps": 2.71,
+   "asr": "One hot day, Grandma felt sick and very thirsty.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-03/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.922667,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.05,
+   "asr": "Chu, please bring me some water, she called softly, but Chu was far away playing.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-04/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.28,
+   "lufs": -18.6,
+   "tp": -2.8,
+   "wps": 3.35,
+   "asr": "Grandma turned into a little bird and flew out the window.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-04/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.344,
+   "lufs": -18.7,
+   "tp": -2.9,
+   "wps": 3.29,
+   "asr": "Choo choo, the bird sang as it flew toward the sky.",
+   "match": 0.818
+  },
+  "premium/tich-chu/page-05/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.88,
+   "lufs": -18.6,
+   "tp": -2.0,
+   "wps": 3.48,
+   "asr": "When Shu came home, he cried, Grandma, please come back and I will take care of you.",
+   "match": 0.941
+  },
+  "premium/tich-chu/page-05/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.752,
+   "lufs": -18.8,
+   "tp": -2.9,
+   "wps": 3.37,
+   "asr": "A kind fairy appeared and said, bring her water from the spring on the far mountain.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-06/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.749333,
+   "lufs": -18.5,
+   "tp": -3.0,
+   "wps": 2.93,
+   "asr": "Choo walked through forests and climbed over hills without giving up.",
+   "match": 0.909
+  },
+  "premium/tich-chu/page-06/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.621333,
+   "lufs": -18.5,
+   "tp": -2.9,
+   "wps": 3.31,
+   "asr": "At last, he found the sparkling spring and filled a little gourd.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-07/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.536,
+   "lufs": -18.6,
+   "tp": -3.0,
+   "wps": 3.39,
+   "asr": "Chu found the little bird and gently offered it the fresh water.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-07/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.493333,
+   "lufs": -18.6,
+   "tp": -2.6,
+   "wps": 2.86,
+   "asr": "The bird drank and right away it became grandma again.",
+   "match": 1.0
+  },
+  "premium/tich-chu/page-08/sentence-01-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 3.941333,
+   "lufs": -18.4,
+   "tp": -2.9,
+   "wps": 2.79,
+   "asr": "Chew hugged Grandma tight and promised to always look after her.",
+   "match": 0.909
+  },
+  "premium/tich-chu/page-08/sentence-02-en.mp3": {
+   "fmt": "mp3 24000 1ch 128000",
+   "dur": 4.005333,
+   "lufs": -18.6,
+   "tp": -2.9,
+   "wps": 3.0,
+   "asr": "Every evening after that, they sat together and sang under the stars.",
+   "match": 1.0
+  }
+ },
+ "problems": [
+  [
+   "free/100-everyday-conversations/page-01/sentence-01-en.mp3",
+   "asr 0.333: 'Hello, TowerU.' vs 'Hello! How are you?'"
+  ],
+  [
+   "free/100-everyday-conversations/page-01/sentence-04-en.mp3",
+   "asr 0.75: 'My name is Lin.' vs 'My name is Linh.'"
+  ],
+  [
+   "free/100-everyday-conversations/page-06/sentence-02-en.mp3",
+   "asr 0.4: \"It's $5.\" vs 'It’s five dollars.'"
+  ],
+  [
+   "free/100-everyday-conversations/page-07/sentence-01-en.mp3",
+   "asr 0.769: \"Excuse me, where's the bus stop?\" vs 'Excuse me, where is the bus stop?'"
+  ],
+  [
+   "free/100-everyday-conversations/page-07/sentence-07-en.mp3",
+   "asr 0.75: 'Take bus number 12.' vs 'Take bus number twelve.'"
+  ],
+  [
+   "free/100-everyday-conversations/page-09/sentence-03-en.mp3",
+   "asr 0.667: 'Are you feeling alright?' vs 'Are you feeling all right?'"
+  ],
+  [
+   "free/100-everyday-conversations/page-09/sentence-08-en.mp3",
+   "loudness -19.6"
+  ],
+  [
+   "free/ca-vang-dem-sao/page-04/sentence-01-en.mp3",
+   "asr 0.8: 'So calm stopped counting and simply watch the stars twinkle.' vs 'So Cam stopped counting and simply watched the stars twinkle.'"
+  ],
+  [
+   "free/canh-dieu-cua-na/page-05/sentence-03-en.mp3",
+   "asr 0.727: 'Boaayi, the wind is here.' vs '“Bố ơi, the wind is here!”'"
+  ],
+  [
+   "free/canh-dieu-cua-na/page-06/sentence-03-en.mp3",
+   "asr 0.5: \"It's little bamboo flute saying, Vee-voo, Vee-voo in the wind.\" vs 'Its little bamboo flute sang “vi vu, vi vu” in the wind.'"
+  ],
+  [
+   "free/cay-tre-tram-dot/page-01/sentence-01-en.mp3",
+   "asr 0.815: 'Long ago, a hard-working young man named Kwai worked for a rich landlord.' vs 'Long ago, a hardworking young man named Khoai worked for a rich landlord.'"
+  ],
+  [
+   "free/cay-tre-tram-dot/page-04/sentence-01-en.mp3",
+   "asr 0.524: 'A kind spirit called Boot appeared and said, Cut 100 pieces then say, cock knee up, cock knee up.' vs 'A kind spirit called Bụt appeared and said, “Cut one hundred pieces, then say: Khắc nhập, khắc nhập!”'"
+  ],
+  [
+   "free/cay-tre-tram-dot/page-05/sentence-01-en.mp3",
+   "asr 0.778: 'When the landlord touched it, Kwai said, cockney up, and the landlord stuck fast to the bamboo.' vs 'When the landlord touched it, Khoai said “Khắc nhập!”, and the landlord stuck fast to the bamboo.'"
+  ],
+  [
+   "free/cay-tre-tram-dot/page-05/sentence-02-en.mp3",
+   "asr 0.8: 'The landlord said sorry and kept his promise, so Kwai said cockswit and set him free.' vs 'The landlord said sorry and kept his promise, so Khoai said “Khắc xuất!” and set him free.'"
+  ],
+  [
+   "free/chiec-o-mau-vang/page-01/sentence-02-en.mp3",
+   "asr 0.667: 'pitter-patter, saying the rain drops on top.' vs 'Pitter-patter, sang the raindrops on top.'"
+  ],
+  [
+   "free/chiec-o-mau-vang/page-03/sentence-01-en.mp3",
+   "asr 0.833: 'Soon as snail, a frog and a tiny bird join them too.' vs 'Soon a snail, a frog and a tiny bird joined them, too.'"
+  ],
+  [
+   "free/chu-cuoi/page-02/sentence-01-en.mp3",
+   "asr 0.8: 'One day, Quice are a little tiger cub with a sore paw.' vs 'One day, Cuội saw a little tiger cub with a sore paw.'"
+  ],
+  [
+   "free/chu-cuoi/page-08/sentence-02-en.mp3",
+   "asr 0.308: 'Good night, Kwae. Good night, Bright Moon.' vs 'Goodnight, Cuội. Goodnight, bright moon.'"
+  ],
+  [
+   "free/den-ong-sao-cua-ba/page-01/sentence-02-en.mp3",
+   "asr 0.783: \"My ran to grandma. Ba'ai can we make a star lantern?\" vs 'Mai ran to Grandma. “Bà ơi, can we make a star lantern?”'"
+  ],
+  [
+   "free/den-ong-sao-cua-ba/page-05/sentence-01-en.mp3",
+   "asr 0.818: 'might join the children walking with their lanterns along the river.' vs 'Mai joined the children walking with their lanterns along the river.'"
+  ],
+  [
+   "free/den-ong-sao-cua-ba/page-05/sentence-02-en.mp3",
+   "asr 0.69: 'The drums went tune tune cock and little lanterns floated on the water.' vs 'The drums went tùng tùng cắc, and little lanterns floated on the water.'"
+  ],
+  [
+   "free/den-ong-sao-cua-ba/page-06/sentence-02-en.mp3",
+   "asr 0.737: 'My held-outter star. Here, light yours from mine.' vs 'Mai held out her star. “Here, light yours from mine.”'"
+  ],
+  [
+   "free/den-ong-sao-cua-ba/page-07/sentence-02-en.mp3",
+   "asr 0.842: \"Ba'aui, you were right. It shines just as bright.\" vs '“Bà ơi, you were right. It shines just as bright.”'"
+  ],
+  [
+   "free/ech-con-hat-ru/page-02/sentence-01-en.mp3",
+   "asr 0.833: 'Ek Khan wanted to sing too, but his voice was very small.' vs 'Ếch Con wanted to sing too, but his voice was very small.'"
+  ],
+  [
+   "free/ech-con-hat-ru/page-02/sentence-02-en.mp3",
+   "asr 0.75: 'Ope, ope, he tried softly and nobody heard.' vs '“Ộp… ộp…” he tried softly, and nobody heard.'"
+  ],
+  [
+   "free/ech-con-hat-ru/page-04/sentence-01-en.mp3",
+   "asr 0.778: 'Ope, ope, ope, saying the big frogs so loudly that the duckling tucked her head under her wing.' vs '“ỘP! ỘP! ỘP!” sang the big frogs, so loudly that the duckling tucked her head under her wing.'"
+  ],
+  [
+   "free/ech-con-hat-ru/page-05/sentence-02-en.mp3",
+   "asr 0.818: 'Ope, Ope, sleep now, little one. Your mama will find you.' vs '“Ộp… ộp… sleep now, little one. Your mama will find you.”'"
+  ],
+  [
+   "free/ech-con-hat-ru/page-07/sentence-03-en.mp3",
+   "asr 0.846: 'Ek Khan smiled. A small voice can sing a whole field to sleep.' vs 'Ếch Con smiled. A small voice can sing a whole field to sleep.'"
+  ],
+  [
+   "free/hat-bi-cua-be-su/page-05/sentence-03-en.mp3",
+   "asr 0.667: \"Ong a'i it's awake, Su shouted.\" vs \"“Ông ơi! It's awake!” Su shouted.\""
+  ],
+  [
+   "free/hat-bi-cua-be-su/page-07/sentence-03-en.mp3",
+   "asr 0.818: 'Sue smiled. The best things grow slowly with the little patience.' vs 'Su smiled. The best things grow slowly, with a little patience.'"
+  ],
+  [
+   "free/little-rabbit-moon/page-06/sentence-01-en.mp3",
+   "asr 0.571: 'Good night, little mochi. Good night, golden moon.' vs 'Goodnight, little Mochi. Goodnight, golden moon.'"
+  ],
+  [
+   "free/meo-con-chuc-ngu-ngon/page-02/sentence-01-en.mp3",
+   "asr 0.824: 'Good night, little fish, swimming slowly in your bowl.' vs 'Goodnight, little fish, swimming slowly in your bowl.'"
+  ],
+  [
+   "free/meo-con-chuc-ngu-ngon/page-02/sentence-02-en.mp3",
+   "asr 0.824: 'Good night, old clock, ticking softly on the wall.' vs 'Goodnight, old clock, ticking softly on the wall.'"
+  ],
+  [
+   "free/meo-con-chuc-ngu-ngon/page-03/sentence-02-en.mp3",
+   "asr 0.8: 'Good night, round moon, shining over the rooftops.' vs 'Goodnight, round moon, shining over the rooftops.'"
+  ],
+  [
+   "free/meo-con-chuc-ngu-ngon/page-04/sentence-02-en.mp3",
+   "asr 0.706: 'The whole house whispered back, good night, little moon.' vs 'The whole house whispered back, “Goodnight, little Mun.”'"
+  ],
+  [
+   "free/rua-con-ra-bien/page-02/sentence-01-en.mp3",
+   "asr 0.783: 'Zua Khan looked around. His brothers and sisters had already gone.' vs 'Rùa Con looked around. His brothers and sisters had already gone.'"
+  ],
+  [
+   "free/rua-con-ra-bien/page-04/sentence-01-en.mp3",
+   "asr 0.828: 'Zua Khan looked up and saw a shining path of moonlight on the water.' vs 'Rùa Con looked up and saw a shining path of moonlight on the water.'"
+  ],
+  [
+   "free/rua-con-ra-bien/page-05/sentence-02-en.mp3",
+   "asr 0.8: 'Zoua Khan stopped to rest by a seashell. His little flippers tired.' vs 'Rùa Con stopped to rest by a seashell, his little flippers tired.'"
+  ],
+  [
+   "free/rua-con-ra-bien/page-05/sentence-03-en.mp3",
+   "asr 0.8: 'Then he heard the waves whispering, shesh, shh, come home.' vs 'Then he heard the waves whispering, “Shhh… shhh… come home.”'"
+  ],
+  [
+   "free/voi-con-ban-don/page-01/sentence-01-en.mp3",
+   "asr 0.833: 'In the forest of Bondone, lived a baby elephant named Bin.' vs 'In the forest of Bản Đôn lived a baby elephant named Bin.'"
+  ],
+  [
+   "free/voi-con-ban-don/page-06/sentence-01-en.mp3",
+   "asr 0.8: 'Wush, been sprayed a gentle shower over his new friends.' vs 'Whoosh! Bin sprayed a gentle shower over his new friends.'"
+  ],
+  [
+   "free/voi-con-ban-don/page-06/sentence-03-en.mp3",
+   "asr 0.8: 'Bin Laugh 2, sharing felt even better than splashing alone.' vs 'Bin laughed too. Sharing felt even better than splashing alone.'"
+  ],
+  [
+   "premium/banh-chung-banh-giay/page-02/sentence-02-en.mp3",
+   "asr 0.815: 'But the youngest prince, Long Leo, was poor and lived simply, growing rice.' vs 'But the youngest prince, Lang Liêu, was poor and lived simply, growing rice.'"
+  ],
+  [
+   "premium/banh-chung-banh-giay/page-03/sentence-01-en.mp3",
+   "asr 0.8: 'Long Leo worried, I have no treasures, so what can I give?' vs 'Lang Liêu worried, “I have no treasures, so what can I give?”'"
+  ],
+  [
+   "premium/banh-chung-banh-giay/page-07/sentence-02-en.mp3",
+   "asr 0.737: 'He chose Long Leo to be the next king.' vs 'He chose Lang Liêu to be the next king.'"
+  ],
+  [
+   "premium/banh-chung-banh-giay/page-08/sentence-01-en.mp3",
+   "asr 0.483: 'Ever since, Vietnamese families make banh chung and banh xe for tet.' vs 'Ever since, Vietnamese families make bánh chưng and bánh giầy for Tết.'"
+  ],
+  [
+   "premium/ho-guom/page-02/sentence-02-en.mp3",
+   "asr 0.783: 'On it were two words, 20n, which mean following heaven.' vs 'On it were two words, Thuận Thiên, which mean “following Heaven.”'"
+  ],
+  [
+   "premium/ho-guom/page-03/sentence-01-en.mp3",
+   "asr 0.828: 'Later, the leader lay lye saw a strange light shining in a banyan tree.' vs 'Later, the leader Lê Lợi saw a strange light shining in a banyan tree.'"
+  ],
+  [
+   "premium/ho-guom/page-04/sentence-01-en.mp3",
+   "asr 0.846: 'With the magic sword, Leiloi and his friends grew brave and strong.' vs 'With the magic sword, Lê Lợi and his friends grew brave and strong.'"
+  ],
+  [
+   "premium/ho-guom/page-05/sentence-01-en.mp3",
+   "asr 0.538: 'Once sunny day, King Le Lai went boating on Ta Vong Lake.' vs 'One sunny day, King Lê Lợi went boating on Tả Vọng Lake.'"
+  ],
+  [
+   "premium/ho-guom/page-08/sentence-01-en.mp3",
+   "asr 0.839: 'From then on, the lake was called Ho Giam, the lake of the returned sword.' vs 'From then on, the lake was called Hồ Gươm, the Lake of the Returned Sword.'"
+  ],
+  [
+   "premium/mai-an-tiem/page-01/sentence-01-en.mp3",
+   "asr 0.786: \"Long ago, a young man named Myon Teum lived at the King's Palace.\" vs \"Long ago, a young man named Mai An Tiêm lived at the king's palace.\""
+  ],
+  [
+   "premium/mai-an-tiem/page-06/sentence-02-en.mp3",
+   "asr 0.625: 'They called it Zoua Hau, the watermelon.' vs 'They called it dưa hấu, the watermelon.'"
+  ],
+  [
+   "premium/may-nho-lam-mua/page-02/sentence-02-en.mp3",
+   "asr 0.842: 'I could never be that loud. Bone thought quietly.' vs '“I could never be that loud,” Bông thought quietly.'"
+  ],
+  [
+   "premium/may-nho-lam-mua/page-04/sentence-01-en.mp3",
+   "asr 0.824: 'Boen wanted to help, but she was afraid.' vs 'Bông wanted to help, but she was afraid.'"
+  ],
+  [
+   "premium/ngoi-sao-be-ti/page-05/sentence-02-en.mp3",
+   "asr 0.778: 'T. Sean is brightly as a small star can.' vs 'Tí shone as brightly as a small star can.'"
+  ],
+  [
+   "premium/ngoi-sao-be-ti/page-08/sentence-01-en.mp3",
+   "asr 0.778: 'All night long, tea globes softly, small and warm.' vs 'All night long, Tí glowed softly, small and warm.'"
+  ],
+  [
+   "premium/qua-va-binh-nuoc/page-05/sentence-01-en.mp3",
+   "asr 0.429: '1 pebble, 2 pebbles, 10 pebbles, 20.' vs 'One pebble, two pebbles, ten pebbles, twenty.'"
+  ],
+  [
+   "premium/rua-va-tho/page-02/sentence-02-en.mp3",
+   "asr 0.7: 'Hair laughs so hard that both his ears flop down.' vs 'Hare laughed so hard that both his ears flopped down.'"
+  ],
+  [
+   "premium/so-dua/page-01/sentence-03-en.mp3",
+   "asr 0.8: 'His mother hugged him close and named him Sazua.' vs 'His mother hugged him close and named him Sọ Dừa.'"
+  ],
+  [
+   "premium/so-dua/page-06/sentence-02-en.mp3",
+   "asr 0.848: 'At the wedding feast, Saw Zua stepped out of his shell as a handsome young man.' vs 'At the wedding feast, Sọ Dừa stepped out of his shell as a handsome young man.'"
+  ],
+  [
+   "premium/so-dua/page-07/sentence-01-en.mp3",
+   "asr 0.759: 'Saw Zua study day and night by the light of a little oil lamp.' vs 'Sọ Dừa studied day and night by the light of a little oil lamp.'"
+  ],
+  [
+   "premium/so-dua/page-08/sentence-02-en.mp3",
+   "asr 0.667: 'Saw Zua forgave them with a smile.' vs 'Sọ Dừa forgave them with a smile.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-01/sentence-01-en.mp3",
+   "asr 0.643: 'Long ago, the 18th Hoon King had a lovely daughter named Mi Nuong.' vs 'Long ago, the eighteenth Hùng King had a lovely daughter named Mỵ Nương.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-02/sentence-01-en.mp3",
+   "asr 0.828: 'Sun Tin, the mountain spirit, could raise hills with a wave of his hand.' vs 'Sơn Tinh, the Mountain Spirit, could raise hills with a wave of his hand.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-02/sentence-02-en.mp3",
+   "asr 0.8: 'Tweet in the water spirit could call the rain and the wind.' vs 'Thủy Tinh, the Water Spirit, could call the rain and the wind.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-04/sentence-01-en.mp3",
+   "asr 0.8: 'Early the next morning, Sun Tin arrived first with all the gifts.' vs 'Early the next morning, Sơn Tinh arrived first with all the gifts.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-04/sentence-02-en.mp3",
+   "asr 0.667: 'He took me new-ung home to his mountain.' vs 'He took Mỵ Nương home to his mountain.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-05/sentence-01-en.mp3",
+   "asr 0.778: 'When Tweetin arrived late, he was very upset.' vs 'When Thủy Tinh arrived late, he was very upset.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-06/sentence-01-en.mp3",
+   "asr 0.8: 'But Sun Tin calmly raised the hills even higher, one by one.' vs 'But Sơn Tinh calmly raised the hills even higher, one by one.'"
+  ],
+  [
+   "premium/son-tinh-thuy-tinh/page-08/sentence-01-en.mp3",
+   "asr 0.839: 'Some say Tweet-In still remembers, and that is why the rains come each summer.' vs 'Some say Thủy Tinh still remembers, and that is why the rains come each summer.'"
+  ],
+  [
+   "premium/su-tich-trau-cau/page-01/sentence-01-en.mp3",
+   "asr 0.757: 'Long ago, two brothers named Ton and Long look so alike that even their neighbors mix them up.' vs 'Long ago, two brothers named Tân and Lang looked so alike that even their neighbors mixed them up.'"
+  ],
+  [
+   "premium/su-tich-trau-cau/page-02/sentence-02-en.mp3",
+   "asr 0.828: 'But Tan was busier now, and Long began to feel a little left out.' vs 'But Tân was busier now, and Lang began to feel a little left out.'"
+  ],
+  [
+   "premium/su-tich-trau-cau/page-08/sentence-01-en.mp3",
+   "asr 0.837: \"Since then, at Vietnamese weddings and at Tet, B'telle and Erika are offered first, as a wish for love and togetherness.\" vs 'Since then, at Vietnamese weddings and at Tết, betel and areca are offered first, as a wish for love and togetherness.'"
+  ],
+  [
+   "premium/tam-cam/page-01/sentence-01-en.mp3",
+   "asr 0.786: 'Long ago, there lived a gentle girl named Tum and her stepsister, Com.' vs 'Long ago, there lived a gentle girl named Tấm and her stepsister, Cám.'"
+  ],
+  [
+   "premium/tam-cam/page-01/sentence-02-en.mp3",
+   "asr 0.727: 'TUM worked hard all day while COM liked to play.' vs 'Tấm worked hard all day, while Cám liked to play.'"
+  ],
+  [
+   "premium/tam-cam/page-02/sentence-02-en.mp3",
+   "asr 0.786: 'Tum filled her basket, but calm tricked her and took the fish home.' vs 'Tấm filled her basket, but Cám tricked her and took the fish home.'"
+  ],
+  [
+   "premium/tam-cam/page-03/sentence-01-en.mp3",
+   "asr 0.824: 'Tum sat by the pond and cried, and then a kind old fairy named boot appeared.' vs 'Tấm sat by the pond and cried, and then a kind old fairy named Bụt appeared.'"
+  ],
+  [
+   "premium/tam-cam/page-04/sentence-02-en.mp3",
+   "asr 0.667: 'She sang, boom, boom, bong, bong, come and eat my gold and silver rice.' vs 'She sang, “Bống bống bang bang, come and eat my gold and silver rice.”'"
+  ],
+  [
+   "premium/tam-cam/page-05/sentence-02-en.mp3",
+   "asr 0.8: 'Boots and a flock of little sparrows, and they sorted every grain.' vs 'Bụt sent a flock of little sparrows, and they sorted every grain.'"
+  ],
+  [
+   "premium/tam-cam/page-06/sentence-01-en.mp3",
+   "asr 0.786: 'Boot also gave Tom a lovely dress and a pair of embroidered slippers.' vs 'Bụt also gave Tấm a lovely dress and a pair of embroidered slippers.'"
+  ],
+  [
+   "premium/thanh-giong/page-01/sentence-01-en.mp3",
+   "asr 0.8: 'In the village of Fudang, an old couple had a little boy named Song.' vs 'In the village of Phù Đổng, an old couple had a little boy named Gióng.'"
+  ],
+  [
+   "premium/thanh-giong/page-02/sentence-02-en.mp3",
+   "asr 0.842: 'Suddenly, Zong spoke. Mother, please invite the messenger in.' vs 'Suddenly, Gióng spoke: “Mother, please invite the messenger in.”'"
+  ],
+  [
+   "premium/thanh-giong/page-07/sentence-01-en.mp3",
+   "asr 0.667: 'When the land was peaceful again, Zong rode up Sok Sun Mountain.' vs 'When the land was peaceful again, Gióng rode up Sóc Sơn mountain.'"
+  ],
+  [
+   "premium/thuyen-giay-dam-sen/page-06/sentence-02-en.mp3",
+   "asr 0.842: 'Inside, a drop of Dushan like a little moon.' vs 'Inside, a drop of dew shone like a little moon.'"
+  ],
+  [
+   "premium/tich-chu/page-01/sentence-01-en.mp3",
+   "asr 0.815: 'Long ago, a little boy named Tick-Chew lived with his loving grandmother.' vs 'Long ago, a little boy named Tích Chu lived with his loving grandmother.'"
+  ],
+  [
+   "premium/tich-chu/page-04/sentence-02-en.mp3",
+   "asr 0.818: 'Choo choo, the bird sang as it flew toward the sky.' vs '“Chu, Chu,” the bird sang as it flew toward the sky.'"
+  ]
+ ]
+}

@@ -5,6 +5,7 @@ import {
   ScrollView,
   StyleSheet,
   Pressable,
+  ActivityIndicator,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Stop, Rect } from 'react-native-svg';
@@ -35,7 +36,8 @@ import {
 import { createThemedStyles, useTheme } from '../../src/theme';
 import { StoryIllustration } from '../../src/components/illustrations/StoryIllustration';
 import { Button, EmptyState, IconButton, MetaPill, ProgressBar } from '../../src/components/ui';
-import { getStoryById, getStoryPalette } from '../../src/data/stories';
+import { getStoryPalette } from '../../src/data/stories';
+import { FREE_SHELF_SIZE, useStoryById } from '../../src/hooks/useFreeStories';
 import { ReadingMode } from '../../src/types/story';
 import { usePlaybackStore } from '../../src/store/playbackStore';
 import { usePreferencesStore } from '../../src/store/preferencesStore';
@@ -43,7 +45,8 @@ import { describeProgress } from '../../src/hooks/useStoryProgress';
 import { useProgressStore } from '../../src/store/progressStore';
 import { paywallHref, useStoryAccess } from '../../src/hooks/usePremiumGate';
 import { PremiumBadge } from '../../src/components/payment';
-import { FREE_STORY_IDS } from '../../src/constants/entitlements';
+import { StoryDownloadPanel } from '../../src/components/downloads/StoryDownloadPanel';
+import { DownloadDock } from '../../src/components/downloads/DownloadDock';
 import { storyAge, storyCategory, storyDuration, storyPages } from '../../src/i18n/storyMeta';
 import { formatSpeed } from '../../src/i18n/format';
 import { useShare } from '../../src/hooks/useShare';
@@ -106,9 +109,33 @@ export default function StoryDetailScreen() {
   );
   const infoOffset = coverHeight - coverTop + Spacing.md;
 
-  const story = id ? getStoryById(id) : undefined;
+  // Free stories come from the Cloudinary catalogue, which may still be loading.
+  const { story, pending, failed, retry } = useStoryById(id);
   const access = useStoryAccess(story?.id);
   const { shareStory, sharing, gate } = useShare();
+
+  if (!story && pending) {
+    return (
+      <View style={[styles.screen, styles.missing, { paddingTop: insets.top }]}>
+        <View style={styles.pendingWrap} accessibilityLiveRegion="polite">
+          <ActivityIndicator color={colors.textMuted} />
+          <Text style={styles.pendingText}>{t('storyDetail.loadingTitle')}</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (!story && failed) {
+    return (
+      <View style={[styles.screen, styles.missing, { paddingTop: insets.top }]}>
+        <EmptyState
+          title={t('storyDetail.loadErrorTitle')}
+          message={t('storyDetail.loadErrorMessage')}
+          action={<Button label={t('online.retry')} variant="secondary" onPress={retry} />}
+        />
+      </View>
+    );
+  }
 
   if (!story) {
     return (
@@ -184,20 +211,13 @@ export default function StoryDetailScreen() {
         <MetaPill icon={<Users size={12} color={colors.textMuted} />} label={storyAge(t, story.ageRange)} />
         <MetaPill icon={<Languages size={12} color={colors.textMuted} />} label={t('storyDetail.languagesPill')} />
         <MetaPill icon={<BookOpen size={12} color={colors.textMuted} />} label={storyPages(t, story)} />
-        {story.online ? (
+        {story.online && !access.offline ? (
           <MetaPill icon={<Cloud size={12} color={colors.textMuted} />} label={t('online.pill')} />
         ) : null}
       </View>
 
-      {/* Online story: the text works offline, narration needs a connection. */}
-      {story.online ? (
-        <View style={styles.onlineNote}>
-          <Cloud size={14} color={colors.textMuted} strokeWidth={2.2} />
-          <Text style={styles.onlineNoteText}>
-            {story.online.audioReady ? t('online.needsInternet') : t('online.notConfigured')}
-          </Text>
-        </View>
-      ) : null}
+      {/* Listen offline: download state, what it means, and what to do. */}
+      <StoryDownloadPanel story={story} />
 
       {/* Reading progress */}
       {info.state !== 'new' ? (
@@ -226,7 +246,7 @@ export default function StoryDetailScreen() {
             accessibilityHint={t('storyDetail.unlockHint')}
           />
           <Text style={styles.lockNote}>
-            {t('storyDetail.lockNote', { count: FREE_STORY_IDS.length })}
+            {t('storyDetail.lockNote', { count: FREE_SHELF_SIZE })}
           </Text>
         </>
       ) : (
@@ -381,7 +401,7 @@ export default function StoryDetailScreen() {
 
       <ScrollView
         style={styles.container}
-        contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.xxl }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.xxl + 72 }}
         showsVerticalScrollIndicator={false}
         onScroll={(e) => {
           const y = e.nativeEvent.contentOffset.y;
@@ -451,6 +471,8 @@ export default function StoryDetailScreen() {
         )}
       </ScrollView>
       {gate}
+      {/* Downloads keep going (and stay visible) while browsing the story. */}
+      <DownloadDock style={[styles.dock, { bottom: insets.bottom + Spacing.sm }]} />
     </View>
   );
 }
@@ -458,6 +480,8 @@ export default function StoryDetailScreen() {
 const useStyles = createThemedStyles((t) => ({
   screen: { flex: 1, backgroundColor: t.colors.background },
   missing: { justifyContent: 'center' },
+  pendingWrap: { alignItems: 'center', gap: Spacing.sm },
+  pendingText: { fontSize: Typography.base, color: t.colors.textSecondary },
   container: { flex: 1, backgroundColor: t.colors.background },
   scrimContainer: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10 },
   fixedHeader: {
@@ -503,8 +527,7 @@ const useStyles = createThemedStyles((t) => ({
   progressLabel: { fontSize: Typography.sm, color: t.colors.textSecondary, fontWeight: '500' },
   cta: { marginTop: Spacing.lg },
   ctaPremiumEdge: { borderWidth: 1, borderColor: PremiumColors.borderGold },
-  onlineNote: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.xs, marginBottom: Spacing.md },
-  onlineNoteText: { flex: 1, fontSize: Typography.sm, lineHeight: 19, color: t.colors.textMuted },
+  dock: { position: 'absolute', left: 0, right: 0 },
   lockNote: {
     fontSize: Typography.sm,
     lineHeight: 19,

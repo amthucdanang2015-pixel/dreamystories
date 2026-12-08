@@ -23,6 +23,7 @@ import {
   Water,
   rng,
 } from '../kit';
+import { M, MotionFn, both, bob, breathe, bump, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -54,7 +55,7 @@ type ToadPose = 'stand' | 'speak' | 'drum' | 'bow' | 'cheer' | 'sit';
 // ─── Local helpers ────────────────────────────────────────────
 
 /** The hero: a small round bumpy toad with big golden eyes and a bamboo staff. Faces right; (x, y) = feet. */
-function Toad({ x, y, s = 1, flip = false, pose = 'stand', staff = true }: { x: number; y: number; s?: number; flip?: boolean; pose?: ToadPose; staff?: boolean }) {
+function Toad({ x, y, s = 1, flip = false, pose = 'stand', staff = true, arm }: { x: number; y: number; s?: number; flip?: boolean; pose?: ToadPose; staff?: boolean; arm?: MotionFn }) {
   const hand: [number, number] =
     pose === 'speak' || pose === 'cheer' ? [20, -46] : pose === 'drum' ? [26, -34] : pose === 'bow' ? [22, -12] : [20, -24];
   const staffEnd: [number, number] =
@@ -110,6 +111,8 @@ function Toad({ x, y, s = 1, flip = false, pose = 'stand', staff = true }: { x: 
         {/* front legs */}
         <Path d={`M8,-18 Q16,-10 14,0`} stroke={TOAD_DARK} strokeWidth={4.6} fill="none" strokeLinecap="round" />
         <Ellipse cx={16} cy={-0.5} rx={4.4} ry={2} fill={TOAD_DARK} />
+        {/* staff arm pivots at the shoulder */}
+        <M a={arm} o={[10, -24]}>
         {staff ? (
           <G>
             <Path d={`M${staffStart[0]},${staffStart[1]} L${staffEnd[0]},${staffEnd[1]}`} stroke={STAFF} strokeWidth={3} strokeLinecap="round" />
@@ -126,6 +129,7 @@ function Toad({ x, y, s = 1, flip = false, pose = 'stand', staff = true }: { x: 
         ) : null}
         <Path d={`M10,-24 Q${(10 + hand[0]) / 2 + 2},${(-24 + hand[1]) / 2 - 2} ${hand[0]},${hand[1]}`} stroke={TOAD} strokeWidth={5} fill="none" strokeLinecap="round" />
         <Circle cx={hand[0]} cy={hand[1]} r={3.4} fill={TOAD} />
+        </M>
         {pose === 'cheer' ? (
           <Path d="M-6,-24 Q-16,-36 -14,-48" stroke={TOAD} strokeWidth={5} fill="none" strokeLinecap="round" />
         ) : null}
@@ -134,14 +138,16 @@ function Toad({ x, y, s = 1, flip = false, pose = 'stand', staff = true }: { x: 
   );
 }
 
-function Crab({ x, y, s = 1, flip = false, wave = true }: { x: number; y: number; s?: number; flip?: boolean; wave?: boolean }) {
+function Crab({ x, y, s = 1, flip = false, wave = true, claws }: { x: number; y: number; s?: number; flip?: boolean; wave?: boolean; claws?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       {[-1, 1].map((d) => (
         <G key={d}>
           <Path d={`M${d * 8},-6 l${d * 8},4 M${d * 9},-9 l${d * 9},2 M${d * 6},-4 l${d * 5},6`} stroke="#B8402E" strokeWidth={2} strokeLinecap="round" />
+          <M a={claws && (d > 0 ? claws : mirror(claws))} o={[d * 10, -12]}>
           <Path d={`M${d * 10},-12 Q${d * 16},${wave ? -22 : -16} ${d * 16},${wave ? -28 : -20}`} stroke="#D9533C" strokeWidth={3} fill="none" strokeLinecap="round" />
           <Path d={`M${d * 16},${wave ? -28 : -20} q${d * -6},-6 ${d * -2},-10 q${d * 2},4 ${d * 6},4 q${d * 2},-4 ${d * 6},-2 q${d * -2},8 ${d * -10},8 Z`} fill="#D9533C" />
+          </M>
         </G>
       ))}
       <Ellipse cx={0} cy={-9} rx={13} ry={8.5} fill="#E2603F" />
@@ -156,7 +162,7 @@ function Crab({ x, y, s = 1, flip = false, wave = true }: { x: number; y: number
   );
 }
 
-function Bear({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean }) {
+function Bear({ x, y, s = 1, flip = false, bow = false, head }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean; head?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <Ellipse cx={-8} cy={-4} rx={8} ry={5} fill="#2A2420" />
@@ -164,6 +170,7 @@ function Bear({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number
       <Ellipse cx={0} cy={-22} rx={19} ry={20} fill="#2E2824" />
       <Ellipse cx={2} cy={-18} rx={11} ry={12} fill="#4A3F38" />
       <G transform={bow ? 'rotate(24 4 -36)' : undefined}>
+        <M a={head} o={[4, -36]}>
         <Circle cx={4} cy={-48} r={14} fill="#2E2824" />
         <Circle cx={-6} cy={-60} r={5} fill="#2E2824" />
         <Circle cx={14} cy={-60} r={5} fill="#2E2824" />
@@ -175,6 +182,7 @@ function Bear({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number
         <Circle cx={12} cy={-51} r={1.6} fill="#F4EFE2" />
         <Circle cx={0.4} cy={-51} r={0.9} fill="#1A1410" />
         <Circle cx={12.4} cy={-51} r={0.9} fill="#1A1410" />
+        </M>
       </G>
       <Path d="M-12,-30 Q-20,-20 -14,-10" stroke="#2E2824" strokeWidth={7} fill="none" strokeLinecap="round" />
       <Path d="M14,-30 Q22,-20 16,-10" stroke="#2E2824" strokeWidth={7} fill="none" strokeLinecap="round" />
@@ -182,7 +190,7 @@ function Bear({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number
   );
 }
 
-function Tiger({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean }) {
+function Tiger({ x, y, s = 1, flip = false, bow = false, head }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean; head?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <Path d="M-14,-6 Q-30,-8 -28,-24 Q-26,-30 -22,-28" stroke="#E08A3A" strokeWidth={4} fill="none" strokeLinecap="round" />
@@ -194,6 +202,7 @@ function Tiger({ x, y, s = 1, flip = false, bow = false }: { x: number; y: numbe
       <Ellipse cx={-6} cy={-2} rx={6} ry={3.6} fill="#E08A3A" />
       <Ellipse cx={8} cy={-2} rx={6} ry={3.6} fill="#E08A3A" />
       <G transform={bow ? 'rotate(24 4 -32)' : undefined}>
+        <M a={head} o={[4, -32]}>
         <Circle cx={4} cy={-42} r={13} fill="#E89440" />
         <Circle cx={-6} cy={-53} r={4.4} fill="#E89440" />
         <Circle cx={14} cy={-53} r={4.4} fill="#E89440" />
@@ -205,12 +214,13 @@ function Tiger({ x, y, s = 1, flip = false, bow = false }: { x: number; y: numbe
         <Circle cx={0} cy={-44} r={1.5} fill="#1A1410" />
         <Circle cx={12} cy={-44} r={1.5} fill="#1A1410" />
         <Path d="M3,-35 Q6,-33 9,-35" stroke="#8A4A1E" strokeWidth={1} fill="none" strokeLinecap="round" />
+        </M>
       </G>
     </G>
   );
 }
 
-function Fox({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean }) {
+function Fox({ x, y, s = 1, flip = false, bow = false, head }: { x: number; y: number; s?: number; flip?: boolean; bow?: boolean; head?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <Path d="M-8,-6 Q-30,-6 -30,-26 Q-22,-20 -8,-14 Z" fill="#D9643A" />
@@ -221,12 +231,14 @@ function Fox({ x, y, s = 1, flip = false, bow = false }: { x: number; y: number;
       <Rect x={-6} y={-6} width={4} height={7} rx={2} fill="#4A2A1E" />
       <Rect x={3} y={-6} width={4} height={7} rx={2} fill="#4A2A1E" />
       <G transform={bow ? 'rotate(26 2 -26)' : undefined}>
+        <M a={head} o={[2, -26]}>
         <Path d="M-8,-30 Q2,-44 14,-32 L22,-28 Q14,-22 4,-24 Q-6,-24 -8,-30 Z" fill="#E06E40" />
         <Path d="M6,-26 L22,-28 Q14,-22 6,-24 Z" fill="#F7EDE0" />
         <Path d="M-6,-34 L-6,-46 L2,-38 Z M4,-38 L10,-48 L12,-36 Z" fill="#E06E40" />
         <Path d="M-4.5,-36 L-4.5,-42 L0,-38 Z M6,-38 L9.4,-44 L10.4,-37 Z" fill="#3A2420" />
         <Circle cx={22} cy={-28} r={1.6} fill="#1A1410" />
         <Path d="M4,-32 q2,-2 4,0" stroke="#1A1410" strokeWidth={1.2} fill="none" strokeLinecap="round" />
+        </M>
       </G>
     </G>
   );
@@ -245,7 +257,7 @@ function Bee({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; 
   );
 }
 
-function Bees({ x, y, n = 5, seed = 3, spread = 30, trail = true }: { x: number; y: number; n?: number; seed?: number; spread?: number; trail?: boolean }) {
+function Bees({ x, y, n = 5, seed = 3, spread = 30, trail = true, buzz }: { x: number; y: number; n?: number; seed?: number; spread?: number; trail?: boolean; buzz?: (i: number) => MotionFn }) {
   const r = rng(seed);
   const bees = Array.from({ length: n }, () => ({ bx: x + (r() - 0.5) * spread * 2, by: y + (r() - 0.5) * spread, f: r() > 0.5 }));
   return (
@@ -262,7 +274,9 @@ function Bees({ x, y, n = 5, seed = 3, spread = 30, trail = true }: { x: number;
               opacity={0.5}
             />
           ) : null}
-          <Bee x={b.bx} y={b.by} s={0.95} flip={b.f} />
+          <M a={buzz && buzz(i)} o={[b.bx, b.by]}>
+            <Bee x={b.bx} y={b.by} s={0.95} flip={b.f} />
+          </M>
         </G>
       ))}
     </G>
@@ -414,7 +428,7 @@ function SoundRings({ x, y, color }: { x: number; y: number; color: string }) {
 }
 
 /** The comic Thunder God: a puffy lilac cloud spirit with a drum belt. (x, y) = cloud base. */
-function ThunderGod({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function ThunderGod({ x, y, s = 1, cheeks, puffs }: { x: number; y: number; s?: number; cheeks?: MotionFn; puffs?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
       <Puff x={0} y={0} w={70} color="#EDE6F6" shade="#D2C6E6" />
@@ -437,18 +451,28 @@ function ThunderGod({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
         <Circle key={hx} cx={hx} cy={-78 + (i % 2) * 3} r={7} fill="#EDE6F6" />
       ))}
       {/* puffed cheeks */}
-      <Circle cx={-11} cy={-57} r={7.6} fill="#C7BBE6" />
-      <Circle cx={11} cy={-57} r={7.6} fill="#C7BBE6" />
-      <Circle cx={-11} cy={-56} r={3.6} fill="#E58C9A" opacity={0.5} />
-      <Circle cx={11} cy={-56} r={3.6} fill="#E58C9A" opacity={0.5} />
+      <M a={cheeks} o={[-11, -57]}>
+        <Circle cx={-11} cy={-57} r={7.6} fill="#C7BBE6" />
+      </M>
+      <M a={cheeks} o={[11, -57]}>
+        <Circle cx={11} cy={-57} r={7.6} fill="#C7BBE6" />
+      </M>
+      <M a={cheeks} o={[-11, -56]}>
+        <Circle cx={-11} cy={-56} r={3.6} fill="#E58C9A" opacity={0.5} />
+      </M>
+      <M a={cheeks} o={[11, -56]}>
+        <Circle cx={11} cy={-56} r={3.6} fill="#E58C9A" opacity={0.5} />
+      </M>
       {/* grumpy brows, eyes, pouty mouth */}
       <Path d="M-10,-71 L-3,-68 M10,-71 L3,-68" stroke="#3B2A4E" strokeWidth={2.2} strokeLinecap="round" />
       <Circle cx={-5} cy={-64} r={1.8} fill="#2A1E3A" />
       <Circle cx={5} cy={-64} r={1.8} fill="#2A1E3A" />
       <Ellipse cx={0} cy={-53} rx={3} ry={2.2} fill="#6A3A5A" />
       {/* little grumble puffs */}
-      <Circle cx={26} cy={-70} r={3} fill="#FFFFFF" opacity={0.8} />
-      <Circle cx={32} cy={-76} r={2} fill="#FFFFFF" opacity={0.7} />
+      <M a={puffs} o={[26, -70]}>
+        <Circle cx={26} cy={-70} r={3} fill="#FFFFFF" opacity={0.8} />
+        <Circle cx={32} cy={-76} r={2} fill="#FFFFFF" opacity={0.7} />
+      </M>
     </G>
   );
 }
@@ -518,6 +542,26 @@ function Shade({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   );
 }
 
+/** Mirror a rotation (for the left-hand claw of a symmetric pair). */
+function mirror(fn: MotionFn): MotionFn {
+  return (t: number) => {
+    'worklet';
+    const p = fn(t);
+    return { ...p, r: -(p.r ?? 0) };
+  };
+}
+
+/** A soft swell 1 → 1 + amt → 1 inside the window [a, b]. */
+function pop(a: number, b: number, amt = 0.15): MotionFn {
+  return (t: number) => {
+    'worklet';
+    return { s: 1 + amt * bump(t, a, b) };
+  };
+}
+
+/** Bees zip in small loops, each a little out of step. */
+const buzzing = (i: number): MotionFn => both(drift(i % 2 ? 5 : -5, -3, 2), bob(1.5, 4, i * 0.13));
+
 // ─── Scenes ───────────────────────────────────────────────────
 
 const cover = (c: SceneCtx) => (
@@ -556,15 +600,29 @@ const pages = [
       <CrackedEarth c={c} y={150} seed={11} color={c.p.ground} crack={c.p.groundDeep} />
       {/* empty river channel */}
       <Path d="M-10,176 Q120,160 200,182 Q280,204 370,188 L370,214 Q280,226 200,206 Q120,186 -10,204 Z" fill="#B87A40" opacity={0.6} />
-      <HeatWaves y={132} xs={[80, 160, 230]} />
+      {/* Heat shimmers rise off the dry ground. */}
+      <M a={both(drift(4, -5), flicker(0.35, 1))}>
+        <HeatWaves y={132} xs={[80, 160, 230]} />
+      </M>
       <Shade x={112} y={170} s={1.1} />
       <Ellipse cx={112} cy={174} rx={34} ry={5} fill={c.p.groundDeep} opacity={0.35} />
-      <Bear x={100} y={182} s={0.62} bow />
-      <Tiger x={136} y={182} s={0.58} flip bow />
-      <Wilted x={220} y={190} s={1.2} />
-      <Wilted x={252} y={200} s={1} />
-      <Wilted x={50} y={212} s={1.1} />
-      <Toad x={226} y={222} s={0.9} pose="stand" staff={false} />
+      {/* Bear and Tiger pant in the thin shade, heads hanging low. */}
+      <Bear x={100} y={182} s={0.62} bow head={track([0, 0.2, 0.5, 0.7, 1], { r: [0, 6, 6, 0, 0], y: [0, 1, 1, 0, 0] })} />
+      <Tiger x={136} y={182} s={0.58} flip bow head={both(sway(3, 3), bob(0.8, 3))} />
+      {/* The wilted plants droop a little further in the heat. */}
+      <M a={sway(4, 1)} o={[220, 190]}>
+        <Wilted x={220} y={190} s={1.2} />
+      </M>
+      <M a={sway(5, 1, 0.2)} o={[252, 200]}>
+        <Wilted x={252} y={200} s={1} />
+      </M>
+      <M a={sway(4, 1, 0.4)} o={[50, 212]}>
+        <Wilted x={50} y={212} s={1.1} />
+      </M>
+      {/* The little toad puffs and pants, then glances up at the sky. */}
+      <M a={both(breathe(0.05, 3), track([0, 0.55, 0.7, 0.85, 1], { r: [0, 0, -6, -6, 0] }))} o={[226, 222]}>
+        <Toad x={226} y={222} s={0.9} pose="stand" staff={false} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -577,17 +635,27 @@ const pages = [
       <CrackedEarth c={c} y={164} seed={22} color={c.p.ground} crack={c.p.groundDeep} />
       <Path d="M60,206 Q70,172 104,168 Q138,170 146,206 Z" fill="#A87A52" />
       <Path d="M74,180 Q100,170 128,178" stroke="#C9A07A" strokeWidth={3} fill="none" strokeLinecap="round" />
-      <Toad x={104} y={174} s={1.55} pose="speak" />
-      {/* speech puffs */}
-      <Circle cx={150} cy={86} r={3} fill={c.p.glow} />
-      <Circle cx={160} cy={78} r={4.5} fill={c.p.glow} />
-      <Ellipse cx={180} cy={64} rx={16} ry={10} fill={c.p.glow} />
-      <Path d="M172,64 q4,-6 8,0 q4,6 8,0" stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
-      <Crab x={172} y={214} s={0.95} flip />
-      <Bear x={208} y={214} s={0.78} flip />
-      <Tiger x={250} y={216} s={0.74} flip />
-      <Fox x={290} y={218} s={0.8} flip />
-      <Bees x={262} y={118} n={5} seed={23} spread={22} />
+      {/* The toad speaks up, pumping his staff in the air twice. */}
+      <M a={both(bob(1.5, 2), sway(2, 2))} o={[104, 174]}>
+        <Toad x={104} y={174} s={1.55} pose="speak" arm={track([0, 0.12, 0.28, 0.42, 0.58, 0.72, 1], { r: [0, 0, -12, 0, -12, 0, 0] })} />
+      </M>
+      {/* speech puffs swell one after another */}
+      <M a={pop(0.05, 0.35, 0.3)} o={[150, 86]}>
+        <Circle cx={150} cy={86} r={3} fill={c.p.glow} />
+      </M>
+      <M a={pop(0.15, 0.45, 0.25)} o={[160, 78]}>
+        <Circle cx={160} cy={78} r={4.5} fill={c.p.glow} />
+      </M>
+      <M a={both(pop(0.25, 0.6, 0.12), pop(0.6, 0.95, 0.12))} o={[180, 64]}>
+        <Ellipse cx={180} cy={64} rx={16} ry={10} fill={c.p.glow} />
+        <Path d="M172,64 q4,-6 8,0 q4,6 8,0" stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      </M>
+      {/* The friends nod along; the crab waves its claws. */}
+      <Crab x={172} y={214} s={0.95} flip claws={sway(12, 2)} />
+      <Bear x={208} y={214} s={0.78} flip head={track([0, 0.3, 0.4, 0.5, 0.6, 1], { r: [0, 0, 8, 0, 8, 0] })} />
+      <Tiger x={250} y={216} s={0.74} flip head={track([0, 0.45, 0.55, 0.65, 0.75, 1], { r: [0, 0, 8, 0, 8, 0] })} />
+      <Fox x={290} y={218} s={0.8} flip head={track([0, 0.6, 0.7, 0.8, 0.9, 1], { r: [0, 0, 8, 0, 8, 0] })} />
+      <Bees x={262} y={118} n={5} seed={23} spread={22} buzz={buzzing} />
       <Finish c={c} vignette={0.22} />
     </G>
   ),
@@ -598,13 +666,36 @@ const pages = [
       <Glow c={c} name="gate" cx={110} cy={110} r={110} color="#FFFFFF" opacity={0.6} />
       <CloudGate x={98} y={190} s={1.05} />
       <RibbonCloud x={300} y={42} s={1} color={CLOUD} opacity={0.9} flip />
-      <Drum x={238} y={196} s={1.05} />
-      <SoundRings x={196} y={148} color={c.p.accent} />
+      {/* The giant drum shudders on each beat. */}
+      <M a={track([0, 0.26, 0.29, 0.38, 0.66, 0.69, 0.78, 1], { sx: [1, 1, 0.96, 1, 1, 0.96, 1, 1], r: [0, 0, 1.5, 0, 0, 1.5, 0, 0] })} o={[238, 196]}>
+        <Drum x={238} y={196} s={1.05} />
+      </M>
+      {/* Sound rings ripple out after each beat. */}
+      <M
+        a={track([0, 0.15, 0.27, 0.3, 0.52, 0.67, 0.7, 0.92, 1], {
+          s: [1, 1.12, 0.85, 0.85, 1.12, 0.85, 0.85, 1, 1],
+          o: [1, 0, 0, 1, 0, 0, 1, 1, 1],
+        })}
+        o={[200, 148]}
+      >
+        <SoundRings x={196} y={148} color={c.p.accent} />
+      </M>
       <Puff x={60} y={214} w={150} />
       <Puff x={250} y={216} w={170} />
       <Rect x={0} y={208} width={c.W} height={40} fill={CLOUD} />
-      <Toad x={160} y={212} s={1.05} pose="drum" />
-      <Path d="M140,140 l-6,-6 M146,132 l-2,-8 M134,150 l-8,-2" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
+      {/* The tiny toad winds up and whacks the drum with his staff, twice. */}
+      <M a={track([0, 0.26, 0.3, 0.4, 0.66, 0.7, 0.8, 1], { x: [0, 0, -2, 0, 0, -2, 0, 0] })} o={[160, 212]}>
+        <Toad
+          x={160}
+          y={212}
+          s={1.05}
+          pose="drum"
+          arm={track([0, 0.12, 0.22, 0.27, 0.4, 0.52, 0.62, 0.67, 0.8, 1], { r: [0, -16, -16, 4, 0, -16, -16, 4, 0, 0] })}
+        />
+      </M>
+      <M a={track([0, 0.15, 0.27, 0.32, 0.55, 0.67, 0.72, 0.95, 1], { o: [1, 0.2, 0.2, 1, 0.2, 0.2, 1, 1, 1] })}>
+        <Path d="M140,140 l-6,-6 M146,132 l-2,-8 M134,150 l-8,-2" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
+      </M>
       <Finish c={c} vignette={0.16} />
     </G>
   ),
@@ -613,17 +704,36 @@ const pages = [
     <G>
       <Sky c={c} top="#B8ACDC" bottom="#F1E8F0" />
       <CloudGate x={214} y={192} s={1.45} />
-      <ThunderGod x={214} y={200} s={1.3} />
-      <Bees x={150} y={92} n={3} seed={41} spread={18} />
-      <Bees x={286} y={104} n={3} seed={42} spread={18} />
+      {/* The Thunder God huffs and puffs his cheeks; grumble puffs float off. */}
+      <M a={both(sway(1.5, 2), bob(1.5, 2))} o={[214, 200]}>
+        <ThunderGod
+          x={214}
+          y={200}
+          s={1.3}
+          cheeks={track([0, 0.15, 0.3, 0.45, 0.6, 0.75, 1], { s: [1, 1.14, 1, 1.14, 1, 1.14, 1] })}
+          puffs={both(drift(8, -10), flicker(0.1, 1))}
+        />
+      </M>
+      {/* Bees buzz round his head. */}
+      <Bees x={150} y={92} n={3} seed={41} spread={18} buzz={buzzing} />
+      <Bees x={286} y={104} n={3} seed={42} spread={18} buzz={buzzing} />
       <Puff x={100} y={226} w={200} />
       <Puff x={290} y={228} w={160} />
       <Rect x={0} y={220} width={c.W} height={30} fill={CLOUD} />
-      <Fox x={44} y={222} s={0.74} />
-      <Tiger x={72} y={222} s={0.72} />
-      <Bear x={100} y={222} s={0.74} />
-      <Crab x={124} y={222} s={0.8} />
-      <Toad x={140} y={224} s={0.95} pose="stand" />
+      {/* The friends stand firm, bracing shoulder to shoulder. */}
+      <M a={bob(1.2, 2, 0)} o={[44, 222]}>
+        <Fox x={44} y={222} s={0.74} />
+      </M>
+      <M a={bob(1.2, 2, 0.1)} o={[72, 222]}>
+        <Tiger x={72} y={222} s={0.72} />
+      </M>
+      <M a={bob(1.2, 2, 0.2)} o={[100, 222]}>
+        <Bear x={100} y={222} s={0.74} />
+      </M>
+      <Crab x={124} y={222} s={0.8} claws={sway(10, 3)} />
+      <M a={both(breathe(0.05, 2), sway(3, 1))} o={[140, 224]}>
+        <Toad x={140} y={224} s={0.95} pose="stand" arm={sway(6, 2)} />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -641,15 +751,21 @@ const pages = [
       <Path d="M0,0 L360,0 L360,14 Q180,30 0,14 Z" fill={c.p.accent} />
       <Glow c={c} name="throne" cx={256} cy={130} r={100} color="#FFF6D8" opacity={0.85} />
       <CloudThrone x={256} y={196} s={1.3} />
-      <Figure x={254} y={176} s={1.2} {...EMPEROR} sitting pose="out" flip />
+      {/* The Jade Emperor leans in, listening kindly. */}
+      <M a={track([0, 0.35, 0.6, 0.85, 1], { r: [0, 0, -4, 0, 0] })} o={[254, 176]}>
+        <Figure x={254} y={176} s={1.2} {...EMPEROR} sitting pose="out" flip />
+      </M>
       <Puff x={130} y={226} w={240} />
       <Rect x={0} y={218} width={c.W} height={30} fill={CLOUD} />
-      <Toad x={170} y={218} s={1.1} pose="bow" />
-      <Crab x={128} y={220} s={0.7} />
-      <Bear x={104} y={220} s={0.62} bow />
-      <Tiger x={76} y={220} s={0.6} bow />
-      <Fox x={50} y={220} s={0.64} bow />
-      <Bees x={88} y={150} n={3} seed={51} spread={14} trail={false} />
+      {/* The toad bows low and rises; the friends bow in turn behind him. */}
+      <M a={track([0, 0.1, 0.3, 0.55, 0.75, 1], { r: [0, 0, 10, 10, 0, 0] })} o={[170, 218]}>
+        <Toad x={170} y={218} s={1.1} pose="bow" />
+      </M>
+      <Crab x={128} y={220} s={0.7} claws={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, 0, -10, -10, 0, 0] })} />
+      <Bear x={104} y={220} s={0.62} bow head={track([0, 0.2, 0.4, 0.62, 0.8, 1], { r: [0, 0, 12, 12, 0, 0] })} />
+      <Tiger x={76} y={220} s={0.6} bow head={track([0, 0.26, 0.46, 0.66, 0.84, 1], { r: [0, 0, 12, 12, 0, 0] })} />
+      <Fox x={50} y={220} s={0.64} bow head={track([0, 0.32, 0.52, 0.7, 0.88, 1], { r: [0, 0, 12, 12, 0, 0] })} />
+      <Bees x={88} y={150} n={3} seed={51} spread={14} trail={false} buzz={buzzing} />
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -659,12 +775,24 @@ const pages = [
       <Sky c={c} top="#A99CD4" mid="#D9D0EA" bottom="#E9C99A" />
       <Glow c={c} name="emperor" cx={88} cy={92} r={80} color="#FFF6D8" opacity={0.8} />
       <CloudThrone x={88} y={128} s={0.95} />
-      <Figure x={86} y={114} s={0.9} {...EMPEROR} sitting pose="wave" />
-      <Path d="M70,48 l-4,-6 M78,44 l0,-7 M62,54 l-6,-3" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" />
+      {/* The Emperor sits up in happy surprise and waves. */}
+      <M a={both(track([0, 0.1, 0.25, 1], { y: [0, 0, -3, 0] }), sway(3, 2))} o={[86, 114]}>
+        <Figure x={86} y={114} s={0.9} {...EMPEROR} sitting pose="wave" />
+      </M>
+      <M a={track([0, 0.1, 0.25, 0.6, 1], { s: [1, 1, 1.2, 1, 1], o: [1, 0.3, 1, 1, 1] })} o={[70, 48]}>
+        <Path d="M70,48 l-4,-6 M78,44 l0,-7 M62,54 l-6,-3" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" />
+      </M>
       <Puff x={236} y={130} w={150} />
-      <Figure x={230} y={116} s={1.1} {...RAIN_GOD} pose="hold" />
-      <CloudJar x={250} y={92} s={1.1} rot={50} />
-      <SilverStreams x={268} y={104} h={28} n={5} />
+      {/* The Rain God tips the cloud jar further and the silver streams pour. */}
+      <M a={bob(1.2, 1)} o={[230, 116]}>
+        <Figure x={230} y={116} s={1.1} {...RAIN_GOD} pose="hold" />
+      </M>
+      <M a={track([0, 0.25, 0.75, 1], { r: [0, 10, 10, 0] })} o={[250, 92]}>
+        <CloudJar x={250} y={92} s={1.1} rot={50} />
+      </M>
+      <M a={both(track([0, 0.25, 0.75, 1], { sy: [1, 1.25, 1.25, 1] }), flicker(0.55, 3))} o={[268, 104]}>
+        <SilverStreams x={268} y={104} h={28} n={5} />
+      </M>
       <Rain c={c} seed={61} color={SILVER} count={34} opacity={0.75} />
       {/* earth far below, starting to darken with rain */}
       <Ridge c={c} y={206} amp={10} seed={62} color={c.p.ground} />
@@ -680,14 +808,28 @@ const pages = [
       <Ridge c={c} y={214} amp={10} seed={72} color="#9DB86A" />
       <Ridge c={c} y={228} amp={6} seed={73} color="#7FA04E" />
       <CloudRoad pts={[[380, 40], [300, 70], [250, 110], [180, 130], [110, 170], [40, 206]]} width={22} />
-      <Fox x={292} y={78} s={0.6} flip />
-      <Tiger x={252} y={108} s={0.6} flip />
-      <Bear x={212} y={128} s={0.62} flip />
-      <Crab x={170} y={140} s={0.74} flip />
-      <Bees x={200} y={70} n={4} seed={74} spread={20} />
-      <Toad x={110} y={178} s={1.35} pose="cheer" flip />
+      {/* The friends skip down the cloud road one after another. */}
+      <M a={hops(5, [[0.4, 0.6], [0.85, 0.98]])} o={[292, 78]}>
+        <Fox x={292} y={78} s={0.6} flip />
+      </M>
+      <M a={hops(5, [[0.3, 0.5], [0.75, 0.95]])} o={[252, 108]}>
+        <Tiger x={252} y={108} s={0.6} flip />
+      </M>
+      <M a={both(sway(4, 2), hops(4, [[0.2, 0.4], [0.65, 0.85]]))} o={[212, 128]}>
+        <Bear x={212} y={128} s={0.62} flip />
+      </M>
+      <M a={hops(5, [[0.1, 0.3], [0.55, 0.75]])} o={[170, 140]}>
+        <Crab x={170} y={140} s={0.74} flip claws={sway(14, 3)} />
+      </M>
+      <Bees x={200} y={70} n={4} seed={74} spread={20} buzz={buzzing} />
+      {/* The toad leads, dancing and waving his staff high. */}
+      <M a={both(hops(8, [[0.04, 0.3], [0.5, 0.76]]), sway(5, 2))} o={[110, 178]}>
+        <Toad x={110} y={178} s={1.35} pose="cheer" flip arm={sway(10, 2, 0.25)} />
+      </M>
       {[[90, 120], [128, 118]].map(([nx, ny], i) => (
-        <Path key={i} d={`M${nx},${ny} l0,-8 l6,-2 l0,8`} stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        <M key={i} a={both(bob(3, 1, i * 0.25), flicker(0.35, 1, i * 0.5))} o={[nx + 3, ny]}>
+          <Path d={`M${nx},${ny} l0,-8 l6,-2 l0,8`} stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        </M>
       ))}
       <Finish c={c} vignette={0.2} />
     </G>
@@ -703,16 +845,29 @@ const pages = [
       <Ridge c={c} y={148} amp={8} seed={82} color="#6FA44E" />
       <Water c={c} y={156} top={RIVER} bottom="#3E86BA" shimmer="#E6F4FF" name="river" seed={83} />
       <Grass c={c} y={150} seed={84} color="#4F8A3A" count={6} />
-      <Lotus x={60} y={200} s={1.1} color="#F2A6B8" leaf="#5E9A4A" />
-      <Lotus x={300} y={190} s={0.9} color="#F2A6B8" leaf="#5E9A4A" bloom={false} />
-      {/* lily pad */}
-      <Path d="M140,208 A42,12 0 1 0 224,208 A42,12 0 0 0 186,198 L182,208 L176,197 A42,12 0 0 0 140,208 Z" fill="#5E9A4A" />
-      <Ellipse cx={182} cy={207} rx={34} ry={8} fill="#7FB55E" opacity={0.6} />
-      <Toad x={182} y={208} s={1.4} pose="sit" />
-      <Ellipse cx={182} cy={222} rx={56} ry={4} stroke="#E6F4FF" strokeWidth={1.2} fill="none" opacity={0.6} />
+      {/* The lotuses nod on the full river. */}
+      <M a={sway(3, 1)} o={[60, 200]}>
+        <Lotus x={60} y={200} s={1.1} color="#F2A6B8" leaf="#5E9A4A" />
+      </M>
+      <M a={sway(3, 1, 0.3)} o={[300, 190]}>
+        <Lotus x={300} y={190} s={0.9} color="#F2A6B8" leaf="#5E9A4A" bloom={false} />
+      </M>
+      {/* The lily pad rocks gently; the happy toad sways and grins on top. */}
+      <M a={both(bob(1.5, 1), sway(1.5, 1, 0.25))} o={[182, 208]}>
+        <Path d="M140,208 A42,12 0 1 0 224,208 A42,12 0 0 0 186,198 L182,208 L176,197 A42,12 0 0 0 140,208 Z" fill="#5E9A4A" />
+        <Ellipse cx={182} cy={207} rx={34} ry={8} fill="#7FB55E" opacity={0.6} />
+        <M a={both(sway(4, 2), breathe(0.04, 2))} o={[182, 208]}>
+          <Toad x={182} y={208} s={1.4} pose="sit" />
+        </M>
+      </M>
+      {/* A ripple spreads out from the pad. */}
+      <M a={track([0, 0.1, 0.7, 0.85, 1], { s: [1, 1, 1.18, 1.18, 1], o: [1, 1, 0, 0, 1] })} o={[182, 222]}>
+        <Ellipse cx={182} cy={222} rx={56} ry={4} stroke="#E6F4FF" strokeWidth={1.2} fill="none" opacity={0.6} />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
 ];
+
 
 export const COC_KIEN_TROI: StoryScenes = { cover, pages };

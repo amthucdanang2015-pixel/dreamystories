@@ -214,7 +214,7 @@ async function main() {
 
   console.log(`Done: ${ok} generated, ${failed} failed.`);
   console.log(args.online
-    ? `Online clips are in ${OUT_ROOT}. Upload that folder to HOST_ONLINE, then run: node scripts/online-stories.mjs`
+    ? `Online clips are in ${OUT_ROOT}. Upload them to Cloudinary, then rebuild the catalogue: see docs/FREE_STORIES.md`
     : 'Now run: node scripts/story-assets.mjs');
   if (failed) process.exitCode = 1;
 }

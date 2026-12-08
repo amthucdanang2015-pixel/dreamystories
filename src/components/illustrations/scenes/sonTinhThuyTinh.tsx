@@ -29,6 +29,7 @@ import {
   WaveBand,
   rng,
 } from '../kit';
+import { M, both, bob, breathe, delay, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & constants ───────────────────────────────────
 
@@ -401,14 +402,24 @@ const pages = [
       <RibbonCloud x={250} y={28} s={0.9} color="#3A4886" flip />
       <WaveBand c={c} y={150} amp={4} len={34} color={SEA.light} />
       <WaveBand c={c} y={160} amp={4} len={30} phase={10} color={SEA.mid} />
-      <Crest x={300} y={156} s={0.55} color={SEA.light} foam={SEA.foam} />
-      <Glow c={c} name="seaAura" cx={292} cy={120} r={34} color={THUY_AURA} opacity={0.6} />
-      <ThuyTinh x={292} y={152} s={0.55} flip pose="out" />
+      <M a={bob(1.5, 2)} o={[300, 156]}>
+        <Crest x={300} y={156} s={0.55} color={SEA.light} foam={SEA.foam} />
+      </M>
+      {/* Thủy Tinh glides in from the river, rising and falling on the swell. */}
+      <M a={both(track([0, 0.5, 1], { x: [0, -8, 0] }), bob(2, 2))}>
+        <Glow c={c} name="seaAura" cx={292} cy={120} r={34} color={THUY_AURA} opacity={0.6} />
+        <ThuyTinh x={292} y={152} s={0.55} flip pose="out" />
+      </M>
       <Glow c={c} name="jadeAura" cx={60} cy={120} r={90} color={c.p.accent} opacity={0.5} />
       <Peaks base={172} peaks={[[24, 110, 46], [74, 86, 44], [118, 54, 34]]} color={JADE[2]} />
       <Peaks base={172} peaks={[[48, 62, 36]]} color={JADE[1]} />
-      <Glow c={c} name="sonAura" cx={74} cy={98} r={30} color={SON_AURA} opacity={0.6} />
-      <SonTinh x={74} y={118} s={0.5} pose="out" />
+      {/* Sơn Tinh strides down from the mountains toward the palace. */}
+      <M a={track([0, 0.5, 1], { x: [0, 8, 0] })}>
+        <M a={hops(1.5, [[0.05, 0.15], [0.2, 0.3], [0.35, 0.45], [0.55, 0.65], [0.7, 0.8], [0.85, 0.95]], 0)} o={[74, 118]}>
+          <Glow c={c} name="sonAura" cx={74} cy={98} r={30} color={SON_AURA} opacity={0.6} />
+          <SonTinh x={74} y={118} s={0.5} pose="out" />
+        </M>
+      </M>
       <StiltPalace x={182} y={170} s={0.82} />
       {/* courtyard */}
       <Rect x={0} y={168} width={c.W} height={80} fill={c.p.ground} />
@@ -416,8 +427,13 @@ const pages = [
         <Path key={i} d={`M0,${yy} Q180,${yy - 4} ${c.W},${yy}`} stroke={JADE[0]} strokeWidth={1} opacity={0.25} fill="none" />
       ))}
       <Ellipse cx={178} cy={224} rx={56} ry={6} fill={c.p.groundDeep} opacity={0.5} />
-      <Figure x={158} y={222} s={1.15} {...KING} pose="out" />
-      <MyNuong x={198} y={222} s={1.05} pose="hold" flip />
+      {/* The king turns to point out each suitor; Mỵ Nương looks on shyly. */}
+      <M a={track([0, 0.15, 0.3, 0.5, 0.65, 0.8, 1], { r: [0, 0, -3, -3, 3, 3, 0] })} o={[158, 222]}>
+        <Figure x={158} y={222} s={1.15} {...KING} pose="out" />
+      </M>
+      <M a={both(sway(2, 1, 0.1), breathe(0.02, 2))} o={[198, 222]}>
+        <MyNuong x={198} y={222} s={1.05} pose="hold" flip />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -429,35 +445,64 @@ const pages = [
       <Glow c={c} name="jadeSide" cx={80} cy={170} r={150} color={c.p.accent} opacity={0.55} />
       <Glow c={c} name="seaSide" cx={290} cy={110} r={130} color={SEA.light} opacity={0.5} />
       {/* right: wind & rain */}
-      <Swirl x={262} y={48} s={1.2} color="#7E92C8" />
-      <Swirl x={318} y={84} s={0.9} color="#5E74B0" />
-      <Cloud x={226} y={76} s={1.1} color="#4A5A92" />
-      <Cloud x={306} y={44} s={1} color="#4A5A92" />
-      <Drops x0={200} x1={370} y0={80} y1={210} seed={23} color="#CFE0F4" count={36} opacity={0.55} />
+      {/* Thủy Tinh's wind spirals churn; his rain clouds roll in and the rain streams down. */}
+      <M a={sway(15, 1)} o={[262, 48]}>
+        <Swirl x={262} y={48} s={1.2} color="#7E92C8" />
+      </M>
+      <M a={sway(-15, 1, 0.25)} o={[318, 84]}>
+        <Swirl x={318} y={84} s={0.9} color="#5E74B0" />
+      </M>
+      <M a={drift(-8, 0)}>
+        <Cloud x={226} y={76} s={1.1} color="#4A5A92" />
+      </M>
+      <M a={drift(-6, 2)}>
+        <Cloud x={306} y={44} s={1} color="#4A5A92" />
+      </M>
+      <M a={track([0, 0.4, 0.47, 0.48, 0.55, 0.9, 0.97, 0.98, 1], { x: [0, -2, -3, 0, 0, -2, -3, 0, 0], y: [0, 8, 10, 0, 0, 8, 10, 0, 0], o: [1, 1, 0, 0, 1, 1, 0, 0, 1] })}>
+        <Drops x0={200} x1={370} y0={80} y1={210} seed={23} color="#CFE0F4" count={36} opacity={0.55} />
+      </M>
       {[[210, 120], [236, 104], [222, 150]].map(([wx, wy], i) => (
-        <Path key={i} d={`M${wx},${wy} q14,-8 28,0 q10,6 20,-2`} stroke="#CFE0F4" strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.6} />
+        <M key={i} a={delay(both(drift(-12, 0), flicker(0.2, 1)), i * 0.3)}>
+          <Path d={`M${wx},${wy} q14,-8 28,0 q10,6 20,-2`} stroke="#CFE0F4" strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.6} />
+        </M>
       ))}
       {/* left: rising hills */}
       <Peaks base={236} peaks={[[30, 160, 52], [96, 186, 56], [154, 120, 42]]} color={JADE[3]} />
-      <Peaks base={236} peaks={[[60, 120, 46], [126, 96, 40]]} color={JADE[2]} />
+      {/* At Sơn Tinh's wave the nearer hills heave upward, with rising jade marks. */}
+      <M a={track([0, 0.15, 0.45, 0.65, 0.9, 1], { y: [0, 0, -7, -7, 0, 0] })}>
+        <Peaks base={236} peaks={[[60, 120, 46], [126, 96, 40]]} color={JADE[2]} />
+      </M>
       {[[96, 50], [30, 76], [154, 116]].map(([px, py], i) => (
-        <Path key={i} d={`M${px - 12},${py - 4} Q${px},${py - 14} ${px + 12},${py - 4}`} stroke={SON_AURA} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.7} />
+        <M key={i} a={both(track([0, 0.15, 0.45, 0.65, 0.9, 1], { y: [0, 0, -9, -9, 0, 0] }), flicker(0.35, 2, i * 0.15))}>
+          <Path d={`M${px - 12},${py - 4} Q${px},${py - 14} ${px + 12},${py - 4}`} stroke={SON_AURA} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.7} />
+        </M>
       ))}
-      {[40, 74, 116, 148].map((lx, i) => (
-        <Path key={i} d={`M${lx},${232 - (i % 2) * 10} l0,-14`} stroke={SON_AURA} strokeWidth={1.6} strokeLinecap="round" opacity={0.5} />
-      ))}
+      <M a={track([0, 0.15, 0.55, 0.56, 1], { y: [0, 0, -14, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        {[40, 74, 116, 148].map((lx, i) => (
+          <Path key={i} d={`M${lx},${232 - (i % 2) * 10} l0,-14`} stroke={SON_AURA} strokeWidth={1.6} strokeLinecap="round" opacity={0.5} />
+        ))}
+      </M>
       {/* the seam between land and water */}
       <Path d="M200,0 Q186,120 172,240" stroke={c.p.glow} strokeWidth={10} fill="none" opacity={0.12} />
       <Path d="M200,0 Q186,120 172,240" stroke={c.p.glow} strokeWidth={2} fill="none" opacity={0.55} />
       <Path d="M-10,250 L-10,226 Q80,212 172,222 L172,250 Z" fill={JADE[1]} />
       <Glow c={c} name="sonAura" cx={110} cy={170} r={60} color={SON_AURA} opacity={0.45} />
-      <SonTinh x={112} y={226} s={1.45} pose="wave" />
+      <M a={track([0, 0.1, 0.3, 0.45, 0.6, 1], { r: [0, 0, 3, -1, 3, 0], y: [0, 0, -2, 0, -2, 0] })} o={[112, 226]}>
+        <SonTinh x={112} y={226} s={1.45} pose="wave" />
+      </M>
       <SeaRight c={c} x0={176} y={214} color={SEA.mid} />
-      <Glow c={c} name="thuyAura" cx={266} cy={170} r={60} color={THUY_AURA} opacity={0.45} />
-      <ThuyTinh x={266} y={238} s={1.45} pose="up" flip />
+      {/* Thủy Tinh raises his arms, swaying, calling the storm. */}
+      <M a={both(sway(3, 2), bob(2, 2, 0.25))} o={[266, 238]}>
+        <Glow c={c} name="thuyAura" cx={266} cy={170} r={60} color={THUY_AURA} opacity={0.45} />
+        <ThuyTinh x={266} y={238} s={1.45} pose="up" flip />
+      </M>
       <SeaRight c={c} x0={184} y={226} color={SEA.deep} seed={6} />
-      <Crest x={322} y={232} s={0.9} color={SEA.light} foam={SEA.foam} />
-      <Crest x={212} y={238} s={0.6} color={SEA.mid} foam={SEA.foam} flip />
+      <M a={both(bob(3, 2), sway(4, 2))} o={[322, 232]}>
+        <Crest x={322} y={232} s={0.9} color={SEA.light} foam={SEA.foam} />
+      </M>
+      <M a={both(bob(2.5, 2, 0.3), sway(-4, 2, 0.3))} o={[212, 238]}>
+        <Crest x={212} y={238} s={0.6} color={SEA.mid} foam={SEA.foam} flip />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -480,22 +525,48 @@ const pages = [
       <RibbonCloud x={58} y={124} s={0.7} color="#5C6EA8" opacity={0.6} />
       <RibbonCloud x={304} y={130} s={0.7} color="#5C6EA8" opacity={0.6} flip />
       {/* dream bubbles */}
-      <Circle cx={168} cy={106} r={3} fill={c.p.glow} opacity={0.6} />
-      <Circle cx={174} cy={96} r={4} fill={c.p.glow} opacity={0.6} />
-      <Bubble c={c} x={90} y={72} r={40}>
-        <Elephant x={82} y={98} s={0.68} />
-      </Bubble>
-      <Bubble c={c} x={180} y={50} r={36}>
-        <Rooster x={182} y={74} s={1.05} />
-      </Bubble>
-      <Bubble c={c} x={270} y={72} r={40}>
-        <Horse x={264} y={96} s={0.72} />
-      </Bubble>
-      <Text9 x={90} y={28} color={c.p.glow} />
-      <Text9 x={180} y={10} color={c.p.glow} />
-      <Text9 x={270} y={28} color={c.p.glow} />
+      <M a={flicker(0.3, 2)}>
+        <Circle cx={168} cy={106} r={3} fill={c.p.glow} opacity={0.6} />
+      </M>
+      <M a={flicker(0.3, 2, 0.25)}>
+        <Circle cx={174} cy={96} r={4} fill={c.p.glow} opacity={0.6} />
+      </M>
+      {/* The dream pictures float; inside, each wondrous gift stirs. */}
+      <M a={bob(3, 1)}>
+        <Bubble c={c} x={90} y={72} r={40}>
+          <M a={sway(3, 2)} o={[82, 98]}>
+            <Elephant x={82} y={98} s={0.68} />
+          </M>
+        </Bubble>
+        <M a={flicker(0.4, 1)}>
+          <Text9 x={90} y={28} color={c.p.glow} />
+        </M>
+      </M>
+      <M a={bob(3, 1, 0.33)}>
+        <Bubble c={c} x={180} y={50} r={36}>
+          <M a={track([0, 0.3, 0.42, 0.62, 0.74, 1], { r: [0, 0, -12, -12, 0, 0] })} o={[182, 74]}>
+            <Rooster x={182} y={74} s={1.05} />
+          </M>
+        </Bubble>
+        <M a={flicker(0.4, 1, 0.33)}>
+          <Text9 x={180} y={10} color={c.p.glow} />
+        </M>
+      </M>
+      <M a={bob(3, 1, 0.66)}>
+        <Bubble c={c} x={270} y={72} r={40}>
+          <M a={both(hops(4, [[0.2, 0.4], [0.6, 0.8]]), sway(-5, 2, 0.1))} o={[264, 96]}>
+            <Horse x={264} y={96} s={0.72} />
+          </M>
+        </Bubble>
+        <M a={flicker(0.4, 1, 0.66)}>
+          <Text9 x={270} y={28} color={c.p.glow} />
+        </M>
+      </M>
       <Ellipse cx={180} cy={226} rx={36} ry={5} fill={c.p.ink} opacity={0.4} />
-      <Figure x={180} y={226} s={1.6} {...KING} pose="out" />
+      {/* The king announces the challenge with grand, sweeping gestures. */}
+      <M a={track([0, 0.15, 0.35, 0.55, 0.75, 1], { r: [0, 0, -3, 3, 0, 0], sy: [1, 1, 1.02, 1.02, 1, 1] })} o={[180, 226]}>
+        <Figure x={180} y={226} s={1.6} {...KING} pose="out" />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -508,19 +579,37 @@ const pages = [
       <Sun cx={84} cy={140} r={18} color="#F7E8BE" />
       <RibbonCloud x={160} y={52} s={1} color="#8496C6" opacity={0.7} />
       <RibbonCloud x={280} y={70} s={0.8} color="#8496C6" opacity={0.6} flip />
-      <Bird x={140} y={84} s={0.8} color={c.p.sky} />
-      <Bird x={156} y={92} s={0.6} color={c.p.sky} wing="down" />
+      <M a={both(drift(-16, -4), bob(2, 3))}>
+        <Bird x={140} y={84} s={0.8} color={c.p.sky} />
+      </M>
+      <M a={both(drift(-16, -4), bob(2, 3, 0.3))}>
+        <Bird x={156} y={92} s={0.6} color={c.p.sky} wing="down" />
+      </M>
       <Peaks base={186} peaks={[[30, 92, 48], [126, 70, 44]]} color={JADE[2]} />
       <Peaks base={186} peaks={[[70, 56, 40]]} color={JADE[1]} />
       <Rect x={0} y={184} width={c.W} height={60} fill={c.p.ground} />
       <Path d="M150,246 Q120,208 64,188" stroke={JADE[0]} strokeWidth={10} fill="none" opacity={0.3} strokeLinecap="round" />
       <PalaceGate x={282} y={206} s={1.2} />
-      <Horse x={276} y={208} s={0.62} flip />
-      <Elephant x={204} y={214} s={0.72} flip />
-      <Rooster x={240} y={226} s={0.85} flip />
-      <Glow c={c} name="sonAura" cx={112} cy={180} r={44} color={SON_AURA} opacity={0.4} />
-      <SonTinh x={108} y={222} s={1} flip />
-      <MyNuong x={136} y={224} s={0.95} flip pose="out" />
+      {/* The gifts wait at the gate: the horse tosses its head, the rooster pecks, the elephant sways. */}
+      <M a={sway(-3, 2)} o={[276, 208]}>
+        <Horse x={276} y={208} s={0.62} flip />
+      </M>
+      <M a={sway(1.5, 1)} o={[204, 214]}>
+        <Elephant x={204} y={214} s={0.72} flip />
+      </M>
+      <M a={track([0, 0.3, 0.38, 0.46, 0.54, 0.62, 1], { r: [0, 0, -14, 0, -14, 0, 0] })} o={[240, 226]}>
+        <Rooster x={240} y={226} s={0.85} flip />
+      </M>
+      {/* Sơn Tinh leads Mỵ Nương away toward his mountains, then they fade into the morning. */}
+      <M a={track([0, 0.8, 0.9, 0.91, 1], { x: [0, -26, -30, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        <M a={hops(1.5, [[0.02, 0.14], [0.18, 0.3], [0.34, 0.46], [0.5, 0.62], [0.66, 0.78]], 0)} o={[108, 222]}>
+          <Glow c={c} name="sonAura" cx={112} cy={180} r={44} color={SON_AURA} opacity={0.4} />
+          <SonTinh x={108} y={222} s={1} flip />
+        </M>
+        <M a={hops(1.5, [[0.1, 0.22], [0.26, 0.38], [0.42, 0.54], [0.58, 0.7], [0.74, 0.86]], 0)} o={[136, 224]}>
+          <MyNuong x={136} y={224} s={0.95} flip pose="out" />
+        </M>
+      </M>
       <Grass c={c} y={204} seed={4} color={JADE[3]} count={10} />
       <Finish c={c} vignette={0.25} />
     </G>
@@ -530,11 +619,22 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Sky c={c} top={c.p.ink} mid="#38447E" bottom="#6E80A8" />
-      <Cloud x={70} y={50} s={1.4} color="#3A4572" />
-      <Cloud x={200} y={36} s={1.6} color="#2E3864" />
-      <Cloud x={300} y={58} s={1.3} color="#3A4572" />
-      <Swirl x={250} y={80} s={1} color="#5C6EA8" opacity={0.8} />
-      <Swirl x={120} y={86} s={0.8} color="#5C6EA8" opacity={0.6} />
+      {/* Grey-indigo clouds gather and his wind spirals churn. */}
+      <M a={drift(8, 0)}>
+        <Cloud x={70} y={50} s={1.4} color="#3A4572" />
+      </M>
+      <M a={drift(-5, 2)}>
+        <Cloud x={200} y={36} s={1.6} color="#2E3864" />
+      </M>
+      <M a={drift(-9, 0)}>
+        <Cloud x={300} y={58} s={1.3} color="#3A4572" />
+      </M>
+      <M a={sway(15, 1)} o={[250, 80]}>
+        <Swirl x={250} y={80} s={1} color="#5C6EA8" opacity={0.8} />
+      </M>
+      <M a={sway(-12, 1, 0.2)} o={[120, 86]}>
+        <Swirl x={120} y={86} s={0.8} color="#5C6EA8" opacity={0.6} />
+      </M>
       <Drops x0={170} x1={370} y0={70} y1={170} seed={51} color="#CFE0F4" count={18} opacity={0.4} />
       <Peaks base={176} peaks={[[20, 70, 40], [70, 50, 34]]} color={JADE[3]} opacity={0.8} />
       <Path d={`M-10,250 L-10,176 L196,176 Q214,200 206,250 Z`} fill={c.p.ground} />
@@ -542,13 +642,27 @@ const pages = [
       <PalaceGate x={110} y={196} s={1.3} />
       <Path d="M80,196 L140,196" stroke={PALACE_DARK} strokeWidth={1} opacity={0.3} />
       {/* rising river */}
-      <SeaRight c={c} x0={190} y={180} color={SEA.light} seed={9} />
-      <Glow c={c} name="thuyAura" cx={262} cy={164} r={56} color={THUY_AURA} opacity={0.35} />
-      <ThuyTinh x={262} y={226} s={1.45} flip frown />
-      <SeaRight c={c} x0={196} y={210} color={SEA.mid} seed={3} />
-      <Crest x={316} y={216} s={0.8} color={SEA.mid} foam={SEA.foam} />
-      <SeaRight c={c} x0={206} y={230} color={SEA.deep} seed={12} amp={4} />
-      <Path d="M200,196 l6,-6 M214,190 l6,-6" stroke={SEA.foam} strokeWidth={1.6} strokeLinecap="round" opacity={0.6} />
+      {/* The river swells and surges up again, layer after layer. */}
+      <M a={drift(0, 4)}>
+        <SeaRight c={c} x0={190} y={180} color={SEA.light} seed={9} />
+      </M>
+      {/* Thủy Tinh stamps and shakes with anger at the empty gate. */}
+      <M a={track([0, 0.2, 0.26, 0.32, 0.38, 0.44, 0.5, 0.75, 1], { r: [0, 0, -4, 4, -4, 4, 0, 0, 0], y: [0, 0, -2, 0, -2, 0, 0, 0, 0] })} o={[262, 226]}>
+        <Glow c={c} name="thuyAura" cx={262} cy={164} r={56} color={THUY_AURA} opacity={0.35} />
+        <ThuyTinh x={262} y={226} s={1.45} flip frown />
+      </M>
+      <M a={delay(drift(0, 4), 0.15)}>
+        <SeaRight c={c} x0={196} y={210} color={SEA.mid} seed={3} />
+      </M>
+      <M a={both(bob(3, 2), sway(5, 2))} o={[316, 216]}>
+        <Crest x={316} y={216} s={0.8} color={SEA.mid} foam={SEA.foam} />
+      </M>
+      <M a={delay(drift(0, 3), 0.3)}>
+        <SeaRight c={c} x0={206} y={230} color={SEA.deep} seed={12} amp={4} />
+      </M>
+      <M a={both(drift(-4, -4, 2), flicker(0.2, 2))}>
+        <Path d="M200,196 l6,-6 M214,190 l6,-6" stroke={SEA.foam} strokeWidth={1.6} strokeLinecap="round" opacity={0.6} />
+      </M>
       <Finish c={c} vignette={0.38} />
     </G>
   ),
@@ -562,11 +676,16 @@ const pages = [
       <Glow c={c} name="jadeAura" cx={70} cy={100} r={100} color={c.p.accent} opacity={0.5} />
       <Peaks base={204} peaks={[[24, 100, 44], [116, 82, 40]]} color={JADE[3]} />
       <Peaks base={204} peaks={[[70, 110, 52]]} color={JADE[2]} />
+      {/* Sơn Tinh calmly lifts his arms; ripples of jade light rise up the hills. */}
       {[[70, 108], [70, 122], [116, 136]].map(([px, py], i) => (
-        <Path key={i} d={`M${px - 16},${py} Q${px},${py - 10} ${px + 16},${py}`} stroke={SON_AURA} strokeWidth={1.8} fill="none" opacity={0.55} strokeLinecap="round" />
+        <M key={i} a={delay(track([0, 0.6, 0.7, 0.71, 1], { y: [0, -10, -11, 0, 0], o: [1, 0.6, 0, 0, 1] }), i * 0.2)}>
+          <Path d={`M${px - 16},${py} Q${px},${py - 10} ${px + 16},${py}`} stroke={SON_AURA} strokeWidth={1.8} fill="none" opacity={0.55} strokeLinecap="round" />
+        </M>
       ))}
-      <Glow c={c} name="sonAura" cx={70} cy={74} r={36} color={SON_AURA} opacity={0.6} />
-      <SonTinh x={70} y={96} s={0.72} pose="up" />
+      <M a={both(bob(2, 1), breathe(0.03, 1))} o={[70, 96]}>
+        <Glow c={c} name="sonAura" cx={70} cy={74} r={36} color={SON_AURA} opacity={0.6} />
+        <SonTinh x={70} y={96} s={0.72} pose="up" />
+      </M>
       {/* the dike */}
       <Path d="M140,206 L164,180 L380,180 L380,206 Z" fill="#7A5A3E" />
       <Path d="M164,180 L380,180" stroke="#A07A52" strokeWidth={3} />
@@ -574,11 +693,21 @@ const pages = [
         <Ellipse key={i} cx={sx} cy={sy} rx={5} ry={3.4} fill={i % 2 ? '#8C93A0' : '#A6ADB8'} />
       ))}
       <Rect x={0} y={204} width={c.W} height={40} fill={c.p.ground} />
-      <Figure x={262} y={182} s={0.8} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hat="nonla" hatColor="#D9C98E" pose="out" />
-      <Ellipse cx={278} cy={178} rx={5} ry={3} fill="#A6ADB8" />
-      <Carrier x={170} y={228} s={0.95} top={VILLAGER_TOPS[0]} />
-      <Carrier x={222} y={230} s={0.9} top={VILLAGER_TOPS[1]} stones />
-      <Carrier x={300} y={228} s={0.92} top={VILLAGER_TOPS[2]} flip />
+      {/* On the dike, a villager bends to set a stone in place. */}
+      <M a={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, 0, 8, 8, 0, 0] })} o={[262, 182]}>
+        <Figure x={262} y={182} s={0.8} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hat="nonla" hatColor="#D9C98E" pose="out" />
+        <Ellipse cx={278} cy={178} rx={5} ry={3} fill="#A6ADB8" />
+      </M>
+      {/* The carriers trudge along with springy shoulder poles. */}
+      <M a={both(drift(8, 0), hops(1.5, [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]], 0.03))} o={[170, 228]}>
+        <Carrier x={170} y={228} s={0.95} top={VILLAGER_TOPS[0]} />
+      </M>
+      <M a={both(drift(6, 0), hops(1.5, [[0.12, 0.37], [0.37, 0.62], [0.62, 0.87]], 0.03))} o={[222, 230]}>
+        <Carrier x={222} y={230} s={0.9} top={VILLAGER_TOPS[1]} stones />
+      </M>
+      <M a={both(drift(-8, 0), hops(1.5, [[0.05, 0.3], [0.3, 0.55], [0.55, 0.8]], 0.03))} o={[300, 228]}>
+        <Carrier x={300} y={228} s={0.92} top={VILLAGER_TOPS[2]} flip />
+      </M>
       <Rain c={c} seed={61} color="#E2ECF6" count={50} opacity={0.35} />
       <Finish c={c} vignette={0.28} />
     </G>
@@ -608,14 +737,28 @@ const pages = [
       <Paddies c={c} y={130} color="#6DB57A" line={c.p.ground} rows={6} />
       {/* the river winding back to the sea */}
       <Path d="M206,246 Q180,206 220,180 Q262,156 246,132 L262,132 Q282,160 236,186 Q204,208 236,246 Z" fill={SEA.light} />
-      <Path d="M222,200 l10,-4 M238,170 l8,-4" stroke={SEA.foam} strokeWidth={1.4} strokeLinecap="round" opacity={0.7} />
+      {/* The water flows gently back toward the sea. */}
+      <M a={track([0, 0.7, 0.85, 0.86, 1], { x: [0, 8, 9, 0, 0], y: [0, -6, -7, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        <Path d="M222,200 l10,-4 M238,170 l8,-4" stroke={SEA.foam} strokeWidth={1.4} strokeLinecap="round" opacity={0.7} />
+      </M>
       <StiltHouse x={84} y={158} s={0.6} wood={WOOD} roof={PALACE_ROOF} dark={PALACE_DARK} />
       <StiltHouse x={310} y={160} s={0.5} wood={WOOD} roof={PALACE_ROOF} dark={PALACE_DARK} />
-      <Figure x={112} y={226} s={0.95} top={VILLAGER_TOPS[0]} bottom="#3E3A40" hat="nonla" hatColor="#D9C98E" pose="wave" />
-      <Figure x={146} y={228} s={0.68} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hairStyle="topknot" pose="up" />
-      <Figure x={290} y={226} s={0.92} top={VILLAGER_TOPS[2]} bottom="#3E3A40" hairStyle="bun" dress pose="wave" flip />
-      <Bird x={190} y={92} s={0.9} color="#3A4886" />
-      <Bird x={206} y={100} s={0.7} color="#3A4886" wing="down" />
+      {/* Smiling villagers wave; the child jumps for joy. */}
+      <M a={sway(3, 2)} o={[112, 226]}>
+        <Figure x={112} y={226} s={0.95} top={VILLAGER_TOPS[0]} bottom="#3E3A40" hat="nonla" hatColor="#D9C98E" pose="wave" />
+      </M>
+      <M a={hops(6, [[0.1, 0.35], [0.55, 0.8]])} o={[146, 228]}>
+        <Figure x={146} y={228} s={0.68} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hairStyle="topknot" pose="up" />
+      </M>
+      <M a={sway(-3, 2, 0.25)} o={[290, 226]}>
+        <Figure x={290} y={226} s={0.92} top={VILLAGER_TOPS[2]} bottom="#3E3A40" hairStyle="bun" dress pose="wave" flip />
+      </M>
+      <M a={both(drift(18, -5), bob(2, 3))}>
+        <Bird x={190} y={92} s={0.9} color="#3A4886" />
+      </M>
+      <M a={both(drift(18, -5), bob(2, 3, 0.3))}>
+        <Bird x={206} y={100} s={0.7} color="#3A4886" wing="down" />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -628,25 +771,53 @@ const pages = [
       <Peaks base={172} peaks={[[74, 110, 64], [140, 64, 40]]} color={JADE[2]} />
       <Peaks base={172} peaks={[[20, 70, 40]]} color={JADE[3]} />
       <Glow c={c} name="pair" cx={76} cy={52} r={30} color={c.p.glow} opacity={0.55} />
-      <MyNuong x={68} y={66} s={0.42} />
-      <SonTinh x={84} y={66} s={0.44} />
+      {/* Mỵ Nương and Sơn Tinh lean together, watching kindly over the village. */}
+      <M a={sway(3, 1)} o={[68, 66]}>
+        <MyNuong x={68} y={66} s={0.42} />
+      </M>
+      <M a={sway(-3, 1, 0.5)} o={[84, 66]}>
+        <SonTinh x={84} y={66} s={0.44} />
+      </M>
       <Mist c={c} y={120} color="#C8D6E8" opacity={0.22} height={22} />
       <Ridge c={c} y={176} amp={8} seed={18} color={JADE[3]} />
       <StiltHouse x={188} y={196} s={1.05} wood="#5E4232" roof={PALACE_ROOF} dark={PALACE_DARK} />
-      <Rect x={184} y={164} width={8} height={10} fill={c.p.glow} opacity={0.9} />
+      <M a={flicker(0.6, 1)}>
+        <Rect x={184} y={164} width={8} height={10} fill={c.p.glow} opacity={0.9} />
+      </M>
       <Glow c={c} name="lamp1" cx={188} cy={168} r={24} color={c.p.glow} opacity={0.5} />
       <StiltHouse x={302} y={194} s={0.85} wood="#5E4232" roof={PALACE_ROOF} dark={PALACE_DARK} />
-      <Rect x={299} y={168} width={6} height={8} fill={c.p.glow} opacity={0.85} />
+      <M a={flicker(0.6, 1, 0.4)}>
+        <Rect x={299} y={168} width={6} height={8} fill={c.p.glow} opacity={0.85} />
+      </M>
       <Rect x={0} y={194} width={c.W} height={50} fill={c.p.groundDeep} />
-      <Ellipse cx={230} cy={218} rx={26} ry={4} fill={SEA.light} opacity={0.5} />
-      <Ellipse cx={100} cy={232} rx={20} ry={3} fill={SEA.light} opacity={0.4} />
-      {/* neighbours under shared umbrellas */}
-      <Figure x={136} y={228} s={0.9} top={VILLAGER_TOPS[0]} bottom="#3E3A40" hairStyle="bun" dress />
-      <Figure x={158} y={228} s={0.66} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hairStyle="topknot" pose="hold" flip />
-      <Umbrella x={146} y={172} s={1.25} color="#B5402F" />
-      <Figure x={248} y={228} s={0.92} top={VILLAGER_TOPS[1]} bottom="#3E3A40" pose="out" />
-      <Figure x={272} y={228} s={0.9} top="#8C7A6A" bottom="#3E3A40" hair="#DDD8CE" hairStyle="bun" beard="#E8E4DA" flip />
-      <Umbrella x={260} y={170} s={1.2} color={c.p.accent} />
+      <M a={track([0, 0.5, 1], { sx: [1, 1.12, 1] })} o={[230, 218]}>
+        <Ellipse cx={230} cy={218} rx={26} ry={4} fill={SEA.light} opacity={0.5} />
+      </M>
+      <M a={track([0, 0.5, 1], { sx: [1, 1.12, 1] })} o={[100, 232]}>
+        <Ellipse cx={100} cy={232} rx={20} ry={3} fill={SEA.light} opacity={0.4} />
+      </M>
+      {/* neighbours under shared umbrellas: mother and child stroll a step, the umbrella bobbing */}
+      <M a={track([0, 0.15, 0.45, 0.6, 0.9, 1], { x: [0, 0, 5, 5, 0, 0] })}>
+        <M a={both(bob(1, 2), sway(1.5, 2))} o={[136, 228]}>
+          <Figure x={136} y={228} s={0.9} top={VILLAGER_TOPS[0]} bottom="#3E3A40" hairStyle="bun" dress />
+        </M>
+        <M a={hops(2.5, [[0.2, 0.32], [0.6, 0.72]])} o={[158, 228]}>
+          <Figure x={158} y={228} s={0.66} top={VILLAGER_TOPS[3]} bottom="#3E3A40" hairStyle="topknot" pose="hold" flip />
+        </M>
+        <M a={both(bob(1, 2), sway(4, 2))} o={[146, 195]}>
+          <Umbrella x={146} y={172} s={1.25} color="#B5402F" />
+        </M>
+      </M>
+      {/* the two old friends chat and nod under the other umbrella */}
+      <M a={track([0, 0.2, 0.35, 0.5, 0.65, 1], { r: [0, 0, 3, 0, 3, 0] })} o={[248, 228]}>
+        <Figure x={248} y={228} s={0.92} top={VILLAGER_TOPS[1]} bottom="#3E3A40" pose="out" />
+      </M>
+      <M a={track([0, 0.45, 0.6, 0.75, 0.9, 1], { r: [0, 0, -3, 0, -3, 0] })} o={[272, 228]}>
+        <Figure x={272} y={228} s={0.9} top="#8C7A6A" bottom="#3E3A40" hair="#DDD8CE" hairStyle="bun" beard="#E8E4DA" flip />
+      </M>
+      <M a={sway(-3, 1, 0.1)} o={[260, 193]}>
+        <Umbrella x={260} y={170} s={1.2} color={c.p.accent} />
+      </M>
       <Rain c={c} seed={81} color="#D6E2F2" count={60} opacity={0.42} />
       <Finish c={c} vignette={0.36} />
     </G>

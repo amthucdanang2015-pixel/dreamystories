@@ -9,6 +9,8 @@
 //
 // Premium (any active subscription):
 //   • every other story in the library
+//   • streaming and downloading premium narration for offline listening
+//     (narration already downloaded keeps working after Premium ends)
 //   • recorded narration on stories as MP3s are added (others use on-device TTS)
 //   • new stories and collections as they are released
 //
@@ -56,7 +58,20 @@ export function isPremiumStory(storyId: string): boolean {
   return !isFreeStory(storyId);
 }
 
-/** True when the user may open this story. */
-export function canAccessStory(storyId: string, isPremium: boolean): boolean {
+/**
+ * True when the user may stream this story's narration or start a new
+ * download of it: free stories always, premium ones with an active
+ * subscription.
+ */
+export function canStreamOrDownload(storyId: string, isPremium: boolean): boolean {
   return isPremium || isFreeStory(storyId);
+}
+
+/**
+ * True when the user may open this story. A premium story whose narration
+ * is fully downloaded stays readable and playable after Premium ends:
+ * downloads are never locked or deleted because a subscription expired.
+ */
+export function canAccessStory(storyId: string, isPremium: boolean, availableOffline = false): boolean {
+  return isPremium || isFreeStory(storyId) || availableOffline;
 }

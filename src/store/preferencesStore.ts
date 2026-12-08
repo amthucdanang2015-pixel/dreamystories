@@ -8,6 +8,7 @@ import {
   type AppAppearance,
   type ReadingAppearance,
 } from '../constants/theme';
+import { normalizeEnglishVoice, type EnglishVoice } from '../services/englishVoice';
 
 const PREFS_KEY = '@storymoon_preferences_v1';
 
@@ -29,6 +30,8 @@ interface PreferencesStore {
   setSleepTimer: (minutes: number) => Promise<void>;
   /** App UI language. Does not touch the story reading language. */
   setUILanguage: (pref: UILanguagePreference) => Promise<void>;
+  /** English narration voice (Kokoro AI or original). Applies from the next clip played. */
+  setEnglishVoice: (voice: EnglishVoice) => Promise<void>;
 }
 
 const isAppAppearance = (v: unknown): v is AppAppearance => (APP_APPEARANCES as readonly unknown[]).includes(v);
@@ -42,6 +45,8 @@ function migratePrefs(parsed: Partial<UserPreferences> & { bedtimeMode?: unknown
   // Older saves have no uiLanguage; a corrupt value falls back to the device.
   if (!isUILanguagePreference(prefs.uiLanguage)) prefs.uiLanguage = DEFAULT_PREFERENCES.uiLanguage;
   if (!isAppAppearance(prefs.appAppearance)) prefs.appAppearance = DEFAULT_PREFERENCES.appAppearance;
+  // Saves from before the voice choice (or a corrupt value) get the default, Kokoro.
+  prefs.englishVoice = normalizeEnglishVoice(prefs.englishVoice);
   // v1 stored the Moonlight Reading Theme as a boolean `bedtimeMode`.
   if (!isReadingAppearance(prefs.readingAppearance)) {
     prefs.readingAppearance = bedtimeMode === true ? 'moonlight' : DEFAULT_PREFERENCES.readingAppearance;
@@ -90,5 +95,6 @@ export const usePreferencesStore = create<PreferencesStore>((set, get) => ({
   setPageSoundEnabled: async (enabled) => get().updatePrefs({ pageSoundEnabled: enabled }),
   setSleepTimer: async (minutes) => get().updatePrefs({ sleepTimerMinutes: minutes }),
   setUILanguage: async (pref) => get().updatePrefs({ uiLanguage: pref }),
+  setEnglishVoice: async (voice) => get().updatePrefs({ englishVoice: voice }),
 }));
 

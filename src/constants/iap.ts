@@ -33,15 +33,15 @@ export const ALL_PRODUCT_IDS: IAPProductId[] = [IAP_PRODUCT_IDS.WEEKLY, IAP_PROD
 export const DEFAULT_PLAN: PlanId = 'yearly';
 
 /**
- * Legal documents. The paywall opens the in-app /legal screen, which
- * shows a draft summary until these URLs are set.
- * TODO(release): publish final Terms of Use (or Apple's standard EULA)
- * and a Privacy Policy, then set the URLs here.
+ * Legal documents, opened from the paywall and from Settings.
+ * Terms of Use is Apple's standard EULA (also linked in the App Store
+ * description, as Guideline 3.1.2(c) requires). The privacy policy URL must
+ * match the Privacy Policy URL field in App Store Connect.
  */
-export const LEGAL_URLS: { terms: string | null; privacy: string | null } = {
-  terms: null,
-  privacy: null,
-};
+export const LEGAL_URLS = {
+  terms: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  privacy: 'https://regal-dianella-4c2.notion.site/Privacy-Policy-Dreamy-Stories-dd98bb08f7e3837e8bd68124543597fd',
+} as const;
 
 /**
  * Grown-up check before purchase, restore and links that leave the app

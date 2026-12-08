@@ -9,12 +9,15 @@ import {
   Easing,
   Keyboard,
 } from 'react-native';
-import { Cloud, Search } from 'lucide-react-native';
+import { ArrowDownToLine, Check, Headphones, Lock, Search } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { Layout, Spacing, Typography, TouchTarget } from '../../src/constants/theme';
 import { createThemedStyles, useTheme } from '../../src/theme';
 import { StoryCard } from '../../src/components/story/StoryCard';
+import { FreeStoryShelf } from '../../src/components/story/FreeStoryShelf';
+import { SHELF_NOTE_ICON, ShelfNote } from '../../src/components/story/ShelfNote';
+import { useSubscriptionStore } from '../../src/store/subscriptionStore';
 import {
   Button,
   Chip,
@@ -27,7 +30,8 @@ import {
   Segmented,
   type SectionCollapse,
 } from '../../src/components/ui';
-import { ALL_STORIES, ONLINE_STORIES } from '../../src/data/stories';
+import { BUNDLED_STORIES } from '../../src/data/stories';
+import { useFreeStories } from '../../src/hooks/useFreeStories';
 import { Story } from '../../src/types/story';
 import { useProgressStore } from '../../src/store/progressStore';
 import { describeProgress, ReadingState } from '../../src/hooks/useStoryProgress';
@@ -35,18 +39,17 @@ import { storyMatchesQuery } from '../../src/utils/storySearch';
 import { storyCategory } from '../../src/i18n/storyMeta';
 import { useResponsiveLayout } from '../../src/hooks/useResponsiveLayout';
 import { gridColumns, gridItemWidth } from '../../src/utils/responsiveLayout';
-import { FREE_STORY_IDS, isFreeStory } from '../../src/constants/entitlements';
+import { isFreeStory } from '../../src/constants/entitlements';
+import { SectionDownloadBar } from '../../src/components/downloads/SectionDownloadBar';
 
 type StatusFilter = 'all' | 'reading' | 'finished';
-type SectionKey = 'free' | 'online' | 'premium';
+type SectionKey = 'free' | 'premium';
 /** Sections with more stories than this get a collapse control. */
 const COLLAPSIBLE_MIN = 2;
 /** Category filter: a story category from the data, or every category. */
 const ALL_CATEGORIES = null;
 
 const MAX_CONTENT = Layout.maxWidth.browse;
-/** Bundled + online stories: what the Library's filters, counts and search cover. */
-const LIBRARY_STORIES: Story[] = [...ALL_STORIES, ...ONLINE_STORIES];
 
 export default function LibraryScreen() {
   const router = useRouter();
@@ -56,11 +59,15 @@ export default function LibraryScreen() {
   const layout = useResponsiveLayout();
   const { contentWidth: contentW } = layout.frame(MAX_CONTENT);
   const progressMap = useProgressStore((s) => s.progressMap);
+  const isPremiumUser = useSubscriptionStore((s) => s.entitlement.isPremium);
+  // Free stories come from Cloudinary; premium stories are bundled.
+  const free = useFreeStories();
+  /** What the Library's filters, counts and search cover. */
+  const libraryStories: Story[] = useMemo(() => [...free.stories, ...BUNDLED_STORIES], [free.stories]);
   const [category, setCategory] = useState<string | null>(ALL_CATEGORIES);
   const [status, setStatus] = useState<StatusFilter>('all');
   const [collapsed, setCollapsed] = useState<Record<SectionKey, boolean>>({
     free: false,
-    online: false,
     premium: false,
   });
 
@@ -110,32 +117,31 @@ export default function LibraryScreen() {
   // Filters come from the stories' real categories, in first-seen order.
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const s of LIBRARY_STORIES) counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
-    return [[ALL_CATEGORIES, LIBRARY_STORIES.length] as const, ...Array.from(counts.entries())];
-  }, []);
+    for (const s of libraryStories) counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
+    return [[ALL_CATEGORIES, libraryStories.length] as const, ...Array.from(counts.entries())];
+  }, [libraryStories]);
 
   const stateOf = (s: Story): ReadingState => describeProgress(s, progressMap[s.id] ?? null).state;
-  const finished = LIBRARY_STORIES.filter((s) => stateOf(s) === 'finished').length;
-  const reading = LIBRARY_STORIES.filter((s) => stateOf(s) === 'reading').length;
+  const finished = libraryStories.filter((s) => stateOf(s) === 'finished').length;
+  const reading = libraryStories.filter((s) => stateOf(s) === 'reading').length;
 
   // Search, status and category filters all apply together.
-  const visibleStories = LIBRARY_STORIES.filter(
+  const visibleStories = libraryStories.filter(
     (s) =>
       (category === ALL_CATEGORIES || s.category === category) &&
       (status === 'all' || stateOf(s) === status) &&
       storyMatchesQuery(s, query)
   );
-  // Free stories always come first, in their own section, in the order
-  // FREE_STORY_IDS lists them; Premium stories follow in catalogue order.
-  // Online stories (narration streamed from HOST_ONLINE) have their own section.
-  const bundledVisible = visibleStories.filter((s) => !s.online);
-  const onlineStories = visibleStories.filter((s) => !!s.online);
-  const freeStories = bundledVisible
-    .filter((s) => isFreeStory(s.id))
-    .sort((a, b) => FREE_STORY_IDS.indexOf(a.id) - FREE_STORY_IDS.indexOf(b.id));
-  const premiumStories = bundledVisible.filter((s) => !isFreeStory(s.id));
+  // One free collection first (every free story, streamed from Cloudinary,
+  // in catalogue order); the bundled Premium shelf follows.
+  const freeStories = visibleStories.filter((s) => isFreeStory(s.id));
+  const premiumStories = visibleStories.filter((s) => !isFreeStory(s.id));
   const searching = query.trim().length > 0;
   const filtersActive = category !== ALL_CATEGORIES || status !== 'all';
+  // The free shelf also shows while it loads, fails or is empty, so an
+  // unfiltered Library always explains where the free stories are.
+  const freeUnsettled = free.status !== 'ready' || free.stories.length === 0;
+  const showFreeShelf = freeStories.length > 0 || (freeUnsettled && !searching && !filtersActive);
 
   // Responsive grid: 2 columns on phones, as many readable covers as fit on tablets.
   const gap = Spacing.md;
@@ -165,7 +171,7 @@ export default function LibraryScreen() {
         ))}
       </View>
     );
-  const subtitleVars = { count: LIBRARY_STORIES.length, reading, finished };
+  const subtitleVars = { count: libraryStories.length, reading, finished };
   const subtitle =
     reading && finished
       ? t('library.subtitleReadingFinished', subtitleVars)
@@ -229,14 +235,24 @@ export default function LibraryScreen() {
       }
       actions={
         searchOpen ? null : (
-          <IconButton
-            onPress={openSearch}
-            accessibilityLabel={t('library.openSearch')}
-            variant="outline"
-            size={TouchTarget}
-          >
-            <Search size={20} color={colors.textPrimary} strokeWidth={2} />
-          </IconButton>
+          <View style={styles.headerActions}>
+            <IconButton
+              onPress={() => router.push('/downloads')}
+              accessibilityLabel={t('downloads.openA11y')}
+              variant="outline"
+              size={TouchTarget}
+            >
+              <ArrowDownToLine size={20} color={colors.textPrimary} strokeWidth={2} />
+            </IconButton>
+            <IconButton
+              onPress={openSearch}
+              accessibilityLabel={t('library.openSearch')}
+              variant="outline"
+              size={TouchTarget}
+            >
+              <Search size={20} color={colors.textPrimary} strokeWidth={2} />
+            </IconButton>
+          </View>
         )
       }
       // The primary filter stays reachable: it pins under the compact bar.
@@ -277,39 +293,53 @@ export default function LibraryScreen() {
       </View>
 
       <View style={styles.center}>
-        {visibleStories.length > 0 ? (
+        {visibleStories.length > 0 || showFreeShelf ? (
           <>
-            {freeStories.length > 0 ? (
-              <View style={styles.section}>
-                <SectionHeader
-                  eyebrow={t('library.freeEyebrow', { count: freeStories.length })}
-                  title={t('library.freeTitle')}
-                  collapse={collapseFor('free', t('library.freeTitle'), freeStories.length)}
-                />
+            {showFreeShelf ? (
+              <FreeStoryShelf
+                count={freeStories.length}
+                status={free.status}
+                refreshing={free.refreshing}
+                stale={free.stale}
+                catalogEmpty={free.status === 'ready' && free.stories.length === 0}
+                onRetry={free.retry}
+                collapse={collapseFor('free', t('library.freeShelfTitle'), freeStories.length)}
+                collapsed={freeStories.length > COLLAPSIBLE_MIN && collapsed.free}
+                cardWidth={cardW}
+                columns={cols}
+                gap={gap}
+              >
+                {freeStories.length > COLLAPSIBLE_MIN && collapsed.free ? null : (
+                  // "Download all" covers the whole free shelf, not just the filtered view.
+                  <SectionDownloadBar stories={free.stories} scope="free" />
+                )}
                 {renderGrid('free', freeStories)}
-              </View>
-            ) : null}
-            {onlineStories.length > 0 ? (
-              <View style={styles.section}>
-                <SectionHeader
-                  eyebrow={t('online.sectionEyebrow', { count: onlineStories.length })}
-                  title={t('online.sectionTitle')}
-                  collapse={collapseFor('online', t('online.sectionTitle'), onlineStories.length)}
-                />
-                <View style={[styles.onlineNote, { marginHorizontal: layout.gutter }]}>
-                  <Cloud size={14} color={colors.textMuted} strokeWidth={2.2} />
-                  <Text style={styles.onlineNoteText}>{t('online.needsInternet')}</Text>
-                </View>
-                {renderGrid('online', onlineStories)}
-              </View>
+              </FreeStoryShelf>
             ) : null}
             {premiumStories.length > 0 ? (
               <View style={styles.section}>
                 <SectionHeader
-                  eyebrow={t('library.premiumEyebrow')}
+                  eyebrow={t(isPremiumUser ? 'library.premiumShelfEyebrowUnlocked' : 'library.premiumShelfEyebrow', {
+                    count: premiumStories.length,
+                  })}
                   title={t('library.premiumTitle')}
                   collapse={collapseFor('premium', t('library.premiumTitle'), premiumStories.length)}
                 />
+                {premiumStories.length > COLLAPSIBLE_MIN && collapsed.premium ? null : (
+                  // Text is bundled (reads offline); narration streams or is downloaded.
+                  <ShelfNote
+                    accessibilityLabel={t(isPremiumUser ? 'library.premiumNoteUnlockedA11y' : 'library.premiumNoteA11y')}
+                    items={[
+                      isPremiumUser
+                        ? { icon: <Check {...SHELF_NOTE_ICON} color={colors.accent} />, label: t('library.premiumNoteUnlocked') }
+                        : { icon: <Lock {...SHELF_NOTE_ICON} color={colors.textAccent} />, label: t('library.premiumNoteUnlock') },
+                      { icon: <Headphones {...SHELF_NOTE_ICON} color={colors.textMuted} />, label: t('library.premiumNoteOffline') },
+                    ]}
+                  />
+                )}
+                {premiumStories.length > COLLAPSIBLE_MIN && collapsed.premium ? null : (
+                  <SectionDownloadBar stories={BUNDLED_STORIES} scope="premium" />
+                )}
                 {renderGrid('premium', premiumStories)}
               </View>
             ) : null}
@@ -384,9 +414,7 @@ const useStyles = createThemedStyles((t) => ({
   filterScroll: { flexGrow: 0 },
   filterRow: { gap: Spacing.sm, alignItems: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: Spacing.lg },
-  section: { marginBottom: Spacing.xl },
-  onlineNote: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.xs, marginBottom: Spacing.md },
-  onlineNoteText: { flex: 1, fontSize: Typography.sm, lineHeight: Typography.sm * 1.4, color: t.colors.textMuted },
+  section: { marginBottom: Spacing.lg + 4 },
   // Same box as ScreenHeader, so opening search never shifts the page.
   searchHeader: {
     paddingTop: Spacing.xs,
@@ -398,4 +426,5 @@ const useStyles = createThemedStyles((t) => ({
   cancelText: { fontSize: Typography.base, fontWeight: '600', color: t.colors.accent },
   resultText: { fontSize: Typography.sm, color: t.colors.textMuted, marginTop: Spacing.sm + 2, paddingHorizontal: 4 },
   emptyActions: { alignItems: 'center', gap: Spacing.xs },
+  headerActions: { flexDirection: 'row', gap: Spacing.sm },
 }));

@@ -21,7 +21,7 @@ test('expo-audio plugin enables background playback (iOS UIBackgroundModes=audio
 });
 
 test('committed iOS Info.plist declares the audio background mode', () => {
-  const plist = fs.readFileSync(path.join(ROOT, 'ios/StoryMoon/Info.plist'), 'utf8');
+  const plist = fs.readFileSync(path.join(ROOT, 'ios/DreamyStories/Info.plist'), 'utf8');
   assert.match(plist, /<key>UIBackgroundModes<\/key>\s*<array>\s*<string>audio<\/string>/);
 });
 

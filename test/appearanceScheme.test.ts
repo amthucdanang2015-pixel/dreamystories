@@ -21,7 +21,7 @@ const splashConfig = () => {
   return entry[1];
 };
 
-test('splash is Light only: one background and one image per platform, no dark variant', () => {
+test('splash is one design: one background and one image per platform, no dark variant', () => {
   const cfg = splashConfig();
   assert.equal(cfg.backgroundColor, SPLASH_BACKGROUND);
   for (const platform of ['ios', 'android']) {
@@ -30,9 +30,10 @@ test('splash is Light only: one background and one image per platform, no dark v
   }
 });
 
-test('splash background is the app’s Light background', () => {
-  const theme = fs.readFileSync(path.join(ROOT, 'src/constants/theme.ts'), 'utf8');
-  assert.match(theme, new RegExp(`export const LightColors[\\s\\S]*?background: '${SPLASH_BACKGROUND}'`));
+test('splash artwork is drawn for the splash background, from the app icon', () => {
+  const script = fs.readFileSync(path.join(ROOT, 'scripts/splash/generate-splash.swift'), 'utf8');
+  assert.match(script, new RegExp(`let splashNight: UInt32 = 0x${SPLASH_BACKGROUND.slice(1)}`, 'i'));
+  assert.match(script, /assets\/images\/icon\.png/);
 });
 
 test('every splash image exists, including native sizes, and no dark set is left', () => {
@@ -53,8 +54,8 @@ test('every splash image exists, including native sizes, and no dark set is left
   assert.doesNotMatch(plugin, /-dark'|drawable-night|dark_/);
 });
 
-test('committed iOS launch screen has no dark colour or logo, and dark status-bar content', () => {
-  const xc = path.join(ROOT, 'ios/StoryMoon/Images.xcassets');
+test('committed iOS launch screen has no dark colour or logo, and light status-bar content', () => {
+  const xc = path.join(ROOT, 'ios/DreamyStories/Images.xcassets');
   const colors = JSON.parse(fs.readFileSync(path.join(xc, 'SplashScreenBackground.colorset/Contents.json'), 'utf8'));
   assert.equal(colors.colors.length, 1);
   assert.equal(colors.colors[0].appearances, undefined);
@@ -66,9 +67,9 @@ test('committed iOS launch screen has no dark colour or logo, and dark status-ba
   assert.ok(logo.images.every((i: { appearances?: unknown[] }) => !i.appearances), 'no dark logo entries');
   const files = fs.readdirSync(path.join(xc, 'SplashScreenLogo.imageset'));
   assert.ok(!files.some((f) => f.startsWith('dark_')), 'no dark logo files');
-  // Light splash → dark status-bar text from the first frame, whatever the device.
-  const plist = fs.readFileSync(path.join(ROOT, 'ios/StoryMoon/Info.plist'), 'utf8');
-  assert.match(plist, /<key>UIStatusBarStyle<\/key>\s*<string>UIStatusBarStyleDarkContent<\/string>/);
+  // Night splash → light status-bar text from the first frame, whatever the device.
+  const plist = fs.readFileSync(path.join(ROOT, 'ios/DreamyStories/Info.plist'), 'utf8');
+  assert.match(plist, /<key>UIStatusBarStyle<\/key>\s*<string>UIStatusBarStyleLightContent<\/string>/);
   const appJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8'));
-  assert.equal(appJson.expo.ios.infoPlist.UIStatusBarStyle, 'UIStatusBarStyleDarkContent');
+  assert.equal(appJson.expo.ios.infoPlist.UIStatusBarStyle, 'UIStatusBarStyleLightContent');
 });

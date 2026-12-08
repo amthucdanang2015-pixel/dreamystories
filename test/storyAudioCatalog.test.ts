@@ -1,8 +1,9 @@
 /// <reference types="node" />
 // Full-catalog check: every sentence of every story with content JSON has its
-// recordings on disk, registered in storyAssets.generated.ts at the matching
-// page/sentence/language (no stale, shifted or swapped entries), and each file
-// is a real MPEG audio stream. Languages a story was never recorded in are
+// recordings on disk (the authoring source), each a real MPEG audio stream,
+// and each mapped in premiumAudio.generated.ts to its Cloudinary URL at the
+// matching page/sentence/language (no stale, shifted or swapped entries).
+// Narration is hosted, never bundled: the image registry requires no MP3. Languages a story was never recorded in are
 // listed explicitly below (those sentences use text-to-speech by design).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'src/data/stories/content');
-const REGISTRY = fs.readFileSync(path.join(ROOT, 'src/data/stories/storyAssets.generated.ts'), 'utf8');
+const IMAGE_REGISTRY = fs.readFileSync(path.join(ROOT, 'src/data/stories/storyAssets.generated.ts'), 'utf8');
+const AUDIO_MAP = fs.readFileSync(path.join(ROOT, 'src/data/stories/premiumAudio.generated.ts'), 'utf8');
 /**
  * Recorded gaps, by design (as of the 2026-11-13 VoiceStudio run): the original
  * bedtime stories were recorded in Vietnamese only. Their English lines are
@@ -28,6 +30,11 @@ const UNRECORDED_LANGUAGES: Record<string, Array<'en' | 'vi'>> = {
 const pad = (n: number) => String(n).padStart(2, '0');
 const expectedPath = (id: string, p: number, s: number, lang: string) =>
   `assets/audio/${id}/page-${pad(p)}/sentence-${pad(s)}-${lang}.mp3`;
+/** Cloudinary Secure URL for a sentence, as uploaded (version + Media Library suffix vary). */
+const expectedUrl = (id: string, p: number, s: number, lang: string) =>
+  new RegExp(
+    `^https://res\\.cloudinary\\.com/dpmczirwo/video/upload/v\\d+/premium-stories/${id}/page-${pad(p)}-sentence-${pad(s)}-${lang}_[a-z0-9]{6}\\.mp3$`
+  );
 
 interface Content {
   id: string;
@@ -39,26 +46,22 @@ const stories: Content[] = fs
   .sort()
   .map((f) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8')));
 
-/** storyId → pages → sentences → { en, vi } paths as registered (null = undefined). */
-function parseRegistry(): Map<string, Array<Array<{ en: string | null; vi: string | null }>>> {
-  const out = new Map<string, Array<Array<{ en: string | null; vi: string | null }>>>();
-  const blocks = REGISTRY.split(/^  '([a-z0-9-]+)': \{$/m);
+/** storyId → sentenceId → { en, vi } URLs from premiumAudio.generated.ts. */
+function parseAudioMap(): Map<string, Map<string, { en?: string; vi?: string }>> {
+  const out = new Map<string, Map<string, { en?: string; vi?: string }>>();
+  const blocks = AUDIO_MAP.split(/^  '([a-z0-9-]+)': \{$/m);
   for (let i = 1; i < blocks.length; i += 2) {
-    const id = blocks[i];
-    const pages = blocks[i + 1].split(/^\s+\{\n\s+image:/m).slice(1);
-    out.set(
-      id,
-      pages.map((pg) =>
-        [...pg.matchAll(/\{ en: (require\('([^']+)'\)|undefined), vi: (require\('([^']+)'\)|undefined) \}/g)].map((m) => ({
-          en: m[2] ? m[2].replace('../../../', '') : null,
-          vi: m[4] ? m[4].replace('../../../', '') : null,
-        }))
-      )
-    );
+    const m = new Map<string, { en?: string; vi?: string }>();
+    for (const x of blocks[i + 1].matchAll(/'(p\d\d-s\d\d)': \{([^}]*)\}/g)) {
+      const en = /en: '([^']+)'/.exec(x[2])?.[1];
+      const vi = /vi: '([^']+)'/.exec(x[2])?.[1];
+      m.set(x[1], { ...(en ? { en } : null), ...(vi ? { vi } : null) });
+    }
+    out.set(blocks[i], m);
   }
   return out;
 }
-const registry = parseRegistry();
+const audioMap = parseAudioMap();
 
 /** True when the file holds MPEG audio frames (after an optional ID3v2 tag). */
 function isMpegAudio(file: string): boolean {
@@ -74,41 +77,45 @@ function isMpegAudio(file: string): boolean {
 }
 
 test('catalog has stories with narration', () => {
-  assert.ok(stories.length >= 20, `found ${stories.length} stories`);
+  // Bundled = the premium shelf; the free shelf streams from Cloudinary
+  // (docs/FREE_STORIES.md, freeStories.test.ts).
+  assert.ok(stories.length >= 18, `found ${stories.length} stories`);
+});
+
+test('narration is not bundled: the image registry requires no MP3', () => {
+  assert.ok(!/\.mp3/.test(IMAGE_REGISTRY), 'storyAssets.generated.ts must not require narration (run node scripts/story-assets.mjs)');
 });
 
 for (const story of stories) {
   const unrecorded = UNRECORDED_LANGUAGES[story.id] ?? [];
   const recorded = (['en', 'vi'] as const).filter((l) => !unrecorded.includes(l));
-  test(`${story.id}: every sentence has registered, valid ${recorded.join(' + ').toUpperCase()} recordings`, () => {
-    const reg = registry.get(story.id);
-    assert.ok(reg, 'story missing from storyAssets.generated.ts (run node scripts/story-assets.mjs)');
-    assert.equal(reg.length, story.pages.length, 'page count differs from the registry');
+  test(`${story.id}: every sentence has valid ${recorded.join(' + ').toUpperCase()} recordings mapped to Cloudinary`, () => {
+    const map = audioMap.get(story.id);
+    assert.ok(map, 'story missing from premiumAudio.generated.ts (run node scripts/premium-audio.mjs urls)');
     story.pages.forEach((page, pi) => {
-      assert.equal(reg[pi].length, page.sentences.length, `page ${pi + 1}: sentence count differs from the registry`);
       page.sentences.forEach((_, si) => {
+        const sid = `p${pad(pi + 1)}-s${pad(si + 1)}`;
+        const urls = map.get(sid) ?? {};
         for (const lang of unrecorded) {
           const want = expectedPath(story.id, pi + 1, si + 1, lang);
-          assert.ok(!fs.existsSync(path.join(ROOT, want)), `${want} exists: remove '${lang}' from UNRECORDED_LANGUAGES and regenerate the registry`);
-          assert.equal(reg[pi][si][lang], null, `${want} should not be registered`);
+          assert.ok(!fs.existsSync(path.join(ROOT, want)), `${want} exists: remove '${lang}' from UNRECORDED_LANGUAGES and upload it`);
+          assert.equal(urls[lang], undefined, `${story.id}/${sid}/${lang} should have no URL`);
         }
         for (const lang of recorded) {
           const want = expectedPath(story.id, pi + 1, si + 1, lang);
           const abs = path.join(ROOT, want);
           assert.ok(fs.existsSync(abs), `missing file ${want}`);
-          assert.equal(reg[pi][si][lang], want, `registry entry for ${want} is wrong or missing`);
           assert.ok(fs.statSync(abs).size > 1024, `${want} is suspiciously small`);
           assert.ok(isMpegAudio(abs), `${want} is not MPEG audio`);
+          assert.match(urls[lang] ?? '', expectedUrl(story.id, pi + 1, si + 1, lang), `URL for ${story.id}/${sid}/${lang} is wrong or missing`);
         }
       });
     });
   });
 }
 
-test('no audio on disk is left unregistered', () => {
-  const registered = new Set(
-    [...registry.values()].flatMap((pages) => pages.flatMap((s) => s.flatMap((x) => [x.en, x.vi]))).filter(Boolean)
-  );
+test('every recording on disk is mapped, and nothing else is', () => {
+  const mapped = [...audioMap.values()].reduce((n, m) => n + [...m.values()].reduce((k, v) => k + (v.en ? 1 : 0) + (v.vi ? 1 : 0), 0), 0);
   const onDisk: string[] = [];
   const walk = (dir: string) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -118,6 +125,7 @@ test('no audio on disk is left unregistered', () => {
     }
   };
   walk(path.join(ROOT, 'assets/audio'));
-  assert.deepEqual(onDisk.filter((f) => !registered.has(f)), []);
-  assert.equal(onDisk.length, registered.size);
+  assert.equal(onDisk.length, mapped);
+  const urls = new Set([...audioMap.values()].flatMap((m) => [...m.values()].flatMap((v) => [v.en, v.vi]).filter(Boolean)));
+  assert.equal(urls.size, mapped, 'two sentences share a URL');
 });

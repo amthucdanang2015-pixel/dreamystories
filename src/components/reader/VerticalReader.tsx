@@ -116,6 +116,7 @@ export const VerticalReader: React.FC<VerticalReaderProps> = ({
                     pageNumber={index + 1}
                     totalPages={pages.length}
                     isNarrating={isNarrating && index === currentPageIndex}
+                    animateIllustration={index === currentPageIndex}
                     activeSentenceIndex={index === currentPageIndex ? activeSentenceIndex : -1}
                     activeBilingualPhase={activeBilingualPhase}
                     readingMode={readingMode}

@@ -25,8 +25,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Layout, PremiumColors, Spacing, TouchTarget, Typography, BorderRadius } from '../src/constants/theme';
 import { Themes } from '../src/theme';
 import { LEGAL_URLS, type PlanId } from '../src/constants/iap';
-import { FREE_STORY_IDS } from '../src/constants/entitlements';
-import { ALL_STORIES, getStoryById } from '../src/data/stories';
+import { BUNDLED_STORIES, getStoryById } from '../src/data/stories';
 import { useSubscriptionStore } from '../src/store/subscriptionStore';
 import type { PaywallSource, SubscriptionProduct } from '../src/types/subscription';
 import { BenefitList } from '../src/components/payment/BenefitList';
@@ -91,11 +90,12 @@ export default function PaywallScreen() {
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const openLegal = (doc: 'terms' | 'privacy') => {
-    const url = LEGAL_URLS[doc];
-    // Leaving the app needs a grown-up; the in-app summary does not.
-    if (url)
-      guard(() => Linking.openURL(url).catch(() => router.push(`/legal?doc=${doc}`)), t('parentalGate.reasonWebPage'));
-    else router.push(`/legal?doc=${doc}`);
+    // Opens the full Terms of Use (Apple standard EULA) or Privacy Policy.
+    // Leaving the app needs a grown-up; the in-app summary is the offline fallback.
+    guard(
+      () => Linking.openURL(LEGAL_URLS[doc]).catch(() => router.push(`/legal?doc=${doc}`)),
+      t('parentalGate.reasonWebPage')
+    );
   };
 
   // phone: plans anchored at the bottom · stacked: tablet portrait · split: tablet landscape.
@@ -117,7 +117,8 @@ export default function PaywallScreen() {
   const restoring = restoreState.status === 'restoring';
   const busy = purchasing || restoring;
   const product = getProduct(selectedPlan);
-  const premiumCount = ALL_STORIES.length - FREE_STORY_IDS.length;
+  // Every bundled story is premium; the free shelf streams from Cloudinary.
+  const premiumCount = BUNDLED_STORIES.length;
 
   const copy = entitlement.isPremium
     ? { title: t('paywall.premiumTitle'), body: t('paywall.defaultBody'), short: undefined }
@@ -126,9 +127,9 @@ export default function PaywallScreen() {
 
   const storyColumn = (
     <View style={tablet ? styles.tabletBlock : styles.column}>
-      {/* Same moon-over-book mark as the app icon: the premium edition of the same book. */}
+      {/* The app icon on the always-night paywall: no light-mode tile. */}
       <View style={styles.eyebrowRow}>
-        <BrandMark size={tablet ? 26 : 22} />
+        <BrandMark size={tablet ? 26 : 22} surface="night" />
         <Text style={[nightType.eyebrow, styles.eyebrow]}>{t('paywall.eyebrow')}</Text>
       </View>
       <Text

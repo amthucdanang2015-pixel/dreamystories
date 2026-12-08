@@ -1,45 +1,45 @@
 import React from 'react';
-import { View } from 'react-native';
-import Svg, { Circle, Defs, Mask, Path, Rect } from 'react-native-svg';
-import { Palette } from '../../constants/theme';
+import { Image, View } from 'react-native';
 import { useTheme } from '../../theme';
 
-const SAGE = Palette.sage; // the mark's book cover (app icon / splash)
+/**
+ * Small copy of the app icon (assets/images/icon.png, the brand's source of
+ * truth), resized for in-app use. The artwork is shown as-is: never redrawn,
+ * rounded or cropped.
+ */
+const ICON = require('../../../assets/images/brand-icon.png');
+
+/** Container proportions, so every size reads as the same tile. */
+const TILE_RADIUS = 0.24; // ≈ BorderRadius.lg at the 44pt About size
+const TILE_PADDING = 0.12;
 
 /**
- * The StoryMoon mark: crescent moon over an open storybook, the same
- * drawing as the app icon and splash (scripts/splash/generate-splash.swift),
- * simplified for small sizes. Decorative: hidden from screen readers.
+ * The Dreamy Stories brand icon. Decorative: hidden from screen readers.
+ *
+ * - Light: the icon sits in a subtle rounded-square parchment tile, so the
+ *   night-sky artwork doesn't read as a hard dark square on paper.
+ * - Dark, and always-night surfaces (`surface="night"`, e.g. the paywall):
+ *   the icon on its own; its glow carries it, so no tile or border.
+ *
+ * `size` is the outer box in both cases, so layouts don't shift.
  */
-export function BrandMark({ size = 30 }: { size?: number }) {
-  const { isDark } = useTheme();
-  // Pages stay paper-white on light; at night they soften to candlelight so the mark doesn't glare.
-  const pages = isDark ? Palette.candle : Palette.warmWhite;
-  const id = 'bm' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+export function BrandMark({ size = 30, surface = 'theme' }: { size?: number; surface?: 'theme' | 'night' }) {
+  const { isDark, colors } = useTheme();
+  const framed = surface === 'theme' && !isDark;
+  const pad = framed ? Math.round(size * TILE_PADDING) : 0;
+  const icon = size - pad * 2;
   return (
     <View
-      style={{ width: size, height: size }}
+      style={[
+        { width: size, height: size, alignItems: 'center', justifyContent: 'center' },
+        framed && { borderRadius: Math.round(size * TILE_RADIUS), backgroundColor: colors.surfaceSunken },
+      ]}
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
     >
-      {/* Icon space is 1024 units; the mark spans x 160–864, y 40–790. */}
-      <Svg width={size} height={size} viewBox="137 40 750 750">
-        <Defs>
-          <Mask id={id}>
-            <Rect x={0} y={0} width={1024} height={1024} fill="#fff" />
-            <Circle cx={590} cy={172} r={160} fill="#000" />
-          </Mask>
-        </Defs>
-        <Circle cx={512} cy={230} r={190} fill={Palette.gold} mask={`url(#${id})`} />
-        {/* Cover, then pages, mirrored about the spine. */}
-        <Path d="M160 488 C290 456 420 476 512 523 L512 760 C420 738 280 748 160 790 Z" fill={SAGE} />
-        <Path d="M864 488 C734 456 604 476 512 523 L512 760 C604 738 744 748 864 790 Z" fill={SAGE} />
-        <Path d="M200 520 C310 496 430 516 508 560 L508 738 C430 702 310 704 200 736 Z" fill={pages} />
-        <Path d="M824 520 C714 496 594 516 516 560 L516 738 C594 702 714 704 824 736 Z" fill={pages} />
-        <Rect x={504} y={556} width={16} height={184} fill={Palette.gold} />
-      </Svg>
+      <Image source={ICON} style={{ width: icon, height: icon, borderWidth: 1, borderColor: '#bc7070ff', borderRadius: 3, overflow: 'hidden' }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }

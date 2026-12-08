@@ -6,6 +6,7 @@ import type { ImageSourcePropType } from 'react-native';
 import type { AudioSource } from 'expo-audio';
 import type { UILanguagePreference } from '../i18n';
 import type { AppAppearance, ReadingAppearance } from '../constants/theme';
+import { DEFAULT_ENGLISH_VOICE, type EnglishVoice } from '../services/englishVoice.ts';
 
 export type Language = 'en' | 'vi';
 
@@ -15,6 +16,11 @@ export type AudioAssetSource = NonNullable<AudioSource>;
 export interface SentenceAudio {
   en?: AudioAssetSource;
   vi?: AudioAssetSource;
+  /**
+   * Set only at playback time: a downloaded original-voice English clip of the
+   * same sentence, played if the selected (Kokoro) clip can't be (e.g. offline).
+   */
+  enFallback?: AudioAssetSource;
 }
 
 export type ReadingMode =
@@ -51,7 +57,6 @@ export interface StoryAssetEntry {
   cover?: ImageSourcePropType;
   pages: Array<{
     image?: ImageSourcePropType;
-    sentences: SentenceAudio[];
   }>;
 }
 
@@ -100,25 +105,33 @@ export interface Story {
   /** Story-specific art direction; drives the vector illustrations and UI accents. */
   art?: StoryArtDirection;
   /**
-   * Present only on online stories (src/data/onlineStories): text, metadata
-   * and cover are local, sentence audio is streamed from HOST_ONLINE.
-   * Bundled stories never have this field.
+   * Narration is hosted online (Cloudinary): free stories from the free-story
+   * catalogue, premium stories from premiumAudio.generated.ts. Clips are
+   * streamed, or played from the device once downloaded for offline
+   * listening (src/services/downloads). Absent for stories with no
+   * recordings at all (read with on-device voices).
    */
   online?: OnlineStoryInfo;
 }
 
-/** Why online narration cannot be played (HOST_ONLINE problem). */
+/** Why online narration cannot be played. */
 export type OnlineHostProblem = 'missing' | 'placeholder' | 'invalid';
 
 export interface OnlineStoryInfo {
   requiresInternet: true;
   /** True when every sentence has a remote URL in both languages
-   *  (an exact `audioUrl`, or the HOST_ONLINE fallback). */
+   *  (an exact `audioUrl` from the catalogue). */
   audioReady: boolean;
   /** Set when audioReady is false: why URLs are missing. */
   hostProblem?: OnlineHostProblem;
   /** Total narration length (both languages), from the generated MP3s. */
   estimatedDurationSec?: number | null;
+  /**
+   * Sentences without a recording are read with on-device voices (premium
+   * stories whose English narration isn't recorded yet). Without it, a
+   * missing recording stops narration like a failed clip.
+   */
+  ttsForMissing?: boolean;
 }
 
 // ============================================================
@@ -160,6 +173,8 @@ export interface UserPreferences {
   autoTurnPage: boolean;
   pageSoundEnabled: boolean;
   sleepTimerMinutes: number; // 0 = off
+  /** English narration voice: Kokoro AI (default) or the original recordings. Vietnamese is unaffected. */
+  englishVoice: EnglishVoice;
 }
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
@@ -174,5 +189,6 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   autoTurnPage: true,
   pageSoundEnabled: true,
   sleepTimerMinutes: 0,
+  englishVoice: DEFAULT_ENGLISH_VOICE,
 };
 

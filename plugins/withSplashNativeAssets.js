@@ -3,10 +3,10 @@
 //
 // Why: Expo's image resizer (@expo/image-utils, jimp path) premultiplies
 // semi-transparent pixels without un-premultiplying, which turns the splash's
-// soft lunar halo into a grey smudge. The files under assets/splash/native are
+// soft glow into a grey smudge. The files under assets/splash/native are
 // rendered at their final pixel sizes by scripts/splash/generate-splash.swift.
 //
-// Light only: the splash is the same Light design whatever the device or App
+// One design: the splash is the same night design whatever the device or App
 // Appearance (see docs/SPLASH_APPEARANCE.md), so there are no dark variants.
 //
 // ORDER MATTERS: list this plugin BEFORE "expo-splash-screen" in app.json.

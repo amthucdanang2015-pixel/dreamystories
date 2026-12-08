@@ -25,6 +25,7 @@ import {
   Water,
   rng,
 } from '../kit';
+import { M, both, bob, breathe, delay, hops, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -199,13 +200,29 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Dyke c={c} y={118} seed={11} />
-      <Kite x={264} y={46} s={0.5} rot={10} color="#E2585E" light="#F08A8A" />
-      <Kite x={312} y={70} s={0.42} rot={-8} color="#5EA05A" light="#86C27E" />
-      <Figure x={286} y={152} s={0.42} top="#E07A5A" pose="up" />
-      <Figure x={316} y={150} s={0.4} top="#F2E6C8" bottom="#4E5A6A" pose="up" flip />
-      <Dad x={128} y={156} s={1} />
-      <Na x={164} y={157} s={0.66} pose="hold" />
-      <Kite x={178} y={122} s={0.8} rot={-6} />
+      {/* the other children's kites dance on the breeze while they tug the strings */}
+      <M a={both(sway(8, 2), bob(3, 1))} o={[264, 54]}>
+        <Kite x={264} y={46} s={0.5} rot={10} color="#E2585E" light="#F08A8A" />
+      </M>
+      <M a={both(sway(8, 2, 0.3), bob(3, 1, 0.4))} o={[312, 77]}>
+        <Kite x={312} y={70} s={0.42} rot={-8} color="#5EA05A" light="#86C27E" />
+      </M>
+      <M a={hops(2, [[0.2, 0.35], [0.7, 0.85]])} o={[286, 152]}>
+        <Figure x={286} y={152} s={0.42} top="#E07A5A" pose="up" />
+      </M>
+      <M a={hops(2, [[0.45, 0.6], [0.9, 1]])} o={[316, 150]}>
+        <Figure x={316} y={150} s={0.4} top="#F2E6C8" bottom="#4E5A6A" pose="up" flip />
+      </M>
+      <M a={breathe(0.02, 1)} o={[128, 156]}>
+        <Dad x={128} y={156} s={1} />
+      </M>
+      {/* Na bounces eagerly on her toes, holding up her new blue kite, which tugs in the wind. */}
+      <M a={hops(3, [[0.1, 0.3], [0.5, 0.7]])} o={[164, 157]}>
+        <Na x={164} y={157} s={0.66} pose="hold" />
+        <M a={sway(6, 2)} o={[178, 136]}>
+          <Kite x={178} y={122} s={0.8} rot={-6} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -213,11 +230,21 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Dyke c={c} y={116} seed={21} />
-      <Path d="M92,140 q-8,-2 -14,2 M96,148 q-10,0 -16,4" stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.6} strokeLinecap="round" />
-      <Na x={128} y={155} s={0.66} pose="out" flutter />
+      {/* Na runs along the dyke, string in hand, her dust puffs trailing behind. */}
+      <M a={track([0, 0.5, 0.55, 1], { x: [0, -6, -6, 0], o: [0.6, 0, 0, 0.6] })}>
+        <Path d="M92,140 q-8,-2 -14,2 M96,148 q-10,0 -16,4" stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.6} strokeLinecap="round" />
+      </M>
+      <M a={both(hops(3, [[0, 0.16], [0.2, 0.36], [0.4, 0.56], [0.6, 0.76], [0.8, 0.96]], 0.04), sway(2, 5))} o={[128, 155]}>
+        <Na x={128} y={155} s={0.66} pose="out" flutter />
+      </M>
       <KiteString x1={141} y1={133} x2={234} y2={150} sag={-6} />
-      <Path d="M224,118 q8,-8 16,0 M246,126 q6,-6 12,0" stroke="#FFFFFF" strokeWidth={1.2} fill="none" opacity={0.7} strokeLinecap="round" />
-      <Kite x={240} y={148} s={0.8} rot={70} bend={-0.8} />
+      <M a={bob(2, 2)}>
+        <Path d="M224,118 q8,-8 16,0 M246,126 q6,-6 12,0" stroke="#FFFFFF" strokeWidth={1.2} fill="none" opacity={0.7} strokeLinecap="round" />
+      </M>
+      {/* the kite wobbles on its string, then tumbles down toward the grass */}
+      <M a={track([0, 0.15, 0.3, 0.45, 0.75, 0.9, 1], { r: [0, -14, 10, -12, 30, 30, 0], y: [0, -2, 0, -2, 4, 4, 0] })} o={[236, 150]}>
+        <Kite x={240} y={148} s={0.8} rot={70} bend={-0.8} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -225,8 +252,13 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Dyke c={c} y={116} seed={31} sway={1} />
-      <Na x={166} y={156} s={0.7} pose="hold" sitting />
-      <Kite x={222} y={170} s={0.8} rot={100} bend={0.4} />
+      {/* Na lets out a slow sigh, chin in her hands; the fallen kite stirs a little in the grass. */}
+      <M a={both(track([0, 0.3, 0.55, 0.8, 1], { sy: [1, 1.04, 0.97, 0.97, 1] }), sway(2, 1, 0.5))} o={[166, 156]}>
+        <Na x={166} y={156} s={0.7} pose="hold" sitting />
+      </M>
+      <M a={track([0, 0.4, 0.55, 0.7, 1], { r: [0, 0, -4, 0, 0] })} o={[222, 170]}>
+        <Kite x={222} y={170} s={0.8} rot={100} bend={0.4} />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -234,11 +266,23 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Dyke c={c} y={118} seed={41} sway={4} />
-      <Wind x={210} y={50} s={1.2} />
-      <Wind x={110} y={74} s={0.8} opacity={0.45} />
-      <Dad x={146} y={158} s={0.95} pose="wave" sitting />
-      <Na x={190} y={158} s={0.68} pose="hold" sitting flip />
-      <Kite x={238} y={172} s={0.75} rot={96} bend={0.4} />
+      {/* breaths of wind curl across the sky */}
+      <M a={track([0, 0.75, 0.85, 0.86, 1], { x: [0, 26, 30, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        <Wind x={210} y={50} s={1.2} />
+      </M>
+      <M a={delay(track([0, 0.75, 0.85, 0.86, 1], { x: [0, 20, 24, 0, 0], o: [1, 1, 0, 0, 1] }), 0.45)}>
+        <Wind x={110} y={74} s={0.8} opacity={0.45} />
+      </M>
+      {/* Dad points up at the sky; Na turns her head up to listen; the kite lifts a little. */}
+      <M a={sway(3, 2)} o={[146, 158]}>
+        <Dad x={146} y={158} s={0.95} pose="wave" sitting />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.75, 1], { r: [0, 0, 5, 5, 0], y: [0, 0, -1.5, -1.5, 0] })} o={[190, 158]}>
+        <Na x={190} y={158} s={0.68} pose="hold" sitting flip />
+      </M>
+      <M a={track([0, 0.5, 0.65, 0.8, 1], { r: [0, 0, -8, 0, 0], y: [0, 0, -3, 0, 0] })} o={[230, 172]}>
+        <Kite x={238} y={172} s={0.75} rot={96} bend={0.4} />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -247,10 +291,22 @@ const pages = [
     <G>
       <Dyke c={c} y={118} seed={51} sway={6} />
       <Glow c={c} name="river" cx={240} cy={130} r={90} color={c.p.glow} opacity={0.55} />
-      <Buffalo x={254} y={153} s={1.15} flip />
-      <Wind x={60} y={60} s={1} opacity={0.5} />
-      <Na x={128} y={157} s={0.68} flutter />
-      <Kite x={146} y={142} s={0.6} rot={20} tail={false} />
+      {/* The buffalo plods slowly home along the dyke, nodding with each step. */}
+      <M a={track([0, 0.82, 0.9, 0.91, 1], { x: [0, -26, -28, 0, 0], o: [1, 1, 0, 0, 1] })} o={[254, 153]}>
+        <M a={both(bob(1.2, 4), sway(1.5, 4))} o={[254, 153]}>
+          <Buffalo x={254} y={153} s={1.15} flip />
+        </M>
+      </M>
+      <M a={track([0, 0.75, 0.85, 0.86, 1], { x: [0, 24, 28, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        <Wind x={60} y={60} s={1} opacity={0.5} />
+      </M>
+      {/* Na sways in the breeze, and the kite in her hand tugs to fly again. */}
+      <M a={sway(2, 2)} o={[128, 157]}>
+        <Na x={128} y={157} s={0.68} flutter />
+      </M>
+      <M a={both(sway(10, 2), bob(1.5, 2, 0.25))} o={[140, 152]}>
+        <Kite x={146} y={142} s={0.6} rot={20} tail={false} />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -263,9 +319,16 @@ const pages = [
       <Cloud x={200} y={120} s={0.6} color={CLOUD_LILAC} opacity={0.7} />
       <Glow c={c} name="high" cx={240} cy={56} r={40} color={c.p.glow} opacity={0.5} />
       <KiteString x1={158} y1={168} x2={238} y2={72} sag={16} />
-      <Kite x={240} y={56} s={1.1} rot={-14} bend={1.2} />
-      <Dad x={112} y={204} s={0.9} pose="up" />
-      <Na x={150} y={204} s={0.62} pose="up" flutter />
+      {/* The kite dips and soars on its string; Na lets out the line; Dad jumps and cheers. */}
+      <M a={sway(9, 2)} o={[240, 74]}>
+        <Kite x={240} y={56} s={1.1} rot={-14} bend={1.2} />
+      </M>
+      <M a={hops(5, [[0.15, 0.35], [0.6, 0.8]])} o={[112, 204]}>
+        <Dad x={112} y={204} s={0.9} pose="up" />
+      </M>
+      <M a={both(sway(2, 2), bob(1.2, 2, 0.25))} o={[150, 204]}>
+        <Na x={150} y={204} s={0.62} pose="up" flutter />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -277,10 +340,17 @@ const pages = [
       <Glow c={c} name="star" cx={262} cy={40} r={22} color={c.p.glow} opacity={0.8} />
       <Path d="M262,32 Q262,40 270,40 Q262,40 262,48 Q262,40 254,40 Q262,40 262,32 Z" fill="#FFF6E0" />
       <Hut x={66} y={118} s={0.42} wall="#CDB8A0" roof="#6E5A5A" door="#3A2E36" lit="#FFD98A" />
-      <Dad x={178} y={156} s={1} pose="hold" flip />
-      <Kite x={166} y={130} s={0.55} rot={-20} tail={false} />
-      <Na x={208} y={157} s={0.66} pose="hold" flip />
-      <Circle cx={200} cy={139} r={3} fill={BAMBOO_TAN} />
+      {/* Dad and Na stroll home along the dyke, the kite and string spool in their hands. */}
+      <M a={track([0, 0.82, 0.9, 0.91, 1], { x: [0, -24, -26, 0, 0], o: [1, 1, 0, 0, 1] })} o={[178, 156]}>
+        <M a={hops(1.5, [[0.02, 0.22], [0.24, 0.44], [0.46, 0.66], [0.68, 0.88]], 0.02)} o={[178, 156]}>
+          <Dad x={178} y={156} s={1} pose="hold" flip />
+          <Kite x={166} y={130} s={0.55} rot={-20} tail={false} />
+        </M>
+        <M a={hops(1.5, [[0.12, 0.3], [0.34, 0.52], [0.56, 0.74], [0.78, 0.96]], 0.02)} o={[208, 157]}>
+          <Na x={208} y={157} s={0.66} pose="hold" flip />
+          <Circle cx={200} cy={139} r={3} fill={BAMBOO_TAN} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),

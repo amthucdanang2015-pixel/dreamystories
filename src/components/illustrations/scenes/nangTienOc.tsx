@@ -22,6 +22,7 @@ import {
   Water,
   rng,
 } from '../kit';
+import { M, both, bob, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -299,15 +300,32 @@ const pages = [
       <Curl x={64} y={110} r={12} />
       <Curl x={300} y={104} r={10} />
       <LotusField c={c} y={150} seed={7} n={6} />
-      <Granny x={170} y={214} s={1.15} pose="up" />
-      <Basket x={150} y={190} s={0.8} />
+      {/* She lifts her hands up toward the light, wading gently; the basket bobs beside her. */}
+      <M a={track([0, 0.15, 0.45, 0.75, 1], { y: [0, 0, -3, -3, 0] })} o={[170, 214]}>
+        <Granny x={170} y={214} s={1.15} pose="up" />
+      </M>
+      <M a={both(bob(1.2, 2), sway(3, 1))} o={[150, 190]}>
+        <Basket x={150} y={190} s={0.8} />
+      </M>
       {/* water covering her legs */}
       <Rect x={130} y={194} width={84} height={50} fill={c.p.groundDeep} opacity={0.75} />
-      <Ellipse cx={172} cy={194} rx={30} ry={3} stroke={MIST} strokeWidth={1.2} fill="none" opacity={0.7} />
-      <Ellipse cx={172} cy={196} rx={42} ry={5} stroke={MIST} strokeWidth={0.8} fill="none" opacity={0.4} />
-      <Glow c={c} name="snail" cx={186} cy={146} r={22} color={PEARL} opacity={0.9} />
-      <Snail x={186} y={150} s={0.55} />
-      <Lotus x={240} y={210} s={1.1} color={LOTUS_PINK} leaf={PAD} />
+      {/* Ripples spread out around her. */}
+      <M a={track([0, 0.2, 0.9, 1], { s: [1, 1, 1.25, 1], o: [1, 1, 0, 1] })} o={[172, 194]}>
+        <Ellipse cx={172} cy={194} rx={30} ry={3} stroke={MIST} strokeWidth={1.2} fill="none" opacity={0.7} />
+      </M>
+      <M a={track([0, 0.5, 1], { s: [1, 1.12, 1], o: [1, 0.3, 1] })} o={[172, 196]}>
+        <Ellipse cx={172} cy={196} rx={42} ry={5} stroke={MIST} strokeWidth={0.8} fill="none" opacity={0.4} />
+      </M>
+      {/* The tiny snail rises in her hands, shimmering. */}
+      <M a={track([0, 0.15, 0.45, 0.75, 1], { y: [0, 0, -3, -3, 0], o: [1, 1, 0.6, 1, 1] })}>
+        <Glow c={c} name="snail" cx={186} cy={146} r={22} color={PEARL} opacity={0.9} />
+      </M>
+      <M a={both(track([0, 0.15, 0.45, 0.75, 1], { y: [0, 0, -3, -3, 0] }), sway(4, 2))} o={[186, 150]}>
+        <Snail x={186} y={150} s={0.55} />
+      </M>
+      <M a={sway(3, 1, 0.25)} o={[240, 210]}>
+        <Lotus x={240} y={210} s={1.1} color={LOTUS_PINK} leaf={PAD} />
+      </M>
       <Lotus x={98} y={222} s={0.9} color={c.p.accent} leaf={PAD_LIGHT} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -317,11 +335,22 @@ const pages = [
     <G>
       <Interior c={c} winX={92} />
       <Jar x={204} y={196} s={0.95} />
-      <Granny x={250} y={200} s={1.1} pose="out" flip />
-      <Glow c={c} name="snail" cx={224} cy={146} r={18} color={PEARL} opacity={0.8} />
-      <Snail x={224} y={150} s={0.45} flip />
-      <Path d="M262,128 q6,-4 12,0 M266,120 q5,-3 10,0" stroke={WOOD_DARK} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.5} />
-      <Curl x={198} y={128} r={6} color={TURQ} opacity={0.7} w={1.2} />
+      {/* She leans over the jar and gently lowers the snail into the water. */}
+      <M a={track([0, 0.15, 0.45, 0.75, 1], { r: [0, 0, -4, -4, 0] })} o={[250, 200]}>
+        <Granny x={250} y={200} s={1.1} pose="out" flip />
+      </M>
+      <M a={track([0, 0.15, 0.45, 0.6, 0.75, 1], { x: [0, 0, -4, -4, -4, 0], y: [0, 0, 5, 5, 5, 0], o: [1, 1, 1, 0.3, 0.3, 1] })}>
+        <Glow c={c} name="snail" cx={224} cy={146} r={18} color={PEARL} opacity={0.8} />
+        <Snail x={224} y={150} s={0.45} flip />
+      </M>
+      {/* Her happy humming marks bob. */}
+      <M a={both(bob(2, 2), flicker(0.3, 2))}>
+        <Path d="M262,128 q6,-4 12,0 M266,120 q5,-3 10,0" stroke={WOOD_DARK} strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.5} />
+      </M>
+      {/* A little swirl turns in the jar water as the snail settles. */}
+      <M a={sway(30, 1)} o={[198, 128]}>
+        <Curl x={198} y={128} r={6} color={TURQ} opacity={0.7} w={1.2} />
+      </M>
       <Basket x={128} y={200} s={0.9} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -336,14 +365,16 @@ const pages = [
       <Rect x={0} y={170} width={c.W} height={74} fill="#D9BE8E" />
       <Hut x={140} y={176} s={1.3} wall="#EBD6B0" roof="#B89058" door={WOOD_DARK} lit={c.p.glow} />
       <Jar x={74} y={182} s={0.62} />
-      {/* watered garden beds */}
+      {/* watered garden beds; fresh water drops glisten and drip */}
       {[0, 1, 2].map((i) => (
         <G key={i}>
           <Rect x={226} y={180 + i * 14} width={100} height={8} rx={4} fill="#7A5A3C" opacity={0.6} />
           {[0, 1, 2, 3, 4, 5].map((k) => (
             <Ellipse key={k} cx={232 + k * 17} cy={179 + i * 14} rx={5} ry={3} fill={k % 2 ? PAD_LIGHT : PAD} />
           ))}
-          <Circle cx={240 + i * 28} cy={172 + i * 10} r={1.4} fill={TURQ} />
+          <M a={track([0, 0.2 + i * 0.15, 0.45 + i * 0.15, 0.46 + i * 0.15, 1], { y: [0, 0, 5, 0, 0], o: [1, 1, 0, 0, 1] })}>
+            <Circle cx={240 + i * 28} cy={172 + i * 10} r={1.4} fill={TURQ} />
+          </M>
         </G>
       ))}
       {/* sweep marks */}
@@ -351,8 +382,14 @@ const pages = [
         <Path key={i} d={`M${40 + i * 12},${226 - i} q16,-6 32,0`} stroke="#F2E2BC" strokeWidth={1.6} fill="none" opacity={0.8} />
       ))}
       <MealTray x={140} y={188} s={0.8} />
-      <Steam x={140} y={170} />
-      <Granny x={196} y={226} s={1.1} pose="up" flip />
+      {/* The warm meal steams. */}
+      <M a={track([0, 0.8, 0.81, 1], { y: [0, -8, 0, 0], o: [1, 0, 0, 1] })} o={[140, 170]}>
+        <Steam x={140} y={170} />
+      </M>
+      {/* She throws up her hands in surprise with a little hop and a look around. */}
+      <M a={both(hops(4, [[0.1, 0.3]]), track([0, 0.35, 0.55, 0.75, 0.9, 1], { r: [0, 0, -3, 3, 0, 0] }))} o={[196, 226]}>
+        <Granny x={196} y={226} s={1.1} pose="up" flip />
+      </M>
       <Basket x={214} y={228} s={0.7} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -364,15 +401,28 @@ const pages = [
       <Jar x={232} y={194} s={1.1} />
       <Glow c={c} name="rise" cx={172} cy={140} r={90} color={c.p.glow} opacity={1} />
       <Glow c={c} name="pearl" cx={172} cy={186} r={34} color={PEARL} opacity={0.9} />
-      <Fairy x={172} y={188} s={1.15} pose="out" />
-      <Shell x={190} y={196} s={0.7} />
-      <Curl x={140} y={120} r={9} color={PEARL} opacity={0.7} />
-      <Curl x={206} y={100} r={7} color={PEARL} opacity={0.6} />
+      {/* The fairy floats softly up out of the shell, which rocks gently. */}
+      <M a={track([0, 0.1, 0.5, 0.9, 1], { y: [0, 0, -5, 0, 0], sy: [1, 1, 1.03, 1, 1] })} o={[172, 188]}>
+        <Fairy x={172} y={188} s={1.15} pose="out" />
+      </M>
+      <M a={sway(4, 2)} o={[190, 196]}>
+        <Shell x={190} y={196} s={0.7} />
+      </M>
+      <M a={both(sway(20, 1), bob(3, 1))} o={[140, 120]}>
+        <Curl x={140} y={120} r={9} color={PEARL} opacity={0.7} />
+      </M>
+      <M a={both(sway(-20, 1, 0.2), bob(3, 1, 0.3))} o={[206, 100]}>
+        <Curl x={206} y={100} r={7} color={PEARL} opacity={0.6} />
+      </M>
       {[[130, 160], [214, 142], [158, 92]].map(([sx, sy], i) => (
-        <Circle key={i} cx={sx} cy={sy} r={1.6} fill={PEARL} opacity={0.8} />
+        <M key={i} a={flicker(0.2, 2, i * 0.3)}>
+          <Circle cx={sx} cy={sy} r={1.6} fill={PEARL} opacity={0.8} />
+        </M>
       ))}
-      {/* the old woman peeking behind the door */}
-      <Granny x={70} y={200} s={1.1} pose="hold" />
+      {/* the old woman peeking behind the door, leaning out for a look */}
+      <M a={track([0, 0.2, 0.4, 0.7, 0.9, 1], { x: [0, 0, 5, 5, 0, 0], r: [0, 0, 4, 4, 0, 0] })} o={[70, 200]}>
+        <Granny x={70} y={200} s={1.1} pose="hold" />
+      </M>
       <Rect x={36} y={60} width={34} height={142} fill={WOOD} />
       <Rect x={36} y={60} width={34} height={142} fill={WOOD_DARK} opacity={0.15} />
       {[90, 130, 170].map((yy) => (
@@ -387,19 +437,35 @@ const pages = [
     <G>
       <Interior c={c} winX={180} />
       <Glow c={c} name="hum" cx={110} cy={150} r={70} color={c.p.glow} opacity={0.7} />
-      <Fairy x={110} y={206} s={1.1} pose="hold" />
-      <Broom x={122} y={208} tilt={-24} />
+      {/* The fairy sweeps to and fro, swaying as she hums. */}
+      <M a={sway(2.5, 2)} o={[110, 206]}>
+        <Fairy x={110} y={206} s={1.1} pose="hold" />
+      </M>
+      <M a={sway(10, 2)} o={[112, 178]}>
+        <Broom x={122} y={208} tilt={-24} />
+      </M>
       {[0, 1].map((i) => (
-        <Path key={i} d={`M${86 - i * 14},${218} q10,-4 20,0`} stroke="#E6C89A" strokeWidth={1.4} fill="none" />
+        <M key={i} a={both(drift(-6), flicker(0.4, 2, i * 0.25))}>
+          <Path d={`M${86 - i * 14},${218} q10,-4 20,0`} stroke="#E6C89A" strokeWidth={1.4} fill="none" />
+        </M>
       ))}
-      {/* humming notes as little spirals */}
-      <Curl x={130} y={112} r={5} color={JADE_DEEP} opacity={0.6} w={1.2} />
-      <Curl x={146} y={98} r={4} color={JADE_DEEP} opacity={0.45} w={1.1} />
+      {/* humming notes as little spirals, drifting up */}
+      <M a={track([0, 0.85, 0.86, 1], { x: [0, 6, 0, 0], y: [0, -12, 0, 0], o: [1, 0, 0, 1] })} o={[130, 112]}>
+        <Curl x={130} y={112} r={5} color={JADE_DEEP} opacity={0.6} w={1.2} />
+      </M>
+      <M a={both(bob(3, 1, 0.5), sway(15, 1))} o={[146, 98]}>
+        <Curl x={146} y={98} r={4} color={JADE_DEEP} opacity={0.45} w={1.1} />
+      </M>
       <Jar x={300} y={198} s={0.95} />
-      <Granny x={252} y={208} s={1.08} pose="hold" flip />
+      {/* The old woman bends to tuck the shell safely into the basket. */}
+      <M a={track([0, 0.15, 0.4, 0.7, 0.9, 1], { r: [0, 0, -5, -5, 0, 0] })} o={[252, 208]}>
+        <Granny x={252} y={208} s={1.08} pose="hold" flip />
+      </M>
       <Basket x={232} y={210} s={1.05} />
-      <Shell x={232} y={194} s={0.6} />
-      <Glow c={c} name="shell" cx={232} cy={188} r={14} color={PEARL} opacity={0.7} />
+      <M a={track([0, 0.15, 0.45, 0.7, 0.9, 1], { y: [0, 0, 4, 4, 0, 0] })}>
+        <Shell x={232} y={194} s={0.6} />
+        <Glow c={c} name="shell" cx={232} cy={188} r={14} color={PEARL} opacity={0.7} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -413,12 +479,21 @@ const pages = [
         <Glow c={c} name="morning" cx={180} cy={120} r={90} color={c.p.glow} opacity={1} />
         <Rect x={110} y={124} width={140} height={60} fill={TURQ} />
         <Rect x={110} y={124} width={140} height={4} fill="#7FAF92" />
-        <Pad x={136} y={150} rx={14} />
-        <Lotus x={142} y={150} s={0.6} color={LOTUS_PINK} leaf={PAD} />
-        <Pad x={226} y={164} rx={16} color={PAD_LIGHT} flip />
-        <Lotus x={220} y={164} s={0.7} color={c.p.accent} leaf={PAD} />
-        <Rect x={130} y={140} width={20} height={1.4} fill={MIST} opacity={0.8} />
-        <Rect x={196} y={134} width={26} height={1.4} fill={MIST} opacity={0.8} />
+        {/* The pond glimmers behind: blooms bob on the water, glints slide by. */}
+        <M a={bob(1, 1)}>
+          <Pad x={136} y={150} rx={14} />
+          <Lotus x={142} y={150} s={0.6} color={LOTUS_PINK} leaf={PAD} />
+        </M>
+        <M a={bob(1, 1, 0.5)}>
+          <Pad x={226} y={164} rx={16} color={PAD_LIGHT} flip />
+          <Lotus x={220} y={164} s={0.7} color={c.p.accent} leaf={PAD} />
+        </M>
+        <M a={both(drift(6), flicker(0.4, 1))}>
+          <Rect x={130} y={140} width={20} height={1.4} fill={MIST} opacity={0.8} />
+        </M>
+        <M a={both(drift(-6), flicker(0.4, 1, 0.5))}>
+          <Rect x={196} y={134} width={26} height={1.4} fill={MIST} opacity={0.8} />
+        </M>
       </G>
       <Rect x={100} y={28} width={10} height={160} fill={WOOD_DARK} />
       <Rect x={250} y={28} width={10} height={160} fill={WOOD_DARK} />
@@ -427,9 +502,16 @@ const pages = [
       <Path d="M110,184 L250,184 L320,244 L40,244 Z" fill={c.p.glow} opacity={0.45} />
       <Rect x={0} y={184} width={110} height={60} fill="#B88E66" />
       <Rect x={250} y={184} width={110} height={60} fill="#B88E66" />
-      <Granny x={166} y={200} s={1.15} pose="out" />
-      <Fairy x={194} y={200} s={1.2} pose="out" flip />
-      <Path d="M180,104 c-3,-4 -9,-1 -6,4 l6,6 l6,-6 c3,-5 -3,-8 -6,-4 Z" fill={c.p.accent} opacity={0.8} />
+      {/* Mother and daughter lean into a warm hug and rock together. */}
+      <M a={track([0, 0.15, 0.4, 0.55, 0.7, 0.9, 1], { r: [0, 0, 4, 2, 4, 0, 0] })} o={[166, 200]}>
+        <Granny x={166} y={200} s={1.15} pose="out" />
+      </M>
+      <M a={track([0, 0.15, 0.4, 0.55, 0.7, 0.9, 1], { r: [0, 0, -4, -2, -4, 0, 0] })} o={[194, 200]}>
+        <Fairy x={194} y={200} s={1.2} pose="out" flip />
+      </M>
+      <M a={both(bob(2, 1), track([0, 0.4, 0.5, 0.6, 1], { s: [1, 1, 1.15, 1, 1] }))} o={[180, 110]}>
+        <Path d="M180,104 c-3,-4 -9,-1 -6,4 l6,6 l6,-6 c3,-5 -3,-8 -6,-4 Z" fill={c.p.accent} opacity={0.8} />
+      </M>
       <Jar x={58} y={200} s={0.8} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -447,15 +529,30 @@ const pages = [
       <Rect x={60} y={138} width={70} height={2} fill="#FFE2B0" opacity={0.6} />
       <LotusField c={c} y={146} seed={13} n={9} />
       {/* the boat */}
-      <Granny x={160} y={206} s={1} pose="hold" sitting />
-      <Fairy x={212} y={206} s={1} pose="out" flip />
-      <Path d="M118,196 Q120,212 150,214 L212,214 Q240,212 246,196 Z" fill={WOOD_DARK} />
-      <Path d="M122,198 L242,198" stroke={WOOD} strokeWidth={2} />
-      <Lotus x={186} y={196} s={0.8} color={LOTUS_PINK} leaf={PAD} />
-      <Ellipse cx={182} cy={218} rx={74} ry={4} stroke="#FFE6C8" strokeWidth={1} fill="none" opacity={0.6} />
-      <Lotus x={258} y={186} s={1.1} color={c.p.accent} leaf={PAD} />
-      <Lotus x={92} y={204} s={1} color={LOTUS_PINK} leaf={PAD_LIGHT} />
-      <Curl x={290} y={222} r={8} color="#FFE6C8" opacity={0.5} />
+      {/* The little boat rocks gently on the water; the daughter leans to pick a lotus. */}
+      <M a={both(sway(1.5, 1), bob(1, 2))} o={[182, 214]}>
+        <M a={bob(0.6, 2, 0.25)} o={[160, 206]}>
+          <Granny x={160} y={206} s={1} pose="hold" sitting />
+        </M>
+        <M a={track([0, 0.2, 0.45, 0.7, 0.9, 1], { r: [0, 0, -5, -5, 0, 0] })} o={[212, 206]}>
+          <Fairy x={212} y={206} s={1} pose="out" flip />
+        </M>
+        <Path d="M118,196 Q120,212 150,214 L212,214 Q240,212 246,196 Z" fill={WOOD_DARK} />
+        <Path d="M122,198 L242,198" stroke={WOOD} strokeWidth={2} />
+        <Lotus x={186} y={196} s={0.8} color={LOTUS_PINK} leaf={PAD} />
+      </M>
+      <M a={track([0, 0.5, 1], { sx: [1, 1.06, 1], o: [1, 0.5, 1] })} o={[182, 218]}>
+        <Ellipse cx={182} cy={218} rx={74} ry={4} stroke="#FFE6C8" strokeWidth={1} fill="none" opacity={0.6} />
+      </M>
+      <M a={sway(3, 1)} o={[258, 186]}>
+        <Lotus x={258} y={186} s={1.1} color={c.p.accent} leaf={PAD} />
+      </M>
+      <M a={sway(3, 1, 0.4)} o={[92, 204]}>
+        <Lotus x={92} y={204} s={1} color={LOTUS_PINK} leaf={PAD_LIGHT} />
+      </M>
+      <M a={sway(25, 1)} o={[290, 222]}>
+        <Curl x={290} y={222} r={8} color="#FFE6C8" opacity={0.5} />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),

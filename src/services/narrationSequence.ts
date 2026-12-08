@@ -13,6 +13,8 @@ export interface NarrationItem {
   phase: Language;
   /** Bundled recording for this sentence in this language, if one exists. */
   audio?: AudioAssetSource;
+  /** Same sentence and language in another voice (downloaded), tried if `audio` fails. */
+  fallbackAudio?: AudioAssetSource;
 }
 
 /**
@@ -30,6 +32,7 @@ export function buildNarrationSequence(
     text: phase === 'vi' ? s.vi : s.en,
     phase,
     audio: s.audio?.[phase],
+    ...(phase === 'en' && s.audio?.enFallback ? { fallbackAudio: s.audio.enFallback } : null),
   });
 
   switch (readingMode) {
@@ -105,6 +108,12 @@ export interface NarrateItemDeps {
    * or host problem is reported as `failed` and the reader can offer Retry.
    */
   fallbackToSpeech?: boolean;
+  /**
+   * With fallbackToSpeech off: still read a sentence that has *no recording*
+   * with text-to-speech (premium stories whose English narration isn't
+   * recorded yet). A recording that fails to play is still reported.
+   */
+  speechForMissing?: boolean;
 }
 
 /** How a sentence was actually voiced. `failed`: no clip played and speech fallback is off. */
@@ -148,13 +157,21 @@ export async function narrateItem(
       where
     );
     if (skipTts) return 'clip-partial';
+    // The same sentence in the other English voice, already on the device.
+    if (item.fallbackAudio !== undefined && item.fallbackAudio !== null && deps.isCurrent()) {
+      const second = await deps.playClip(item.fallbackAudio, rate);
+      if (second.result === 'finished') return 'clip';
+      if (second.result === 'paused') return 'paused';
+      if (second.result === 'stopped' || !deps.isCurrent()) return 'stopped';
+      if ((second.progress ?? 0) >= MOSTLY_HEARD) return 'clip-partial';
+    }
     if (!speechFallback) {
       if (failure) failure.reason = outcome.reason ?? 'unknown';
       return 'failed';
     }
   } else {
     deps.report({ kind: 'no-recording' }, item, where);
-    if (!speechFallback) {
+    if (!speechFallback && !deps.speechForMissing) {
       if (failure) failure.reason = 'no recording';
       return 'failed';
     }

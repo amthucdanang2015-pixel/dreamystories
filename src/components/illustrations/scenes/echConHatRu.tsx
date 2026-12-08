@@ -23,6 +23,7 @@ import {
   Sun,
   Water,
 } from '../kit';
+import { M, MotionFn, both, bob, breathe, hops, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -108,12 +109,14 @@ function Duckling({
   s = 1,
   mode = 'awake',
   flip = false,
+  head,
 }: {
   x: number;
   y: number;
   s?: number;
   mode?: 'awake' | 'sleep' | 'tucked';
   flip?: boolean;
+  head?: MotionFn;
 }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
@@ -123,7 +126,7 @@ function Duckling({
       {mode === 'tucked' ? (
         <Circle cx={2} cy={-9} r={5} fill={DUCKLING} />
       ) : (
-        <G>
+        <M a={head} o={[6, -10]}>
           <Circle cx={7} cy={-14} r={5.4} fill={DUCKLING} />
           <Path d="M11.5,-14 L16,-13 L11.5,-11.5 Z" fill={BEAK} />
           {mode === 'sleep' ? (
@@ -132,23 +135,25 @@ function Duckling({
             <Circle cx={8.8} cy={-15} r={0.9} fill={DARK} />
           )}
           <Circle cx={9} cy={-12.4} r={1.1} fill="#F0A08A" opacity={0.4} />
-        </G>
+        </M>
       )}
     </G>
   );
 }
 
 /** White farm duck with a grey wing band, facing right. (x, y) = waterline centre. */
-function MotherDuck({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; flip?: boolean }) {
+function MotherDuck({ x, y, s = 1, flip = false, neck }: { x: number; y: number; s?: number; flip?: boolean; neck?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <Path d="M-20,0 Q-24,-14 -8,-16 Q8,-17 16,-8 Q18,0 14,0 Z" fill={DUCK} />
       <Path d="M-20,-8 L-27,-15 L-21,-3 Z" fill={DUCK} />
       <Path d="M-12,-9 Q-2,-13 8,-6" stroke={DUCK_BAND} strokeWidth={3} fill="none" strokeLinecap="round" />
-      <Path d="M10,-12 Q10,-22 13,-28" stroke={DUCK} strokeWidth={6} fill="none" strokeLinecap="round" />
-      <Circle cx={14} cy={-30} r={6} fill={DUCK} />
-      <Path d="M19,-31 L25,-29.5 L19,-27.6 Z" fill={BEAK} />
-      <Path d="M14.6,-31.6 Q15.8,-33 17,-31.6" stroke={DARK} strokeWidth={0.8} fill="none" strokeLinecap="round" />
+      <M a={neck} o={[10, -10]}>
+        <Path d="M10,-12 Q10,-22 13,-28" stroke={DUCK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <Circle cx={14} cy={-30} r={6} fill={DUCK} />
+        <Path d="M19,-31 L25,-29.5 L19,-27.6 Z" fill={BEAK} />
+        <Path d="M14.6,-31.6 Q15.8,-33 17,-31.6" stroke={DARK} strokeWidth={0.8} fill="none" strokeLinecap="round" />
+      </M>
     </G>
   );
 }
@@ -263,6 +268,23 @@ const NightSky = ({ c, stars = 50, seed = 1 }: { c: SceneCtx; stars?: number; se
   </G>
 );
 
+// ─── Motion helpers ───────────────────────────────────────────
+
+/** Notes rise and fade, then reappear at rest. */
+const notesRise = (dy = -10, phase = 0.62) =>
+  track([0, phase, phase + 0.18, phase + 0.19, 1], { x: [0, 3, 4, 0, 0], y: [0, dy, dy * 1.2, 0, 0], o: [1, 1, 0, 0, 1] });
+
+/** A croak: throat swells (stretch from the feet) inside [a, b]. */
+const croak = (a: number, b: number, k = 0.08): MotionFn => (t: number) => {
+  'worklet';
+  const u = t <= a || t >= b ? 0 : Math.sin(Math.PI * ((t - a) / (b - a)));
+  return { sx: 1 + k * 0.6 * u, sy: 1 + k * u };
+};
+
+/** Sound arcs burst outward with a croak, then fade. */
+const arcs = (a: number, b: number) =>
+  track([0, a, b, b + 0.01, Math.min(b + 0.12, 1), 1], { s: [1, 1, 1.25, 0.9, 1, 1], o: [1, 1, 0, 0, 1, 1] });
+
 // ─── Scenes ───────────────────────────────────────────────────
 
 const cover = (c: SceneCtx) => (
@@ -291,12 +313,24 @@ const pages = [
       <Glow c={c} name="dusk" cx={110} cy={118} r={110} color={c.p.glow} opacity={0.25} />
       <Delta c={c} y={116} waterY={150} seed={12} />
       <Lily x={70} y={176} r={12} />
-      <Lily x={128} y={196} r={22} light />
-      <Frog x={126} y={196} s={0.9} />
+      <M a={bob(1, 1)}>
+        <Lily x={128} y={196} r={22} light />
+        <M a={hops(5, [[0.55, 0.75]])} o={[126, 196]}>
+          <M a={sway(4, 1, 0)} o={[126, 196]}>
+            <Frog x={126} y={196} s={0.9} />
+          </M>
+        </M>
+      </M>
       <NearBank c={c} x={226} y={190} />
-      <Frog x={268} y={194} s={1.4} big mouth="croak" />
-      <Frog x={318} y={192} s={1.25} big mouth="croak" />
-      <Croak x={286} y={170} s={0.8} />
+      <M a={croak(0.08, 0.4, 0.1)} o={[268, 194]}>
+        <Frog x={268} y={194} s={1.4} big mouth="croak" />
+      </M>
+      <M a={croak(0.45, 0.77, 0.1)} o={[318, 192]}>
+        <Frog x={318} y={192} s={1.25} big mouth="croak" />
+      </M>
+      <M a={arcs(0.1, 0.4)} o={[286, 170]}>
+        <Croak x={286} y={170} s={0.8} />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -306,15 +340,27 @@ const pages = [
       <DuskSky c={c} stars={22} seed={21} />
       <Delta c={c} y={104} waterY={134} seed={22} hutX={70} palmX={110} />
       <Lily x={110} y={198} r={34} light />
-      <Frog x={108} y={198} s={1.6} mouth="sing" />
+      <M a={both(breathe(0.04, 2), sway(3, 1))} o={[108, 198]}>
+        <Frog x={108} y={198} s={1.6} mouth="sing" />
+      </M>
       <G opacity={0.55}>
-        <SoftNotes x={132} y={150} color={c.p.glow} s={0.6} />
+        <M a={notesRise(-10, 0.55)}>
+          <SoftNotes x={132} y={150} color={c.p.glow} s={0.6} />
+        </M>
       </G>
       <NearBank c={c} x={200} y={176} />
-      <Frog x={248} y={184} s={1.7} big mouth="croak" />
-      <Frog x={310} y={182} s={1.8} big mouth="croak" />
-      <Croak x={266} y={150} s={1.2} />
-      <Croak x={292} y={148} s={1.2} flip />
+      <M a={both(croak(0.05, 0.3, 0.12), hops(3, [[0.05, 0.25]]))} o={[248, 184]}>
+        <Frog x={248} y={184} s={1.7} big mouth="croak" />
+      </M>
+      <M a={both(croak(0.4, 0.65, 0.12), hops(3, [[0.4, 0.6]]))} o={[310, 182]}>
+        <Frog x={310} y={182} s={1.8} big mouth="croak" />
+      </M>
+      <M a={arcs(0.06, 0.34)} o={[266, 150]}>
+        <Croak x={266} y={150} s={1.2} />
+      </M>
+      <M a={arcs(0.41, 0.69)} o={[292, 148]}>
+        <Croak x={292} y={148} s={1.2} flip />
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -325,8 +371,14 @@ const pages = [
       <Delta c={c} y={110} waterY={130} seed={32} hutX={312} palmX={286} water={['#24464C', '#12262C']} />
       <Lily x={60} y={190} r={16} />
       <Lily x={300} y={206} r={20} light />
-      <Ripples x={150} y={182} s={1.4} />
-      <Duckling x={172} y={182} s={1.5} />
+      <M a={track([0, 0.8, 0.9, 0.91, 1], { x: [0, 26, 29, 0, 0], o: [1, 0.8, 0, 0, 0.5] })}>
+        <Ripples x={150} y={182} s={1.4} />
+      </M>
+      <M a={track([0, 0.8, 0.9, 0.91, 1], { x: [0, 26, 29, 0, 0], o: [1, 1, 0, 0, 1] })} o={[172, 182]}>
+        <M a={both(bob(1, 4), sway(2.5, 2))} o={[172, 182]}>
+          <Duckling x={172} y={182} s={1.5} head={track([0, 0.3, 0.4, 0.55, 0.65, 1], { r: [0, 0, -10, -10, 0, 0] })} />
+        </M>
+      </M>
       <Fireflies c={c} color={c.p.glow} count={6} seed={33} area={[40, 110, 280, 40]} />
       <Finish c={c} vignette={0.4} />
     </G>
@@ -337,13 +389,25 @@ const pages = [
       <NightSky c={c} stars={36} seed={41} />
       <Delta c={c} y={104} waterY={128} seed={42} hutX={60} palmX={30} water={['#24464C', '#12262C']} />
       <Lily x={96} y={192} r={18} light />
-      <Duckling x={96} y={190} s={1.5} mode="tucked" />
+      <M a={track([0, 0.1, 0.14, 0.18, 0.22, 0.26, 0.3, 0.55, 0.6, 0.64, 0.68, 0.72, 1], { x: [0, 0, -1.2, 1, -1, 0.8, 0, 0, -1.2, 1, -1, 0, 0], sy: [1, 1, 0.94, 0.94, 0.94, 0.94, 1, 1, 0.94, 0.94, 0.94, 1, 1] })} o={[96, 190]}>
+        <Duckling x={96} y={190} s={1.5} mode="tucked" />
+      </M>
       <NearBank c={c} x={180} y={170} />
-      <Frog x={226} y={178} s={1.5} big mouth="croak" />
-      <Frog x={274} y={174} s={1.7} big mouth="croak" />
-      <Frog x={324} y={178} s={1.5} big mouth="croak" />
-      <Croak x={238} y={140} s={1.3} flip />
-      <Croak x={262} y={132} s={1.5} flip />
+      <M a={croak(0.04, 0.3, 0.1)} o={[226, 178]}>
+        <Frog x={226} y={178} s={1.5} big mouth="croak" />
+      </M>
+      <M a={croak(0.08, 0.36, 0.12)} o={[274, 174]}>
+        <Frog x={274} y={174} s={1.7} big mouth="croak" />
+      </M>
+      <M a={croak(0.5, 0.78, 0.1)} o={[324, 178]}>
+        <Frog x={324} y={178} s={1.5} big mouth="croak" />
+      </M>
+      <M a={arcs(0.06, 0.34)} o={[238, 140]}>
+        <Croak x={238} y={140} s={1.3} flip />
+      </M>
+      <M a={arcs(0.52, 0.8)} o={[262, 132]}>
+        <Croak x={262} y={132} s={1.5} flip />
+      </M>
       <Finish c={c} vignette={0.38} />
     </G>
   ),
@@ -354,10 +418,20 @@ const pages = [
       <Delta c={c} y={100} waterY={122} seed={52} water={['#24464C', '#12262C']} />
       <Glow c={c} name="lullaby" cx={180} cy={176} r={90} color={c.p.glow} opacity={0.35} />
       <Lily x={146} y={196} r={30} light />
-      <Lily x={216} y={200} r={26} />
-      <Duckling x={212} y={198} s={1.6} mode="sleep" flip />
-      <Frog x={146} y={196} s={1.3} mouth="sing" />
-      <SoftNotes x={170} y={160} color={c.p.glow} s={0.9} />
+      <M a={bob(0.8, 1, 0.25)}>
+        <Lily x={216} y={200} r={26} />
+        <M a={breathe(0.05, 1)} o={[212, 198]}>
+          <Duckling x={212} y={198} s={1.6} mode="sleep" flip head={sway(3, 1)} />
+        </M>
+      </M>
+      <M a={track([0, 0.08, 0.22, 0.3, 0.86, 1], { x: [0, 0, 8, 8, 8, 0], y: [0, 0, 0, 0, 0, 0] })} o={[146, 196]}>
+        <M a={both(hops(6, [[0.08, 0.22], [0.86, 0.98]]), track([0, 0.3, 0.45, 0.6, 0.75, 0.86, 1], { r: [0, 0, 4, 0, 4, 0, 0] }))} o={[146, 196]}>
+          <Frog x={146} y={196} s={1.3} mouth="sing" />
+        </M>
+      </M>
+      <M a={notesRise(-12, 0.6)}>
+        <SoftNotes x={170} y={160} color={c.p.glow} s={0.9} />
+      </M>
       <Fireflies c={c} color={c.p.glow} count={14} seed={53} area={[110, 130, 150, 70]} />
       <Finish c={c} vignette={0.38} />
     </G>
@@ -370,11 +444,21 @@ const pages = [
       <Sun cx={250} cy={110} r={14} color="#FBEED2" />
       <Delta c={c} y={110} waterY={134} seed={62} lit={false} hutX={70} palmX={110} water={['#9CC0BA', '#5E8A86']} />
       <Lily x={170} y={196} r={26} light />
-      <Duckling x={168} y={194} s={1.3} mode="sleep" />
-      <Ripples x={262} y={190} s={1.3} color="#E8F0E6" />
-      <MotherDuck x={262} y={190} s={1.5} flip />
+      <M a={breathe(0.05, 1)} o={[168, 194]}>
+        <Duckling x={168} y={194} s={1.3} mode="sleep" head={track([0, 0.55, 0.7, 0.9, 1], { r: [0, 0, -6, -6, 0] })} />
+      </M>
+      <M a={track([0, 0.45, 0.8, 1], { x: [0, -22, -22, 0] })}>
+        <M a={both(bob(0.8, 3), track([0, 0.45, 0.8, 1], { o: [1, 0.6, 0.6, 1] }))}>
+          <Ripples x={262} y={190} s={1.3} color="#E8F0E6" />
+        </M>
+        <M a={bob(0.8, 3)} o={[262, 190]}>
+          <MotherDuck x={262} y={190} s={1.5} flip neck={track([0, 0.45, 0.58, 0.75, 0.85, 1], { r: [0, 0, 16, 16, 0, 0] })} />
+        </M>
+      </M>
       <Lily x={90} y={206} r={22} />
-      <Frog x={88} y={206} s={1.1} />
+      <M a={track([0, 0.3, 0.42, 0.85, 1], { r: [0, 0, 6, 6, 0], y: [0, 0, -1.5, -1.5, 0] })} o={[88, 206]}>
+        <Frog x={88} y={206} s={1.1} />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -387,11 +471,19 @@ const pages = [
       <Delta c={c} y={110} waterY={134} seed={72} hutX={60} palmX={100} water={['#24464C', '#12262C']} />
       <Glow c={c} name="song7" cx={160} cy={180} r={70} color={c.p.glow} opacity={0.3} />
       <Lily x={160} y={200} r={30} light />
-      <Frog x={158} y={200} s={1.4} mouth="sing" />
-      <SoftNotes x={184} y={162} color={c.p.glow} s={1} />
+      <M a={both(sway(4, 1), breathe(0.04, 2))} o={[158, 200]}>
+        <Frog x={158} y={200} s={1.4} mouth="sing" />
+      </M>
+      <M a={notesRise(-12, 0.6)}>
+        <SoftNotes x={184} y={162} color={c.p.glow} s={1} />
+      </M>
       <NearBank c={c} x={226} y={186} />
-      <Frog x={268} y={192} s={1.4} big sleepy />
-      <Frog x={318} y={190} s={1.3} big sleepy />
+      <M a={both(breathe(0.03, 1), track([0, 0.3, 0.6, 0.75, 1], { r: [0, 0, -5, -5, 0] }))} o={[268, 192]}>
+        <Frog x={268} y={192} s={1.4} big sleepy />
+      </M>
+      <M a={both(breathe(0.03, 1), track([0, 0.45, 0.75, 0.9, 1], { r: [0, 0, 5, 5, 0] }))} o={[318, 190]}>
+        <Frog x={318} y={190} s={1.3} big sleepy />
+      </M>
       <Fireflies c={c} color={c.p.glow} count={12} seed={73} area={[20, 120, 320, 60]} />
       <Finish c={c} vignette={0.38} />
     </G>

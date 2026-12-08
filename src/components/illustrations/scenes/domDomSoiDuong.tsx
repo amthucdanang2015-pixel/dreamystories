@@ -7,6 +7,7 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { Bamboo, Finish, Glow, Grass, Mist, Paddies, Ridge, SceneCtx, Sky, Stars, StoryScenes, rng } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -45,6 +46,8 @@ function Firefly({
   calm = false,
   sleeping = false,
   flip = false,
+  wings: wingMotion,
+  light,
 }: {
   x: number;
   y: number;
@@ -54,12 +57,17 @@ function Firefly({
   calm?: boolean;
   sleeping?: boolean;
   flip?: boolean;
+  /** Optional wing flutter (pivot where the wings join the body). */
+  wings?: MotionFn;
+  /** Optional motion of the tail light's halo (pivot at the lantern). */
+  light?: MotionFn;
 }) {
   const G1 = '#E8F59A';
   const G2 = '#B8D45A';
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       {/* light from the tail */}
+      <M a={light} o={[-7, 2]}>
       {flicker ? (
         <G>
           <Circle cx={-7} cy={2} r={9 * glow + 4} fill={G1} opacity={0.12} />
@@ -72,11 +80,14 @@ function Firefly({
           <Circle cx={-7} cy={2} r={7 * glow + 3} fill={G1} opacity={0.3} />
         </G>
       )}
+      </M>
       {/* wings */}
       {!sleeping ? (
         <G opacity={0.7}>
-          <Ellipse cx={-2} cy={-8} rx={7} ry={4} fill={WING} transform="rotate(-30 -2 -8)" />
-          <Ellipse cx={3} cy={-8} rx={6} ry={3.5} fill={WING} transform="rotate(20 3 -8)" />
+          <M a={wingMotion} o={[0, -5]}>
+            <Ellipse cx={-2} cy={-8} rx={7} ry={4} fill={WING} transform="rotate(-30 -2 -8)" />
+            <Ellipse cx={3} cy={-8} rx={6} ry={3.5} fill={WING} transform="rotate(20 3 -8)" />
+          </M>
         </G>
       ) : (
         <Ellipse cx={-1} cy={-3} rx={7} ry={3} fill={WING} opacity={0.6} />
@@ -111,6 +122,7 @@ function Hedgehog({
   mood = 'walk',
   mother = false,
   leaf = true,
+  face,
 }: {
   x: number;
   y: number;
@@ -119,6 +131,8 @@ function Hedgehog({
   mood?: HogMood;
   mother?: boolean;
   leaf?: boolean;
+  /** Optional motion of the face (pivot at the neck). */
+  face?: MotionFn;
 }) {
   const spine = mother ? SPINE_MUM : SPINE;
   // zig-zag spiny back
@@ -141,6 +155,7 @@ function Hedgehog({
       <Path d="M-14,-18 l4,6 M-6,-22 l3,7 M3,-21 l1,7" stroke={SPINE_DARK} strokeWidth={1.2} strokeLinecap="round" opacity={0.6} />
       {/* face / belly */}
       <G transform={`rotate(${look} 14 -9)`}>
+        <M a={face} o={[10, -6]}>
         <Path d="M8,-17 Q22,-16 27,-7 Q26,-3 18,-3 L8,-3 Z" fill={FACE} />
         <Circle cx={27.5} cy={-7.5} r={2} fill={NOSE} />
         {mood === 'happy' ? (
@@ -154,6 +169,7 @@ function Hedgehog({
         {mood === 'sad' ? <Circle cx={19.5} cy={-8.6} r={0.9} fill="#BFE3F0" opacity={0.9} /> : null}
         <Circle cx={21} cy={-8} r={1.8} fill={NOSE} opacity={0.4} />
         <Ellipse cx={13} cy={-15} rx={2.2} ry={2.6} fill={FACE} />
+        </M>
       </G>
       {leaf && !mother ? (
         <Path d="M-6,-23 Q0,-31 8,-27 Q2,-21 -6,-23 Z" fill={BANANA_LIGHT} />
@@ -192,15 +208,15 @@ function PerchLeaf({ x, y, s = 1, flip = false }: { x: number; y: number; s?: nu
   );
 }
 
-function Trail({ points, broken = false }: { points: Array<[number, number]>; broken?: boolean }) {
+function Trail({ points, broken = false, twinkle }: { points: Array<[number, number]>; broken?: boolean; twinkle?: (i: number) => MotionFn }) {
   return (
     <G>
       {points.map(([x, y], i) =>
         broken && i % 3 === 1 ? null : (
-          <G key={i}>
+          <M key={i} a={twinkle?.(i)} o={[x, y]}>
             <Circle cx={x} cy={y} r={3.6} fill="#E8F59A" opacity={0.12} />
             <Circle cx={x} cy={y} r={1.3} fill="#E8F59A" opacity={broken ? 0.5 : 0.85} />
-          </G>
+          </M>
         )
       )}
     </G>
@@ -275,7 +291,7 @@ function GroundPath({ c, y, seed = 7 }: { c: SceneCtx; y: number; seed?: number 
   );
 }
 
-function FireflyCloud({ c, seed, area, n = 12 }: { c: SceneCtx; seed: number; area: [number, number, number, number]; n?: number }) {
+function FireflyCloud({ c, seed, area, n = 12, twinkle }: { c: SceneCtx; seed: number; area: [number, number, number, number]; n?: number; twinkle?: (i: number) => MotionFn }) {
   const r = rng(seed);
   const [ax, ay, aw, ah] = area;
   return (
@@ -285,16 +301,23 @@ function FireflyCloud({ c, seed, area, n = 12 }: { c: SceneCtx; seed: number; ar
         const y = ay + r() * ah;
         const big = 0.6 + r() * 0.6;
         return (
-          <G key={i}>
+          <M key={i} a={twinkle?.(i)} o={[x, y]}>
             <Circle cx={x} cy={y} r={9 * big} fill={c.p.glow} opacity={0.1} />
             <Circle cx={x} cy={y} r={4 * big} fill={c.p.glow} opacity={0.25} />
             <Circle cx={x} cy={y} r={1.8 * big} fill={c.p.glow} />
-          </G>
+          </M>
         );
       })}
     </G>
   );
 }
+
+// ─── Motion helpers ───────────────────────────────────────────
+
+/** A weak light that sputters: a few uneven dips and recoveries per loop. */
+const sputter = track([0, 0.12, 0.18, 0.3, 0.42, 0.46, 0.52, 0.7, 0.78, 0.86, 1], { o: [1, 1, 0.25, 0.9, 0.9, 0.3, 1, 1, 0.4, 1, 1] });
+/** Quick, light wing flutter. */
+const flutter = sway(14, 8);
 
 // ─── Scenes ───────────────────────────────────────────────────
 
@@ -324,8 +347,13 @@ const pages = [
       <Grove x={300} y={196} h={190} seed={23} far />
       <Grove x={262} y={240} h={240} seed={24} />
       <Grass c={c} y={240} seed={25} color="#22381F" count={34} height={10} />
-      <PerchLeaf x={150} y={150} s={1.4} />
-      <Firefly x={176} y={136} s={2} glow={0.25} flicker />
+      {/* The leaf rocks gently with Mơ on it; her faint light sputters and her wings twitch. */}
+      <M a={sway(2.5, 1)} o={[108, 66]}>
+        <PerchLeaf x={150} y={150} s={1.4} />
+        <M a={hops(3, [[0.35, 0.5]], 0.05)} o={[176, 144]}>
+          <Firefly x={176} y={136} s={2} glow={0.25} flicker light={sputter} wings={track([0, 0.3, 0.35, 0.4, 0.45, 0.5, 1], { r: [0, 0, 14, -6, 14, 0, 0] })} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -336,10 +364,16 @@ const pages = [
       <Stars c={c} count={20} seed={31} color="#E9F3E6" maxY={90} opacity={0.5} />
       <Ridge c={c} y={120} amp={10} seed={32} color={BAMBOO_FAR} />
       <Paddies c={c} y={128} color="#29452C" line="#3C6340" rows={5} />
-      <FireflyCloud c={c} seed={33} area={[60, 78, 260, 70]} n={16} />
+      {/* The big fireflies drift and twinkle, each on its own beat. */}
+      <FireflyCloud c={c} seed={33} area={[60, 78, 260, 70]} n={16} twinkle={(i) => both(flicker(0.35, 1, (i * 0.37) % 1), bob(2.5, 1, (i * 0.23) % 1))} />
       <PerchLeaf x={104} y={226} s={1.3} />
-      <Firefly x={138} y={212} s={1.8} glow={0.2} flicker />
-      <Path d="M152,196 q6,-8 14,-10" stroke={c.p.glow} strokeWidth={1} strokeDasharray="2 3" fill="none" opacity={0.6} />
+      {/* Mơ gazes up, rising on tiptoe; her own little light sputters. */}
+      <M a={track([0, 0.2, 0.45, 0.75, 1], { y: [0, 0, -3, -3, 0], r: [0, 0, -8, -8, 0] })} o={[138, 216]}>
+        <Firefly x={138} y={212} s={1.8} glow={0.2} flicker light={sputter} wings={sway(10, 4)} />
+      </M>
+      <M a={flicker(0.3, 1)}>
+        <Path d="M152,196 q6,-8 14,-10" stroke={c.p.glow} strokeWidth={1} strokeDasharray="2 3" fill="none" opacity={0.6} />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -351,9 +385,15 @@ const pages = [
       <Grove x={300} y={206} h={200} seed={43} far />
       <Path d="M70,212 q10,-12 24,-4 q10,-8 22,2 q-24,6 -46,2 Z" fill="#284426" />
       <GroundPath c={c} y={196} seed={44} />
-      <Hedgehog x={176} y={214} s={1.5} mood="sad" />
-      <Firefly x={250} y={110} s={1.6} glow={0.3} flicker flip />
-      <Trail points={[[290, 70], [278, 84], [266, 96]]} broken />
+      {/* Little Hedgehog sniffles: small shaky sobs, head hanging lower. */}
+      <M a={track([0, 0.2, 0.25, 0.3, 0.35, 0.4, 0.7, 0.75, 0.8, 1], { sy: [1, 1, 0.96, 1, 0.96, 1, 1, 0.96, 1, 1] })} o={[176, 214]}>
+        <Hedgehog x={176} y={214} s={1.5} mood="sad" face={track([0, 0.15, 0.5, 0.85, 1], { r: [0, 0, 6, 6, 0] })} />
+      </M>
+      {/* Mơ hears it and flutters down closer, light sputtering. */}
+      <M a={both(track([0, 0.15, 0.55, 0.8, 1], { x: [0, 0, -16, -16, 0], y: [0, 0, 18, 18, 0] }), bob(2, 3))} o={[250, 110]}>
+        <Firefly x={250} y={110} s={1.6} glow={0.3} flicker flip light={sputter} wings={flutter} />
+      </M>
+      <Trail points={[[290, 70], [278, 84], [266, 96]]} broken twinkle={(i) => flicker(0.3, 1, i * 0.2)} />
       <Finish c={c} vignette={0.34} />
     </G>
   ),
@@ -364,9 +404,18 @@ const pages = [
       <Grove x={30} y={220} h={220} seed={52} />
       <Grove x={330} y={220} h={210} seed={53} />
       <GroundPath c={c} y={198} seed={54} />
-      <Trail broken points={[[150, 150], [166, 126], [184, 150], [202, 120], [220, 146], [238, 112], [250, 128]]} />
-      <Firefly x={262} y={110} s={1.6} glow={0.3} flicker />
-      <Hedgehog x={120} y={218} s={1.3} mood="peer" />
+      <Trail broken points={[[150, 150], [166, 126], [184, 150], [202, 120], [220, 146], [238, 112], [250, 128]]} twinkle={(i) => flicker(0.35, 1, i * 0.12)} />
+      {/* Mơ darts back and forth in hurried zigzags; her light blinks on and off. */}
+      <M
+        a={track([0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 1], { x: [0, -10, -20, -30, -20, -10, 0, 0, 0], y: [0, 18, 0, 18, 0, 18, 0, 0, 0] })}
+        o={[262, 110]}
+      >
+        <Firefly x={262} y={110} s={1.6} glow={0.3} flicker light={track([0, 0.1, 0.16, 0.3, 0.36, 0.55, 0.6, 0.75, 0.82, 1], { o: [1, 1, 0.15, 0.15, 1, 1, 0.2, 0.2, 1, 1] })} wings={flutter} />
+      </M>
+      {/* Little Hedgehog peers up after the blinking light, edging forward. */}
+      <M a={track([0, 0.3, 0.55, 0.85, 1], { x: [0, 0, 6, 6, 0] })} o={[120, 218]}>
+        <Hedgehog x={120} y={218} s={1.3} mood="peer" face={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, -5, 0, -5, 0, 0] })} />
+      </M>
       <Finish c={c} vignette={0.34} />
     </G>
   ),
@@ -377,9 +426,17 @@ const pages = [
       <Grove x={40} y={226} h={220} seed={62} far />
       <Grove x={320} y={226} h={220} seed={63} far />
       <Glow c={c} name="calm" cx={180} cy={110} r={90} color={c.p.glow} opacity={0.5} />
-      <Circle cx={180} cy={110} r={44} fill="none" stroke={c.p.glow} strokeWidth={0.8} opacity={0.35} />
-      <Circle cx={180} cy={110} r={62} fill="none" stroke={c.p.glow} strokeWidth={0.6} opacity={0.2} />
-      <Firefly x={186} y={110} s={2.6} glow={0.9} calm />
+      {/* The calm rings swell gently with each slow breath. */}
+      <M a={track([0, 0.5, 1], { s: [1, 1.06, 1], o: [1, 0.7, 1] })} o={[180, 110]}>
+        <Circle cx={180} cy={110} r={44} fill="none" stroke={c.p.glow} strokeWidth={0.8} opacity={0.35} />
+      </M>
+      <M a={track([0, 0.6, 1], { s: [1, 1.05, 1], o: [1, 0.6, 1] })} o={[180, 110]}>
+        <Circle cx={180} cy={110} r={62} fill="none" stroke={c.p.glow} strokeWidth={0.6} opacity={0.2} />
+      </M>
+      {/* Mơ hovers still and breathes slowly; her light grows round and steady. */}
+      <M a={bob(1.5, 1)} o={[186, 110]}>
+        <Firefly x={186} y={110} s={2.6} glow={0.9} calm light={track([0, 0.5, 1], { s: [1, 1.12, 1] })} wings={sway(6, 3)} />
+      </M>
       <Grass c={c} y={240} seed={64} color="#22381F" count={30} height={10} />
       <Finish c={c} vignette={0.3} />
     </G>
@@ -393,9 +450,17 @@ const pages = [
       <Well x={104} y={198} s={0.9} />
       <Bridge x={222} y={176} w={100} />
       <Trail points={[[132, 186], [150, 182], [170, 176], [194, 168], [214, 160]]} />
-      <Glow c={c} name="lead" cx={236} cy={146} r={48} color={c.p.glow} opacity={0.45} />
-      <Firefly x={236} y={146} s={1.5} glow={0.75} />
-      <Hedgehog x={178} y={176} s={1} mood="walk" />
+      {/* Mơ leads the way over the bridge, bobbing; her glow travels with her. */}
+      <M a={both(track([0, 0.82, 0.9, 0.91, 1], { x: [0, 26, 28, 0, 0], o: [1, 1, 0, 0, 1] }), bob(3, 3))} o={[236, 146]}>
+        <Glow c={c} name="lead" cx={236} cy={146} r={48} color={c.p.glow} opacity={0.45} />
+        <Firefly x={236} y={146} s={1.5} glow={0.75} wings={flutter} />
+      </M>
+      {/* Little Hedgehog follows step by step across the planks. */}
+      <M a={track([0, 0.82, 0.9, 0.91, 1], { x: [0, 26, 28, 0, 0], o: [1, 1, 0, 0, 1] })} o={[178, 176]}>
+        <M a={hops(1.5, [[0, 0.16], [0.18, 0.34], [0.36, 0.52], [0.54, 0.7], [0.72, 0.88]], 0.03)} o={[178, 176]}>
+          <Hedgehog x={178} y={176} s={1} mood="walk" face={bob(0.6, 5)} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -407,10 +472,18 @@ const pages = [
       <BananaTree x={70} y={210} s={1} flip />
       <Path d={`M0,200 Q${c.W / 2},188 ${c.W},198 L${c.W},${c.H} L0,${c.H} Z`} fill={c.p.groundDeep} />
       <Burrow x={292} y={204} />
-      <Hedgehog x={238} y={206} s={1.4} mother mood="happy" flip />
-      <Hedgehog x={136} y={208} s={1.1} mood="happy" />
-      <Glow c={c} name="hug" cx={188} cy={92} r={44} color={c.p.glow} opacity={0.4} />
-      <Firefly x={188} y={92} s={1.4} glow={0.7} />
+      {/* Mother leans in for the hug; Little Hedgehog scurries to her and bounces with joy. */}
+      <M a={track([0, 0.2, 0.45, 0.8, 1], { r: [0, 0, -6, -6, 0] })} o={[238, 206]}>
+        <Hedgehog x={238} y={206} s={1.4} mother mood="happy" flip />
+      </M>
+      <M a={both(track([0, 0.1, 0.4, 0.8, 1], { x: [0, 0, 18, 18, 0] }), hops(4, [[0.45, 0.58], [0.62, 0.75]]))} o={[136, 208]}>
+        <Hedgehog x={136} y={208} s={1.1} mood="happy" />
+      </M>
+      {/* Mơ hovers above them, glowing warmly. */}
+      <M a={both(bob(3, 1), drift(4, 0, 1))} o={[188, 92]}>
+        <Glow c={c} name="hug" cx={188} cy={92} r={44} color={c.p.glow} opacity={0.4} />
+        <Firefly x={188} y={92} s={1.4} glow={0.7} wings={flutter} light={track([0, 0.5, 1], { s: [1, 1.1, 1] })} />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -422,11 +495,20 @@ const pages = [
       <Grove x={110} y={230} h={190} seed={93} far />
       <Grove x={330} y={240} h={240} seed={94} />
       <Mist c={c} y={196} color="#6E9A8A" opacity={0.18} height={30} />
-      <Trail points={[[70, 70], [100, 80], [130, 92], [160, 104], [190, 116], [214, 126]]} />
-      <PerchLeaf x={210} y={170} s={1.4} />
-      <Glow c={c} name="rest" cx={240} cy={154} r={46} color={c.p.glow} opacity={0.4} />
-      <Firefly x={238} y={158} s={1.9} glow={0.55} sleeping />
-      <Path d="M262,128 q3,-3 6,0 M270,118 q4,-4 8,0" stroke={c.p.glow} strokeWidth={1.1} fill="none" strokeLinecap="round" opacity={0.6} />
+      {/* the trail home fades dot by dot */}
+      <Trail points={[[70, 70], [100, 80], [130, 92], [160, 104], [190, 116], [214, 126]]} twinkle={(i) => flicker(0.4, 1, i * 0.12)} />
+      {/* The leaf rocks Mơ to sleep; she breathes slowly, her light softly pulsing. */}
+      <M a={sway(1.5, 1)} o={[168, 86]}>
+        <PerchLeaf x={210} y={170} s={1.4} />
+        <Glow c={c} name="rest" cx={240} cy={154} r={46} color={c.p.glow} opacity={0.4} />
+        <M a={breathe(0.06, 1)} o={[238, 162]}>
+          <Firefly x={238} y={158} s={1.9} glow={0.55} sleeping light={track([0, 0.5, 1], { s: [1, 1.1, 1], o: [1, 0.75, 1] })} />
+        </M>
+      </M>
+      {/* sleepy marks drift up and fade */}
+      <M a={track([0, 0.1, 0.8, 1], { x: [0, 0, 6, 0], y: [0, 0, -12, 0], o: [1, 1, 0, 1] })}>
+        <Path d="M262,128 q3,-3 6,0 M270,118 q4,-4 8,0" stroke={c.p.glow} strokeWidth={1.1} fill="none" strokeLinecap="round" opacity={0.6} />
+      </M>
       <Finish c={c} vignette={0.34} />
     </G>
   ),

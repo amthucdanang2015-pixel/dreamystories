@@ -6,12 +6,15 @@ import { createThemedStyles, useTheme } from '../../src/theme';
 import { SettingsPanel } from '../../src/components/settings/SettingsPanel';
 import { SubscriptionSettingsSection } from '../../src/components/payment';
 import { GeneralSettingsSection } from '../../src/components/settings/GeneralSettingsSection';
+import { LegalLinks } from '../../src/components/settings/LegalLinks';
+import { DownloadsSettingsSection } from '../../src/components/settings/DownloadsSettingsSection';
 import { BrandMark, CollapsingHeaderScreen, ScreenHeader } from '../../src/components/ui';
 import { useResponsiveLayout } from '../../src/hooks/useResponsiveLayout';
-import { ALL_STORIES } from '../../src/data/stories';
+import { BUNDLED_STORIES } from '../../src/data/stories';
+import { FREE_SHELF_SIZE } from '../../src/hooks/useFreeStories';
 import { useProgressStore } from '../../src/store/progressStore';
 
-const APP_VERSION = '1.0.6';
+const APP_VERSION = '1.1.1';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -34,14 +37,18 @@ export default function SettingsScreen() {
 
         <SettingsPanel />
 
+        <DownloadsSettingsSection />
+
         <GeneralSettingsSection />
+
+        <LegalLinks />
 
         <View style={[styles.about, { marginHorizontal: gutter }]}>
           <BrandMark size={44} />
           <Text style={[type.heading, styles.aboutTitle]}>{t('share.appTitle')}</Text>
           <Text style={styles.aboutText}>{t('settings.aboutText')}</Text>
           <Text style={styles.aboutStat}>
-            {t('settings.aboutStat', { finished, count: ALL_STORIES.length })}
+            {t('settings.aboutStat', { finished, count: BUNDLED_STORIES.length + FREE_SHELF_SIZE })}
           </Text>
           <Text style={styles.aboutVersion}>{t('settings.version', { version: APP_VERSION })}</Text>
         </View>

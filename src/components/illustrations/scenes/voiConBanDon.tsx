@@ -7,6 +7,7 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { Cloud, Finish, Glow, Rain, Ridge, SceneCtx, Sky, StoryScenes, Sun, Water, rng } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, hops, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -46,6 +47,8 @@ function Bin({
   trunk = 'curl',
   happy = false,
   flap = false,
+  ear,
+  trunkMotion,
 }: {
   x: number;
   y: number;
@@ -54,6 +57,8 @@ function Bin({
   trunk?: TrunkPose;
   happy?: boolean;
   flap?: boolean;
+  ear?: MotionFn;
+  trunkMotion?: MotionFn;
 }) {
   const trunkD =
     trunk === 'down'
@@ -69,11 +74,15 @@ function Bin({
       <Path d="M-23,-26 Q-30,-22 -28,-14" stroke={GREY_DARK} strokeWidth={2} fill="none" strokeLinecap="round" />
       <Ellipse cx={0} cy={-24} rx={25} ry={17} fill={GREY} />
       <Circle cx={23} cy={-32} r={14} fill={GREY} />
-      <Path d={trunkD} stroke={GREY} strokeWidth={6.5} fill="none" strokeLinecap="round" />
-      <G transform={flap ? 'rotate(-18 12 -38)' : undefined}>
-        <Ellipse cx={11} cy={-32} rx={11} ry={14} fill={EAR_EDGE} />
-        <Ellipse cx={12} cy={-32} rx={9} ry={12} fill={GREY_DARK} />
-      </G>
+      <M a={trunkMotion} o={[33, -28]}>
+        <Path d={trunkD} stroke={GREY} strokeWidth={6.5} fill="none" strokeLinecap="round" />
+      </M>
+      <M a={ear} o={[12, -38]}>
+        <G transform={flap ? 'rotate(-18 12 -38)' : undefined}>
+          <Ellipse cx={11} cy={-32} rx={11} ry={14} fill={EAR_EDGE} />
+          <Ellipse cx={12} cy={-32} rx={9} ry={12} fill={GREY_DARK} />
+        </G>
+      </M>
       {happy ? (
         <Path d="M25,-35 Q27,-37.5 29,-35" stroke={DARK} strokeWidth={1.1} fill="none" strokeLinecap="round" />
       ) : (
@@ -86,7 +95,7 @@ function Bin({
 }
 
 /** Little barking deer, facing right. (x, y) = feet. */
-function Deer({ x, y, s = 1, flip = false, drink = false, leap = false }: { x: number; y: number; s?: number; flip?: boolean; drink?: boolean; leap?: boolean }) {
+function Deer({ x, y, s = 1, flip = false, drink = false, leap = false, head }: { x: number; y: number; s?: number; flip?: boolean; drink?: boolean; leap?: boolean; head?: MotionFn }) {
   const lift = leap ? -8 : 0;
   return (
     <G transform={`translate(${x},${y + lift}) scale(${flip ? -s : s},${s})`}>
@@ -98,22 +107,26 @@ function Deer({ x, y, s = 1, flip = false, drink = false, leap = false }: { x: n
       <Ellipse cx={1} cy={-17} rx={13} ry={6.5} fill={FAWN} />
       <Ellipse cx={1} cy={-14} rx={8} ry={3} fill={FAWN_LIGHT} />
       <Path d="M-12,-19 L-15,-22" stroke={FAWN_LIGHT} strokeWidth={2} strokeLinecap="round" />
-      <G transform={drink ? 'rotate(70 11 -20)' : undefined}>
-        <Path d="M9,-20 Q13,-28 15,-32" stroke={FAWN} strokeWidth={5} strokeLinecap="round" fill="none" />
-        <Ellipse cx={18} cy={-33} rx={5.5} ry={4} fill={FAWN} />
-        <Ellipse cx={13} cy={-38} rx={1.8} ry={4} fill={FAWN} transform="rotate(-25 13 -38)" />
-        <Circle cx={19} cy={-34} r={1.5} fill={DARK} />
-        <Circle cx={23} cy={-32} r={0.9} fill={DARK} />
-      </G>
+      <M a={head} o={[11, -20]}>
+        <G transform={drink ? 'rotate(70 11 -20)' : undefined}>
+          <Path d="M9,-20 Q13,-28 15,-32" stroke={FAWN} strokeWidth={5} strokeLinecap="round" fill="none" />
+          <Ellipse cx={18} cy={-33} rx={5.5} ry={4} fill={FAWN} />
+          <Ellipse cx={13} cy={-38} rx={1.8} ry={4} fill={FAWN} transform="rotate(-25 13 -38)" />
+          <Circle cx={19} cy={-34} r={1.5} fill={DARK} />
+          <Circle cx={23} cy={-32} r={0.9} fill={DARK} />
+        </G>
+      </M>
     </G>
   );
 }
 
 /** Red-bellied squirrel, sitting up, facing right. (x, y) = feet. */
-function Squirrel({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; flip?: boolean }) {
+function Squirrel({ x, y, s = 1, flip = false, tail }: { x: number; y: number; s?: number; flip?: boolean; tail?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
-      <Path d="M-4,-2 Q-16,-4 -14,-16 Q-12,-26 -4,-22 Q-10,-16 -6,-10 Z" fill={SQUIRREL} />
+      <M a={tail} o={[-5, -3]}>
+        <Path d="M-4,-2 Q-16,-4 -14,-16 Q-12,-26 -4,-22 Q-10,-16 -6,-10 Z" fill={SQUIRREL} />
+      </M>
       <Ellipse cx={0} cy={-7} rx={5} ry={7} fill={SQUIRREL} />
       <Ellipse cx={1.4} cy={-6} rx={2.6} ry={5} fill={SQ_BELLY} />
       <Circle cx={2} cy={-16} r={4} fill={SQUIRREL} />
@@ -257,6 +270,16 @@ const cover = (c: SceneCtx) => (
   </G>
 );
 
+/** A trunk-shower: the spray swells from the trunk tip and settles. */
+const squirt = (n = 2) => (t: number) => {
+  'worklet';
+  const u = 0.5 - 0.5 * Math.cos(Math.PI * 2 * n * t);
+  return { s: 1 + 0.06 * u, o: 1 - 0.3 * u };
+};
+
+/** A tiny bird hovering: quick bob plus a little wobble. */
+const hover = (phase = 0) => both(bob(2, 3, phase), sway(4, 3, phase));
+
 const pages = [
   // 1 — Bin splashing happily in a clear forest stream among tall trees
   (c: SceneCtx) => (
@@ -264,8 +287,12 @@ const pages = [
       <Forest c={c} y={150} seed={11} />
       <Water c={c} y={170} top={POOL[0]} bottom={POOL[1]} shimmer={SPRAY} name="stream1" seed={12} />
       <Stones list={[[40, 186, 10], [320, 200, 12], [290, 214, 7]]} />
-      <Bin x={170} y={206} s={1.3} trunk="up" happy />
-      <Spray x1={232} y1={131} x2={256} y2={150} spread={22} seed={13} />
+      <M a={both(bob(1.5, 2), sway(2, 1))} o={[170, 206]}>
+        <Bin x={170} y={206} s={1.3} trunk="up" happy ear={sway(-10, 3)} trunkMotion={sway(3, 2)} />
+        <M a={squirt(2)} o={[232, 131]}>
+          <Spray x1={232} y1={131} x2={256} y2={150} spread={22} seed={13} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -273,10 +300,14 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Forest c={c} y={140} seed={21} trees={[60, 230, 290, 340]} />
-      <Path d="M-10,180 Q60,172 120,184 Q160,192 190,196" stroke={POOL[0]} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.8} />
+      <M a={track([0, 0.5, 0.8, 1], { sx: [1, 0.9, 0.9, 1], o: [1, 0.6, 0.6, 1] })} o={[190, 196]}>
+        <Path d="M-10,180 Q60,172 120,184 Q160,192 190,196" stroke={POOL[0]} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.8} />
+      </M>
       <Stones list={[[30, 176, 9], [80, 186, 11], [130, 180, 8], [160, 200, 10], [110, 206, 7]]} />
       <Ellipse cx={268} cy={196} rx={90} ry={34} fill={SHADE} opacity={0.4} />
-      <Pool x={260} y={204} rx={42} ry={11} />
+      <M a={breathe(0.05, 1)} o={[260, 204]}>
+        <Pool x={260} y={204} rx={42} ry={11} />
+      </M>
       <Stones list={[[216, 210, 8], [306, 206, 9]]} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -286,7 +317,18 @@ const pages = [
     <G>
       <Forest c={c} y={140} seed={31} trees={[40, 120, 300]} />
       <Pool x={220} y={206} rx={64} ry={14} />
-      <Bin x={130} y={200} s={1.35} trunk="down" happy flap />
+      <M a={both(breathe(0.02, 1), track([0, 0.15, 0.3, 0.45, 0.6, 1], { r: [0, 0, 2, 0, 2, 0] }))} o={[130, 200]}>
+        <Bin
+          x={130}
+          y={200}
+          s={1.35}
+          trunk="down"
+          happy
+          flap
+          ear={sway(8, 3)}
+          trunkMotion={track([0, 0.15, 0.3, 0.45, 0.6, 0.75, 1], { r: [0, 0, -12, 0, -12, 0, 0] })}
+        />
+      </M>
       <Stones list={[[290, 214, 9], [70, 210, 8]]} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -297,11 +339,19 @@ const pages = [
       <Forest c={c} y={136} seed={41} trees={[30, 200, 330]} />
       <Pool x={200} y={206} rx={70} ry={16} steep />
       <Bush x={90} y={186} s={1.4} />
-      <Deer x={110} y={182} s={1.3} />
+      <M a={track([0, 0.1, 0.25, 0.55, 0.7, 1], { y: [0, 0, -4, -4, 0, 0] })} o={[110, 182]}>
+        <Deer x={110} y={182} s={1.3} head={track([0, 0.25, 0.35, 0.5, 0.6, 1], { r: [0, 0, 10, 10, 0, 0] })} />
+      </M>
       <Bush x={60} y={192} s={1.1} />
-      <Squirrel x={146} y={186} s={1.2} />
-      <Sunbird x={130} y={128} s={1.2} />
-      <Sunbird x={150} y={118} s={1} />
+      <M a={hops(4, [[0.6, 0.75], [0.78, 0.93]])} o={[146, 186]}>
+        <Squirrel x={146} y={186} s={1.2} tail={sway(8, 3)} />
+      </M>
+      <M a={hover(0)} o={[130, 128]}>
+        <Sunbird x={130} y={128} s={1.2} />
+      </M>
+      <M a={hover(0.17)} o={[150, 118]}>
+        <Sunbird x={150} y={118} s={1} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -310,12 +360,29 @@ const pages = [
     <G>
       <Forest c={c} y={136} seed={51} trees={[60, 160, 320]} />
       <Pool x={190} y={208} rx={70} ry={14} steep />
-      <Bin x={90} y={200} s={1.3} trunk="down" />
+      <M a={track([0, 0.1, 0.3, 0.45, 0.6, 0.85, 1], { r: [0, 0, -3, -3, 3, 3, 0] })} o={[90, 200]}>
+        <Bin
+          x={90}
+          y={200}
+          s={1.3}
+          trunk="down"
+          ear={track([0, 0.1, 0.25, 0.4, 1], { r: [0, 0, -8, 0, 0] })}
+          trunkMotion={track([0, 0.1, 0.3, 0.45, 0.6, 0.85, 1], { r: [0, 0, 12, 12, -10, -10, 0] })}
+        />
+      </M>
       <Bush x={300} y={190} s={1.2} />
-      <Deer x={268} y={190} s={1.2} flip />
-      <Squirrel x={300} y={192} s={1.1} flip />
-      <Sunbird x={256} y={140} s={1.1} flip />
-      <Sunbird x={284} y={128} s={0.9} flip />
+      <M a={breathe(0.02, 1)} o={[268, 190]}>
+        <Deer x={268} y={190} s={1.2} flip head={track([0, 0.2, 0.35, 0.6, 0.75, 1], { r: [0, 0, 8, 8, 0, 0] })} />
+      </M>
+      <M a={hops(3, [[0.3, 0.45]])} o={[300, 192]}>
+        <Squirrel x={300} y={192} s={1.1} flip tail={sway(8, 2)} />
+      </M>
+      <M a={hover(0)} o={[256, 140]}>
+        <Sunbird x={256} y={140} s={1.1} flip />
+      </M>
+      <M a={hover(0.2)} o={[284, 128]}>
+        <Sunbird x={284} y={128} s={0.9} flip />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -325,12 +392,24 @@ const pages = [
       <Forest c={c} y={136} seed={61} trees={[40, 300, 340]} />
       <Pool x={175} y={214} rx={66} ry={12} />
       <Glow c={c} name="sparkle" cx={250} cy={150} r={70} color={c.p.glow} opacity={0.6} />
-      <Bin x={90} y={204} s={1.3} trunk="up" happy flap />
-      <Spray x1={152} y1={128} x2={252} y2={150} spread={36} seed={63} />
-      <Deer x={240} y={204} s={1.2} flip />
-      <Squirrel x={286} y={204} s={1.1} flip />
-      <Sunbird x={224} y={128} s={1.1} flip />
-      <Sunbird x={276} y={138} s={1} flip />
+      <M a={both(sway(2, 2), breathe(0.02, 2))} o={[90, 204]}>
+        <Bin x={90} y={204} s={1.3} trunk="up" happy flap ear={sway(10, 3)} trunkMotion={sway(3, 2)} />
+        <M a={squirt(2)} o={[152, 128]}>
+          <Spray x1={152} y1={128} x2={252} y2={150} spread={36} seed={63} />
+        </M>
+      </M>
+      <M a={hops(6, [[0.1, 0.3], [0.55, 0.75]])} o={[240, 204]}>
+        <Deer x={240} y={204} s={1.2} flip head={sway(8, 2)} />
+      </M>
+      <M a={hops(5, [[0.3, 0.45], [0.75, 0.9]])} o={[286, 204]}>
+        <Squirrel x={286} y={204} s={1.1} flip tail={sway(10, 3)} />
+      </M>
+      <M a={both(hover(0), drift(-6, -4))} o={[224, 128]}>
+        <Sunbird x={224} y={128} s={1.1} flip />
+      </M>
+      <M a={both(hover(0.3), drift(6, -6))} o={[276, 138]}>
+        <Sunbird x={276} y={138} s={1} flip />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),
@@ -348,11 +427,21 @@ const pages = [
       <Rect x={0} y={192} width={c.W} height={50} fill="#8A7A4E" />
       <FallenLeaves c={c} y={196} seed={72} count={18} />
       <Rain c={c} color="#E8F0F4" count={60} seed={73} opacity={0.6} />
-      <Bin x={150} y={216} s={1.2} trunk="up" happy flap />
-      <Deer x={236} y={214} s={1.2} flip leap />
-      <Squirrel x={280} y={214} s={1.1} flip />
-      <Sunbird x={210} y={130} s={1.1} flip />
-      <Sunbird x={256} y={120} s={1} />
+      <M a={both(sway(5, 2), hops(4, [[0.2, 0.32], [0.7, 0.82]]))} o={[150, 216]}>
+        <Bin x={150} y={216} s={1.2} trunk="up" happy flap ear={sway(10, 4)} trunkMotion={sway(6, 2, 0.25)} />
+      </M>
+      <M a={hops(8, [[0, 0.25], [0.5, 0.75]], 0.05)} o={[236, 214]}>
+        <Deer x={236} y={214} s={1.2} flip leap />
+      </M>
+      <M a={both(hops(5, [[0.25, 0.42], [0.75, 0.92]]), sway(6, 1))} o={[280, 214]}>
+        <Squirrel x={280} y={214} s={1.1} flip tail={sway(10, 3)} />
+      </M>
+      <M a={both(hover(0), drift(10, -4))} o={[210, 130]}>
+        <Sunbird x={210} y={130} s={1.1} flip />
+      </M>
+      <M a={both(hover(0.25), drift(-10, 4))} o={[256, 120]}>
+        <Sunbird x={256} y={120} s={1} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),

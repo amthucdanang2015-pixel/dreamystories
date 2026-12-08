@@ -8,6 +8,7 @@
 import React from 'react';
 import { Circle, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { Finish, Glow, SceneCtx, Sky, StoryScenes, Sun, gid, gurl, rng } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -50,6 +51,8 @@ function Crow({
   pose = 'stand',
   pebble = false,
   happy = false,
+  head,
+  wing,
 }: {
   x: number;
   y: number;
@@ -58,6 +61,10 @@ function Crow({
   pose?: CrowPose;
   pebble?: boolean;
   happy?: boolean;
+  /** Optional motion of the head (pivot at the neck). */
+  head?: MotionFn;
+  /** Optional wing flap (fly pose: pivot at the shoulder). */
+  wing?: MotionFn;
 }) {
   const lean = pose === 'peer' ? 20 : pose === 'drink' ? 30 : pose === 'fly' ? -6 : 0;
   const tilt = pose === 'think' ? -20 : 0;
@@ -67,7 +74,9 @@ function Crow({
         {/* tail fan */}
         <Path d="M-12,-16 L-34,-11 L-33,-6 L-30,-8.5 L-28,-4 L-24,-7 L-10,-10 Z" fill={CROW_DEEP} />
         {pose === 'fly' ? (
-          <Path d="M-2,-24 C-8,-44 -20,-54 -32,-56 L-27,-50 L-33,-47 L-27,-44 L-31,-40 L-23,-38 C-16,-32 -10,-26 -2,-20 Z" fill={CROW_DEEP} />
+          <M a={wing} o={[-2, -22]}>
+            <Path d="M-2,-24 C-8,-44 -20,-54 -32,-56 L-27,-50 L-33,-47 L-27,-44 L-31,-40 L-23,-38 C-16,-32 -10,-26 -2,-20 Z" fill={CROW_DEEP} />
+          </M>
         ) : (
           <G>
             <Path d="M-2,-10 L-3,0 M5,-10 L5,0" stroke={LEGS} strokeWidth={1.8} strokeLinecap="round" />
@@ -84,10 +93,10 @@ function Crow({
         <Ellipse cx={0} cy={-18} rx={happy ? 18 : 16} ry={happy ? 13 : 11} fill={CROW} transform="rotate(-18 0 -18)" />
         <Ellipse cx={4} cy={-14} rx={9} ry={6} fill={CROW_BELLY} />
         {pose === 'fly' ? (
-          <G>
+          <M a={wing} o={[8, -21]}>
             <Path d="M4,-22 C-2,-40 -6,-54 -2,-64 L2,-58 L4,-63 L7,-56 L10,-60 L11,-52 C10,-40 12,-30 12,-20 Z" fill={CROW} />
             <Path d="M7,-26 C4,-38 3,-48 5,-56" stroke={SHEEN} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.8} />
-          </G>
+          </M>
         ) : (
           <G>
             <Path d="M-12,-22 C-4,-30 10,-28 12,-20 C6,-14 -6,-10 -22,-10 Z" fill={CROW_DEEP} />
@@ -97,6 +106,7 @@ function Crow({
         )}
         {/* head */}
         <G transform={`rotate(${tilt} 10 -26)`}>
+          <M a={head} o={[8, -22]}>
           <Ellipse cx={9} cy={-26} rx={7} ry={8} fill={CROW} />
           <Path d="M8,-38 L6,-44.5 L10,-40 L11,-46.5 L13,-40 L16.5,-43.5 L15,-38 Z" fill={CROW} />
           <Circle cx={13} cy={-32} r={8} fill={CROW} />
@@ -130,6 +140,7 @@ function Crow({
               <Circle cx={31} cy={-31.2} r={1.1} fill="#FFFFFF" opacity={0.5} />
             </G>
           ) : null}
+          </M>
         </G>
       </G>
     </G>
@@ -186,6 +197,7 @@ function Pitcher({
   pebbles = 0,
   marks = [],
   brim = false,
+  ripple,
 }: {
   c: SceneCtx;
   x: number;
@@ -196,6 +208,8 @@ function Pitcher({
   pebbles?: number;
   marks?: number[];
   brim?: boolean;
+  /** Optional motion of the water surface (and the brim water). */
+  ripple?: MotionFn;
 }) {
   const right = PROFILE.map(([py, w]) => [w, py] as [number, number]);
   const left = PROFILE.slice().reverse().map(([py, w]) => [-w, py] as [number, number]);
@@ -253,8 +267,10 @@ function Pitcher({
           {water > 0 ? (
             <G>
               <Path d={innerBand(INNER_BOTTOM, wy)} fill={WATER} opacity={0.35} />
-              <Ellipse cx={0} cy={wy} rx={innerAt(wy)} ry={1.6} fill={WATER} />
-              <Path d={`M-4,${wy - 3} Q0,${wy - 5} 4,${wy - 3}`} stroke="#FFFFFF" strokeWidth={0.9} fill="none" opacity={0.7} />
+              <M a={ripple} o={[0, wy]}>
+                <Ellipse cx={0} cy={wy} rx={innerAt(wy)} ry={1.6} fill={WATER} />
+                <Path d={`M-4,${wy - 3} Q0,${wy - 5} 4,${wy - 3}`} stroke="#FFFFFF" strokeWidth={0.9} fill="none" opacity={0.7} />
+              </M>
             </G>
           ) : null}
           <Path d={innerBand(INNER_BOTTOM, INNER_TOP)} stroke={CLAY_LIGHT} strokeWidth={1.4} fill="none" />
@@ -262,7 +278,11 @@ function Pitcher({
       ) : null}
       <Ellipse cx={0} cy={-88} rx={10.5} ry={2.8} fill={CLAY_DEEP} />
       <Ellipse cx={0} cy={-88} rx={7.5} ry={1.9} fill={brim ? WATER : '#4A2418'} />
-      {brim ? <Path d="M-4,-88.4 L2,-88.4" stroke="#FFFFFF" strokeWidth={0.9} strokeLinecap="round" /> : null}
+      {brim ? (
+        <M a={ripple} o={[0, -88.4]}>
+          <Path d="M-4,-88.4 L2,-88.4" stroke="#FFFFFF" strokeWidth={0.9} strokeLinecap="round" />
+        </M>
+      ) : null}
     </G>
   );
 }
@@ -278,11 +298,13 @@ function Pebble({ x, y, r = 4, color }: { x: number; y: number; r?: number; colo
 }
 
 /** A tidy counting row of pebbles. */
-function PebbleRow({ x, y, n, gap = 14, r = 4.2 }: { x: number; y: number; n: number; gap?: number; r?: number }) {
+function PebbleRow({ x, y, n, gap = 14, r = 4.2, nod }: { x: number; y: number; n: number; gap?: number; r?: number; nod?: (i: number) => MotionFn }) {
   return (
     <G>
       {Array.from({ length: n }, (_, i) => (
-        <Pebble key={i} x={x + i * gap} y={y} r={r} color={PEBBLES[i % PEBBLES.length]} />
+        <M key={i} a={nod?.(i)} o={[x + i * gap, y]}>
+          <Pebble x={x + i * gap} y={y} r={r} color={PEBBLES[i % PEBBLES.length]} />
+        </M>
       ))}
     </G>
   );
@@ -373,11 +395,13 @@ function DryPuddle({ x, y, w = 40, color }: { x: number; y: number; w?: number; 
   );
 }
 
-function HeatHaze({ xs, y }: { xs: number[]; y: number }) {
+function HeatHaze({ xs, y, shimmer }: { xs: number[]; y: number; shimmer?: (i: number) => MotionFn }) {
   return (
     <G opacity={0.55}>
       {xs.map((hx, i) => (
-        <Path key={i} d={`M${hx},${y} q4,-5 0,-10 q-4,-5 0,-10 q4,-5 0,-10`} stroke="#FFFFFF" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        <M key={i} a={shimmer?.(i)} o={[hx, y]}>
+          <Path d={`M${hx},${y} q4,-5 0,-10 q-4,-5 0,-10 q4,-5 0,-10`} stroke="#FFFFFF" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+        </M>
       ))}
     </G>
   );
@@ -435,9 +459,15 @@ const pages = [
       <DryPuddle x={110} y={186} w={50} color={c.p.groundDeep} />
       <DryPuddle x={258} y={208} w={60} color={c.p.groundDeep} />
       <DryPuddle x={196} y={226} w={34} color={c.p.groundDeep} />
-      <HeatHaze xs={[60, 140, 230, 300]} y={150} />
-      <Ellipse cx={186} cy={194} rx={22} ry={3} fill={c.p.ink} opacity={0.12} />
-      <Crow x={176} y={118} s={1.3} pose="fly" />
+      {/* The heat haze shimmers up off the hot stones. */}
+      <HeatHaze xs={[60, 140, 230, 300]} y={150} shimmer={(i) => both(bob(1.5, 1, i * 0.25), flicker(0.5, 1, i * 0.25))} />
+      {/* The crow flies low, wings beating; his shadow follows on the stones. */}
+      <M a={track([0, 0.5, 1], { x: [0, 16, 0], s: [1, 0.85, 1] })} o={[186, 194]}>
+        <Ellipse cx={186} cy={194} rx={22} ry={3} fill={c.p.ink} opacity={0.12} />
+      </M>
+      <M a={both(track([0, 0.5, 1], { x: [0, 16, 0] }), bob(4, 2))} o={[176, 118]}>
+        <Crow x={176} y={118} s={1.3} pose="fly" wing={sway(14, 3)} />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -448,8 +478,12 @@ const pages = [
       <Wall c={c} top={96} y={170} />
       <HerbPot x={60} y={92} s={1.1} seed={21} />
       <Flagstones c={c} y={170} seed={23} />
-      <Pitcher c={c} x={160} y={216} s={1.5} cutaway water={0.12} />
-      <Crow x={200} y={94} s={1} flip pose="peer" />
+      {/* The little water far below glints and ripples. */}
+      <Pitcher c={c} x={160} y={216} s={1.5} cutaway water={0.12} ripple={both(track([0, 0.4, 0.7, 1], { sx: [1, 1, 0.8, 1] }), flicker(0.6, 1))} />
+      {/* He leans down to peer into the neck, cocks his head, then straightens. */}
+      <M a={track([0, 0.15, 0.4, 0.75, 0.9, 1], { r: [0, 0, -10, -10, 0, 0] })} o={[200, 94]}>
+        <Crow x={200} y={94} s={1} flip pose="peer" head={track([0, 0.4, 0.5, 0.6, 0.7, 1], { r: [0, 0, 10, 0, 10, 0] })} />
+      </M>
       <Scattered seed={25} area={[230, 196, 90, 30]} n={5} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -464,13 +498,24 @@ const pages = [
       <Pitcher c={c} x={130} y={216} s={1.4} />
       <Path d="M86,214 l-8,2 M90,220 l-9,1 M84,208 l-6,-1" stroke={c.p.groundDeep} strokeWidth={1.4} strokeLinecap="round" />
       <Path d="M100,226 q4,-6 10,-4 q-4,2 -10,4 Z" fill={CROW} />
-      <Crow x={246} y={100} s={1.05} flip pose="think" />
-      {/* thought bubble */}
-      <Circle cx={218} cy={54} r={2.4} fill="#FFFFFF" opacity={0.9} />
-      <Circle cx={208} cy={44} r={3.6} fill="#FFFFFF" opacity={0.9} />
-      <Ellipse cx={188} cy={28} rx={16} ry={12} fill="#FFFFFF" opacity={0.92} />
-      <Path d="M184,24 Q184,18 189,18 Q194,18 194,23 Q194,27 189,28 L189,31" stroke={c.p.ink} strokeWidth={1.8} fill="none" strokeLinecap="round" />
-      <Circle cx={189} cy={35} r={1.1} fill={c.p.ink} />
+      {/* He sits and ponders, tilting his head one way, then the other. */}
+      <M a={breathe(0.03, 2)} o={[246, 100]}>
+        <Crow x={246} y={100} s={1.05} flip pose="think" head={track([0, 0.15, 0.35, 0.55, 0.75, 1], { r: [0, 0, 8, 8, -6, 0] })} />
+      </M>
+      {/* thought bubble: the little puffs rise in turn, the big one floats */}
+      <M a={bob(1.5, 1)} o={[218, 54]}>
+        <Circle cx={218} cy={54} r={2.4} fill="#FFFFFF" opacity={0.9} />
+      </M>
+      <M a={bob(1.5, 1, 0.15)} o={[208, 44]}>
+        <Circle cx={208} cy={44} r={3.6} fill="#FFFFFF" opacity={0.9} />
+      </M>
+      <M a={both(bob(2, 1, 0.3), track([0, 0.4, 0.55, 0.7, 1], { s: [1, 1, 1.06, 1, 1] }))} o={[188, 28]}>
+        <Ellipse cx={188} cy={28} rx={16} ry={12} fill="#FFFFFF" opacity={0.92} />
+        <M a={track([0, 0.4, 0.5, 0.6, 0.7, 1], { r: [0, 0, 10, -8, 0, 0] })} o={[189, 35]}>
+          <Path d="M184,24 Q184,18 189,18 Q194,18 194,23 Q194,27 189,28 L189,31" stroke={c.p.ink} strokeWidth={1.8} fill="none" strokeLinecap="round" />
+          <Circle cx={189} cy={35} r={1.1} fill={c.p.ink} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -482,13 +527,24 @@ const pages = [
       <HerbPot x={84} y={46} s={1} seed={41} />
       <Flagstones c={c} y={140} seed={43} />
       <Pitcher c={c} x={252} y={214} s={1.4} />
-      <Splash x={252} y={88} />
-      <Path d="M276,74 l6,-4 M280,82 l7,-1" stroke={c.p.accent} strokeWidth={1.4} strokeLinecap="round" />
+      {/* Plink! the splash leaps up from the pitcher's neck and settles. */}
+      <M a={track([0, 0.55, 0.7, 0.85, 1], { y: [0, 0, -5, 0, 0], s: [1, 0.9, 1.15, 1, 1] })} o={[252, 88]}>
+        <Splash x={252} y={88} />
+      </M>
+      <M a={track([0, 0.6, 0.72, 0.9, 1], { o: [1, 0.3, 1, 1, 1], x: [0, 0, 2, 0, 0] })}>
+        <Path d="M276,74 l6,-4 M280,82 l7,-1" stroke={c.p.accent} strokeWidth={1.4} strokeLinecap="round" />
+      </M>
+      {/* the dotted throw path lights up dot by dot toward the pitcher */}
       {[0, 1, 2, 3, 4].map((i) => (
-        <Circle key={i} cx={176 + i * 14} cy={150 - Math.sin(((i + 1) / 6) * Math.PI) * 40 - i * 8} r={1.3} fill={c.p.ink} opacity={0.3} />
+        <M key={i} a={track([0, 0.2 + i * 0.07, 0.27 + i * 0.07, 0.45 + i * 0.07, 1], { o: [1, 1, 0.3, 1, 1] })}>
+          <Circle cx={176 + i * 14} cy={150 - Math.sin(((i + 1) / 6) * Math.PI) * 40 - i * 8} r={1.3} fill={c.p.ink} opacity={0.3} />
+        </M>
       ))}
       <Scattered seed={45} area={[40, 186, 160, 40]} n={10} />
-      <Crow x={130} y={204} s={1.35} pebble />
+      {/* He bends down, then hops up proudly with the pebble in his beak. */}
+      <M a={both(track([0, 0.1, 0.25, 0.4, 1], { r: [0, 0, 14, 0, 0] }), hops(6, [[0.45, 0.65]]))} o={[130, 204]}>
+        <Crow x={130} y={204} s={1.35} pebble head={track([0, 0.7, 0.8, 0.9, 1], { r: [0, 0, -6, 0, 0] })} />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -498,10 +554,17 @@ const pages = [
       <Backdrop c={c} sunX={56} sunY={34} />
       <Wall c={c} top={100} y={168} />
       <Flagstones c={c} y={168} seed={53} />
-      <Pitcher c={c} x={140} y={214} s={1.6} cutaway water={0.62} pebbles={28} marks={[0.12, 0.28, 0.45]} />
-      <Path d="M186,140 l5,-6 l5,6 M186,152 l5,-6 l5,6" stroke={WATER_DEEP} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <Crow x={262} y={96} s={1} flip pose="fly" pebble />
-      <PebbleRow x={210} y={222} n={8} gap={14} />
+      <Pitcher c={c} x={140} y={214} s={1.6} cutaway water={0.62} pebbles={28} marks={[0.12, 0.28, 0.45]} ripple={bob(0.6, 2)} />
+      {/* The "rising" arrows nudge upward. */}
+      <M a={both(track([0, 0.5, 0.51, 1], { y: [0, -5, -5, 0] }), flicker(0.45, 1))} o={[191, 146]}>
+        <Path d="M186,140 l5,-6 l5,6 M186,152 l5,-6 l5,6" stroke={WATER_DEEP} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </M>
+      {/* He flaps in toward the pitcher with another pebble, then circles back. */}
+      <M a={both(track([0, 0.5, 1], { x: [0, -18, 0], y: [0, 6, 0] }), bob(2, 3))} o={[262, 96]}>
+        <Crow x={262} y={96} s={1} flip pose="fly" pebble wing={sway(14, 3)} />
+      </M>
+      {/* The counting row: each pebble gives a little hop in turn — one, two, three… */}
+      <PebbleRow x={210} y={222} n={8} gap={14} nod={(i) => hops(3, [[0.05 + i * 0.1, 0.13 + i * 0.1]], 0.05)} />
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -513,12 +576,25 @@ const pages = [
       <HerbPot x={70} y={114} s={1.2} seed={61} />
       <HerbPot x={300} y={114} s={1} seed={63} />
       <Flagstones c={c} y={178} seed={65} />
-      <Pitcher c={c} x={170} y={214} s={1.2} brim />
-      <Crow x={214} y={116} s={1.1} flip pose="drink" happy />
-      <Sparkle x={150} y={96} r={4} />
-      <Sparkle x={160} y={84} r={2.6} />
-      <Sparkle x={186} y={98} r={3} color={c.p.glow} />
-      <Path d="M236,74 q4,-4 8,0 M242,64 q5,-5 10,0" stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      <Pitcher c={c} x={170} y={214} s={1.2} brim ripple={drift(1.5, 0, 2)} />
+      {/* He dips his beak for sip after happy sip, feathers fluffed. */}
+      <M a={both(track([0, 0.1, 0.25, 0.4, 0.55, 0.7, 1], { r: [0, 0, -6, 0, -6, 0, 0] }), breathe(0.04, 1))} o={[214, 116]}>
+        <Crow x={214} y={116} s={1.1} flip pose="drink" happy />
+      </M>
+      {/* The rim sparkles twinkle in turn. */}
+      <M a={both(flicker(0.3, 1), track([0, 0.5, 1], { s: [1, 0.8, 1] }))} o={[150, 96]}>
+        <Sparkle x={150} y={96} r={4} />
+      </M>
+      <M a={flicker(0.3, 1, 0.33)} o={[160, 84]}>
+        <Sparkle x={160} y={84} r={2.6} />
+      </M>
+      <M a={flicker(0.3, 1, 0.66)} o={[186, 98]}>
+        <Sparkle x={186} y={98} r={3} color={c.p.glow} />
+      </M>
+      {/* little happy marks float up from him */}
+      <M a={both(bob(3, 1), flicker(0.5, 1, 0.5))} o={[244, 70]}>
+        <Path d="M236,74 q4,-4 8,0 M242,64 q5,-5 10,0" stroke={c.p.accent} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      </M>
       <PebbleRow x={110} y={226} n={6} gap={13} r={3.6} />
       <Finish c={c} vignette={0.18} />
     </G>

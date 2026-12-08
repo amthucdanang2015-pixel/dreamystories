@@ -12,8 +12,8 @@ import { ChevronRight, CreditCard, ExternalLink, RefreshCw } from 'lucide-react-
 import { useTranslation } from 'react-i18next';
 import { PremiumColors, Spacing, TouchTarget, Typography } from '../../constants/theme';
 import { createThemedStyles, useTheme } from '../../theme';
-import { FREE_STORY_IDS } from '../../constants/entitlements';
-import { ALL_STORIES } from '../../data/stories';
+import { BUNDLED_STORIES } from '../../data/stories';
+import { FREE_SHELF_SIZE } from '../../hooks/useFreeStories';
 import { iapService } from '../../services/iapService';
 import { useSubscriptionStore } from '../../store/subscriptionStore';
 import { paywallHref } from '../../hooks/usePremiumGate';
@@ -90,8 +90,8 @@ export function SubscriptionSettingsSection() {
           accessibilityRole="button"
           accessibilityLabel={t('premiumSettings.seePlans')}
           accessibilityHint={t('premiumSettings.unlockDescription', {
-            free: FREE_STORY_IDS.length,
-            count: ALL_STORIES.length,
+            free: FREE_SHELF_SIZE,
+            count: BUNDLED_STORIES.length + FREE_SHELF_SIZE,
           })}
           style={({ pressed }) => [styles.moonlit, pressed && styles.moonlitPressed]}
         >
@@ -100,8 +100,8 @@ export function SubscriptionSettingsSection() {
             <Text style={styles.moonlitTitle}>{t('premiumSettings.unlock')}</Text>
             <Text style={styles.moonlitBody}>
               {t('premiumSettings.unlockDescription', {
-                free: FREE_STORY_IDS.length,
-                count: ALL_STORIES.length,
+                free: FREE_SHELF_SIZE,
+                count: BUNDLED_STORIES.length + FREE_SHELF_SIZE,
               })}
             </Text>
           </View>

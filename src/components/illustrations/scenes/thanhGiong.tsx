@@ -23,6 +23,19 @@ import {
   StoryScenes,
   rng,
 } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, flicker, hops, sway, track } from '../motion';
+
+/** Steady turn of `deg` per loop (seamless for symmetric shapes like the 8-point star). */
+const spin = (deg: number): MotionFn => (t: number) => {
+  'worklet';
+  return { r: deg * t };
+};
+
+/** A flame's soft flutter: stretch and lean from its base. */
+const flame: MotionFn = (t: number) => {
+  'worklet';
+  return { sy: 1 + 0.12 * Math.sin(Math.PI * 2 * 4 * t) * Math.sin(Math.PI * 2 * t), r: 4 * Math.sin(Math.PI * 2 * 3 * t) };
+};
 
 // ─── Characters & constants ───────────────────────────────────
 
@@ -149,6 +162,8 @@ function IronHorse({
   flip = false,
   gallop = false,
   breath = true,
+  head,
+  puff,
 }: {
   x: number;
   y: number;
@@ -156,6 +171,8 @@ function IronHorse({
   flip?: boolean;
   gallop?: boolean;
   breath?: boolean;
+  head?: MotionFn;
+  puff?: MotionFn;
 }) {
   const legs = gallop
     ? ['M16,-28 Q26,-22 34,-14', 'M22,-28 Q30,-16 28,-4', 'M-16,-28 Q-26,-18 -36,-12', 'M-22,-28 Q-30,-22 -40,-24']
@@ -177,6 +194,8 @@ function IronHorse({
           <Circle cx={11} cy={ry} r={1} fill={IRON_LIGHT} />
         </G>
       ))}
+      {/* neck, head & breath nod together from the withers */}
+      <M a={head} o={[22, -40]}>
       <Path d="M16,-46 Q22,-64 30,-72 L42,-66 Q32,-54 28,-30 Z" fill={IRON} />
       {[0, 1, 2, 3, 4].map((i) => {
         const mx = 30 - i * 3.6;
@@ -188,7 +207,7 @@ function IronHorse({
       <Circle cx={41} cy={-68} r={1.9} fill="#F2C46B" />
       <Path d="M47,-60 q2,1.5 4,0" stroke={IRON_DARK} strokeWidth={0.9} fill="none" strokeLinecap="round" />
       {breath ? (
-        <G>
+        <M a={puff} o={[56, -59]}>
           <Circle cx={60} cy={-59} r={13} fill="#F2C46B" opacity={0.18} />
           <Circle cx={66} cy={-59} r={8} fill="#F2C46B" opacity={0.3} />
           <Circle cx={72} cy={-59} r={4.5} fill="#F7DC94" opacity={0.6} />
@@ -196,8 +215,9 @@ function IronHorse({
           {[[64, -68], [74, -52], [80, -62], [70, -48]].map(([sx, sy], i) => (
             <Circle key={i} cx={sx} cy={sy} r={1.1} fill="#F7DC94" />
           ))}
-        </G>
+        </M>
       ) : null}
+      </M>
     </G>
   );
 }
@@ -212,6 +232,8 @@ function Rider({
   armor = true,
   roots = false,
   breath = true,
+  swing,
+  head,
 }: {
   x: number;
   y: number;
@@ -221,12 +243,14 @@ function Rider({
   armor?: boolean;
   roots?: boolean;
   breath?: boolean;
+  swing?: MotionFn;
+  head?: MotionFn;
 }) {
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
-      <IronHorse x={0} y={0} gallop={gallop} breath={breath} />
+      <IronHorse x={0} y={0} gallop={gallop} breath={breath} head={head} />
       {stalk ? (
-        <G>
+        <M a={swing} o={[10, -30]}>
           <Path d="M10,-30 L24,-128" stroke={BAMBOO_GOLD} strokeWidth={3.4} strokeLinecap="round" />
           {[0.25, 0.45, 0.65, 0.85].map((t, i) => (
             <Rect key={i} x={10 + 14 * t - 2.6} y={-30 - 98 * t} width={5.2} height={1.4} fill="#A8862E" />
@@ -237,7 +261,7 @@ function Rider({
           {roots ? (
             <Path d="M10,-30 q-4,6 -2,12 M10,-30 q2,7 6,10 M10,-30 q-7,3 -9,8" stroke="#8A5A3A" strokeWidth={1.2} fill="none" strokeLinecap="round" />
           ) : null}
-        </G>
+        </M>
       ) : null}
       <Giong x={-2} y={-40} s={1} sitting armor={armor} pose={stalk ? 'up' : 'wave'} />
     </G>
@@ -324,13 +348,15 @@ function BronzeDrum({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 /** Festival flag on a bamboo pole with the sun-star emblem. */
-function Flag({ x, y, h = 70, color, flip = false }: { x: number; y: number; h?: number; color: string; flip?: boolean }) {
+function Flag({ x, y, h = 70, color, flip = false, wave }: { x: number; y: number; h?: number; color: string; flip?: boolean; wave?: MotionFn }) {
   const d = flip ? -1 : 1;
   return (
     <G>
       <Path d={`M${x},${y} L${x},${y - h}`} stroke={BAMBOO_GOLD} strokeWidth={2.2} strokeLinecap="round" />
+      <M a={wave} o={[x, y - h + 14]}>
       <Path d={`M${x},${y - h + 2} Q${x + d * 16},${y - h + 6} ${x + d * 30},${y - h + 2} L${x + d * 26},${y - h + 14} L${x + d * 30},${y - h + 26} Q${x + d * 16},${y - h + 22} ${x},${y - h + 26} Z`} fill={color} />
       <DrumStar x={x + d * 13} y={y - h + 14} r={6.5} color="#F7DC94" points={8} />
+      </M>
     </G>
   );
 }
@@ -406,15 +432,28 @@ const pages = [
       <DrumStar x={272} y={70} r={12} color={c.p.glow} opacity={0.8} />
       <Glow c={c} name="lamp" cx={198} cy={176} r={110} color={c.p.glow} opacity={0.5} />
       <Mat x={180} y={204} w={96} />
-      <G transform="translate(194,198) rotate(-90)">
-        <Giong x={0} y={0} s={0.6} />
-      </G>
-      <Path d="M166,182 q2,-6 0,-12 M174,178 q2,-6 0,-12" stroke={c.p.glow} strokeWidth={1} fill="none" opacity={0.5} strokeLinecap="round" />
-      <Figure x={92} y={210} s={1.05} {...FATHER} sitting />
-      <Figure x={268} y={210} s={1.05} {...MOTHER} sitting flip pose="hold" />
+      {/* Little Gióng lies quietly, breathing softly as he gazes up. */}
+      <M a={track([0, 0.25, 0.5, 0.75, 1], { y: [0, -1, 0, -1, 0], x: [0, 0.6, 0, 0.6, 0] })} o={[194, 198]}>
+        <G transform="translate(194,198) rotate(-90)">
+          <Giong x={0} y={0} s={0.6} />
+        </G>
+      </M>
+      {/* His wordless wonder drifts upward. */}
+      <M a={track([0, 0.15, 0.8, 1], { y: [0, -2, -10, 0], o: [1, 1, 0, 1] })}>
+        <Path d="M166,182 q2,-6 0,-12 M174,178 q2,-6 0,-12" stroke={c.p.glow} strokeWidth={1} fill="none" opacity={0.5} strokeLinecap="round" />
+      </M>
+      {/* Father nods slowly; mother rocks gently, watching over him. */}
+      <M a={track([0, 0.3, 0.5, 0.7, 1], { r: [0, 0, 4, 0, 0] })} o={[92, 210]}>
+        <Figure x={92} y={210} s={1.05} {...FATHER} sitting />
+      </M>
+      <M a={sway(3, 1)} o={[268, 210]}>
+        <Figure x={268} y={210} s={1.05} {...MOTHER} sitting flip pose="hold" />
+      </M>
       {/* oil lamp */}
       <Path d="M206,190 L218,190 L214,196 L210,196 Z" fill="#B8863A" />
-      <Path d="M212,190 q-3,-6 0,-10 q3,4 0,10 Z" fill="#F7DC94" />
+      <M a={flame} o={[212, 190]}>
+        <Path d="M212,190 q-3,-6 0,-10 q3,4 0,10 Z" fill="#F7DC94" />
+      </M>
       <Finish c={c} vignette={0.42} />
     </G>
   ),
@@ -434,18 +473,31 @@ const pages = [
       <Path d="M100,248 Q150,200 170,166 L196,166 Q190,200 260,248 Z" fill="#C2603E" opacity={0.6} />
       <Hut x={290} y={190} s={1.5} wall={WALL} roof={THATCH} door={DOOR} />
       {/* messenger with drum */}
-      <Figure x={92} y={222} s={1.1} {...MESSENGER} pose="hold" />
-      <Ellipse cx={108} cy={196} rx={8} ry={6} fill="#B8863A" />
-      <Ellipse cx={108} cy={191} rx={8} ry={2.4} fill={BAMBOO_GOLD} />
+      {/* The messenger marches in step, beating his drum; the booms roll out. */}
+      <M a={hops(2, [[0.05, 0.2], [0.3, 0.45], [0.55, 0.7], [0.8, 0.95]], 0.03)} o={[92, 222]}>
+        <Figure x={92} y={222} s={1.1} {...MESSENGER} pose="hold" />
+        <M a={track([0, 0.2, 0.25, 0.3, 0.7, 0.75, 0.8, 1], { sy: [1, 1, 0.88, 1, 1, 0.88, 1, 1] })} o={[108, 202]}>
+          <Ellipse cx={108} cy={196} rx={8} ry={6} fill="#B8863A" />
+          <Ellipse cx={108} cy={191} rx={8} ry={2.4} fill={BAMBOO_GOLD} />
+        </M>
+      </M>
       {[0, 1].map((i) => (
-        <Path key={i} d={`M${122 + i * 7},${180 - i * 3} q5,8 0,16`} stroke={c.p.glow} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.75} />
+        <M key={i} a={track([0, 0.25 + i * 0.03, 0.45, 0.5, 0.75 + i * 0.03, 0.95, 1], { x: [0, 0, 6, 0, 0, 6, 0], o: [1, 1, 0, 1, 1, 0, 1] })}>
+          <Path d={`M${122 + i * 7},${180 - i * 3} q5,8 0,16`} stroke={c.p.glow} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.75} />
+        </M>
       ))}
-      {/* mother & Gióng at the door */}
-      <Figure x={258} y={222} s={1} {...MOTHER} pose="out" />
+      {/* Mother starts back in surprise as little Gióng sits up and speaks. */}
+      <M a={track([0, 0.35, 0.45, 0.75, 1], { r: [0, 0, -5, -5, 0], y: [0, 0, -3, 0, 0] })} o={[258, 222]}>
+        <Figure x={258} y={222} s={1} {...MOTHER} pose="out" />
+      </M>
       <Mat x={302} y={224} w={40} />
-      <Giong x={300} y={222} s={0.7} sitting pose="wave" flip />
+      <M a={both(sway(4, 2), bob(1, 2))} o={[300, 222]}>
+        <Giong x={300} y={222} s={0.7} sitting pose="wave" flip />
+      </M>
       {[0, 1, 2].map((i) => (
-        <Path key={i} d={`M${290 - i * 2},${188 + i * 6} l-7,${-3 + i * 3}`} stroke="#FBE7B0" strokeWidth={1.8} strokeLinecap="round" />
+        <M key={i} a={flicker(0.15, 2, i * 0.12)}>
+          <Path d={`M${290 - i * 2},${188 + i * 6} l-7,${-3 + i * 3}`} stroke="#FBE7B0" strokeWidth={1.8} strokeLinecap="round" />
+        </M>
       ))}
       <Grass c={c} y={210} seed={9} color={c.p.groundDeep} count={8} />
       <Finish c={c} vignette={0.3} />
@@ -457,14 +509,27 @@ const pages = [
     <G>
       <Interior c={c} wall="#8A5A3A" view="#C9A27A" />
       <Glow c={c} name="vision" cx={182} cy={92} r={90} color={c.p.glow} opacity={0.6} />
-      <DrumStar x={182} y={92} r={58} color={c.p.glow} ring={c.p.accent} opacity={0.35} />
+      <M a={sway(4, 1)} o={[182, 92]}>
+        <DrumStar x={182} y={92} r={58} color={c.p.glow} ring={c.p.accent} opacity={0.35} />
+      </M>
+      {/* The golden vision of the iron horse floats and breathes above him. */}
       <G opacity={0.75}>
-        <IronHorse x={174} y={118} s={0.72} />
+        <M a={both(bob(3, 1), flicker(0.7, 1))} o={[174, 118]}>
+          <IronHorse x={174} y={118} s={0.72} head={sway(4, 2)} puff={both(track([0, 0.5, 1], { s: [1, 1.12, 1] }), flicker(0.5, 2))} />
+        </M>
       </G>
       <Mat x={184} y={210} w={60} />
-      <Giong x={180} y={206} s={0.62} sitting pose="out" />
-      <Figure x={112} y={208} s={1.05} {...MESSENGER} sitting pose="hold" />
-      <Figure x={264} y={214} s={1.08} {...MOTHER} pose="up" flip />
+      {/* Tiny Gióng speaks up with confident little nods. */}
+      <M a={both(sway(3, 3), bob(0.8, 3))} o={[180, 206]}>
+        <Giong x={180} y={206} s={0.62} sitting pose="out" />
+      </M>
+      {/* The messenger bows low; mother lifts up in amazement. */}
+      <M a={track([0, 0.2, 0.4, 0.65, 0.85, 1], { r: [0, 0, 8, 8, 0, 0] })} o={[112, 208]}>
+        <Figure x={112} y={208} s={1.05} {...MESSENGER} sitting pose="hold" />
+      </M>
+      <M a={hops(4, [[0.3, 0.55]], 0.06)} o={[264, 214]}>
+        <Figure x={264} y={214} s={1.08} {...MOTHER} pose="up" flip />
+      </M>
       <Finish c={c} vignette={0.38} />
     </G>
   ),
@@ -481,19 +546,36 @@ const pages = [
       <Hut x={292} y={170} s={1.15} wall={WALL} roof={THATCH} door={DOOR} />
       <Rect x={0} y={166} width={c.W} height={80} fill={c.p.ground} />
       <Path d={`M0,190 Q180,180 ${c.W},192`} stroke="#C2603E" strokeWidth={14} fill="none" opacity={0.4} />
-      <Carrier x={76} y={222} s={0.95} top={VILLAGER_TOPS[0]} load="rice" />
-      <Carrier x={128} y={226} s={0.9} top={VILLAGER_TOPS[1]} load="greens" />
-      <Figure x={326} y={226} s={0.66} top={VILLAGER_TOPS[3]} bottom="#4A3020" hairStyle="bob" pose="hold" flip />
-      <Circle cx={316} cy={198} r={4} fill="#E8873A" />
-      <Circle cx={322} cy={196} r={3.6} fill="#F2B44A" />
+      {/* Villagers trudge up with laden shoulder poles, then step back. */}
+      <M a={track([0, 0.45, 0.6, 1], { x: [0, 10, 10, 0] })} o={[76, 222]}>
+        <M a={both(bob(1.2, 6), sway(1.5, 3))} o={[76, 222]}>
+          <Carrier x={76} y={222} s={0.95} top={VILLAGER_TOPS[0]} load="rice" />
+        </M>
+      </M>
+      <M a={track([0, 0.1, 0.55, 0.7, 1], { x: [0, 0, 9, 9, 0] })} o={[128, 226]}>
+        <M a={both(bob(1.2, 6, 0.25), sway(1.5, 3, 0.25))} o={[128, 226]}>
+          <Carrier x={128} y={226} s={0.9} top={VILLAGER_TOPS[1]} load="greens" />
+        </M>
+      </M>
+      {/* A girl holds out her fruit to him. */}
+      <M a={track([0, 0.3, 0.5, 0.75, 1], { x: [0, 0, -4, -4, 0], r: [0, 0, -4, -4, 0] })} o={[326, 226]}>
+        <Figure x={326} y={226} s={0.66} top={VILLAGER_TOPS[3]} bottom="#4A3020" hairStyle="bob" pose="hold" flip />
+        <Circle cx={316} cy={198} r={4} fill="#E8873A" />
+        <Circle cx={322} cy={196} r={3.6} fill="#F2B44A" />
+      </M>
       {/* Gióng, growing */}
       <Glow c={c} name="giong" cx={214} cy={170} r={60} color={c.p.glow} opacity={0.35} />
-      <Giong x={210} y={224} s={1.4} sitting pose="hold" />
-      <Path d="M206,196 Q222,214 238,196 Z" fill="#B8863A" />
-      <Ellipse cx={222} cy={196} rx={16} ry={4} fill="#F4EEDC" />
+      {/* He eats happily from his huge bowl, swelling a little bigger with each mouthful. */}
+      <M a={both(breathe(0.04, 1), track([0, 0.2, 0.3, 0.45, 0.55, 0.7, 0.8, 1], { r: [0, 0, 3, 0, 3, 0, 3, 0] }))} o={[210, 224]}>
+        <Giong x={210} y={224} s={1.4} sitting pose="hold" />
+        <Path d="M206,196 Q222,214 238,196 Z" fill="#B8863A" />
+        <Ellipse cx={222} cy={196} rx={16} ry={4} fill="#F4EEDC" />
+      </M>
       <Path d="M176,226 Q186,206 200,226 Z" fill="#7E5E36" />
       <Ellipse cx={188} cy={212} rx={9} ry={3} fill="#F4EEDC" />
-      <Path d="M220,182 q2,-6 0,-10 M228,184 q2,-6 0,-10" stroke="#F4EEDC" strokeWidth={1.2} fill="none" opacity={0.6} strokeLinecap="round" />
+      <M a={track([0, 0.2, 0.85, 1], { y: [0, -1, -8, 0], o: [1, 1, 0, 1] })}>
+        <Path d="M220,182 q2,-6 0,-10 M228,184 q2,-6 0,-10" stroke="#F4EEDC" strokeWidth={1.2} fill="none" opacity={0.6} strokeLinecap="round" />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -511,10 +593,19 @@ const pages = [
       <Palm x={90} y={216} s={1.65} trunk="#6E4A30" leaf="#7E8A3A" />
       <Rect x={0} y={212} width={c.W} height={34} fill={c.p.ground} />
       <Glow c={c} name="breath" cx={312} cy={142} r={46} color={c.p.glow} opacity={0.6} />
-      <IronHorse x={232} y={222} s={1.35} />
-      <Giong x={158} y={220} s={2.4} pose="up" armor />
+      {/* The iron horse tosses its head and breathes warm gold. */}
+      <M a={breathe(0.015, 1)} o={[232, 222]}>
+        <IronHorse x={232} y={222} s={1.35} head={track([0, 0.3, 0.45, 0.6, 1], { r: [0, 0, -6, 0, 0] })} puff={track([0, 0.4, 0.6, 1], { s: [0.9, 0.9, 1.15, 0.9], o: [0.7, 0.7, 1, 0.7] })} />
+      </M>
+      {/* Gióng stretches up tall as a tree, then settles. */}
+      <M a={track([0, 0.15, 0.45, 0.65, 0.9, 1], { sy: [1, 1, 1.05, 1.05, 1, 1], r: [0, 0, -2, 2, 0, 0] })} o={[158, 220]}>
+        <Giong x={158} y={220} s={2.4} pose="up" armor />
+      </M>
+      {/* Tiny villagers jump and cheer. */}
       {[[40, 'up'], [60, 'wave'], [292, 'up'], [314, 'wave']].map(([fx, pose], i) => (
-        <Figure key={i} x={fx as number} y={232} s={0.52} top={VILLAGER_TOPS[i]} bottom="#4A3020" hairStyle={i % 2 ? 'bun' : 'topknot'} pose={pose as Pose} flip={i > 1} />
+        <M key={i} a={hops(4, [[0.05 + i * 0.1, 0.25 + i * 0.1], [0.55 + i * 0.1, 0.75 + i * 0.05]])} o={[fx as number, 232]}>
+          <Figure x={fx as number} y={232} s={0.52} top={VILLAGER_TOPS[i]} bottom="#4A3020" hairStyle={i % 2 ? 'bun' : 'topknot'} pose={pose as Pose} flip={i > 1} />
+        </M>
       ))}
       <Finish c={c} vignette={0.34} />
     </G>
@@ -530,19 +621,32 @@ const pages = [
       <Cloud x={230} y={46} s={1.4} color="#3A3E52" />
       <Cloud x={330} y={70} s={1} color="#3A3E52" />
       <Ridge c={c} y={152} amp={16} seed={21} color="#8A3E2A" />
-      {[[286, 152], [302, 147], [318, 151], [334, 146]].map(([fx, fy], i) => (
-        <Figure key={i} x={fx} y={fy} s={0.24} top="#3A2A24" bottom="#2A1C17" pose="out" />
-      ))}
+      {/* Far off, the tiny figures scamper away over the hills. */}
+      <M a={track([0, 0.75, 0.88, 0.89, 1], { x: [0, 14, 16, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        {[[286, 152], [302, 147], [318, 151], [334, 146]].map(([fx, fy], i) => (
+          <M key={i} a={bob(1, 6, i * 0.25)}>
+            <Figure x={fx} y={fy} s={0.24} top="#3A2A24" bottom="#2A1C17" pose="out" />
+          </M>
+        ))}
+      </M>
       <Ridge c={c} y={186} amp={12} seed={25} color={c.p.ground} />
       <Bamboo x={36} y={200} h={92} color={BAMBOO_GOLD} leaf={BAMBOO_LEAF} stalks={4} seed={31} />
       <Rect x={0} y={198} width={c.W} height={48} fill={c.p.groundDeep} />
       <Ellipse cx={56} cy={202} rx={8} ry={2.4} fill={c.p.ink} opacity={0.5} />
+      {/* Speed streaks and dust stream back behind the gallop. */}
       {[[94, 150], [80, 166], [100, 180]].map(([lx, ly], i) => (
-        <Path key={i} d={`M${lx},${ly} l-36,0`} stroke={c.p.glow} strokeWidth={2} strokeLinecap="round" opacity={0.5} />
+        <M key={i} a={both(drift(-10, 0, 2), flicker(0.3, 2, i * 0.2))}>
+          <Path d={`M${lx},${ly} l-36,0`} stroke={c.p.glow} strokeWidth={2} strokeLinecap="round" opacity={0.5} />
+        </M>
       ))}
-      <Dust x={110} y={204} seed={4} color="#C9774A" />
+      <M a={both(drift(-8, -3, 2), flicker(0.5, 2))} o={[110, 204]}>
+        <Dust x={110} y={204} seed={4} color="#C9774A" />
+      </M>
       <Glow c={c} name="ride" cx={200} cy={150} r={80} color={c.p.glow} opacity={0.3} />
-      <Rider x={170} y={206} s={1.25} gallop stalk roots breath={false} />
+      {/* Gióng gallops on, rocking in stride, the bamboo stalk swinging. */}
+      <M a={both(hops(4, [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]], 0), sway(3, 4))} o={[170, 206]}>
+        <Rider x={170} y={206} s={1.25} gallop stalk roots breath={false} swing={sway(5, 2)} head={sway(4, 4, 0.25)} />
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -570,12 +674,21 @@ const pages = [
       <Path d="M112,92 L112,86" stroke={IRON_LIGHT} strokeWidth={1.6} />
       {/* sparkle trail */}
       {[[124, 96], [146, 88], [168, 84], [188, 86]].map(([sx, sy], i) => (
-        <Circle key={i} cx={sx} cy={sy} r={1.6 + i * 0.3} fill="#FBE7B0" opacity={0.8} />
+        <M key={i} a={flicker(0.2, 1, 0.75 - i * 0.12)}>
+          <Circle cx={sx} cy={sy} r={1.6 + i * 0.3} fill="#FBE7B0" opacity={0.8} />
+        </M>
       ))}
-      <G transform="rotate(-12 236 108)">
-        <Rider x={232} y={110} s={0.85} gallop armor={false} />
-      </G>
-      <Cloud x={238} y={120} s={1} color="#FBE7B0" opacity={0.9} />
+      {/* He and the horse rise gently up into the golden clouds, then fade into the light. */}
+      <M a={track([0, 0.1, 0.75, 0.88, 0.89, 1], { x: [0, 0, 10, 12, 0, 0], y: [0, 0, -18, -20, 0, 0], o: [1, 1, 1, 0, 0, 1] })} o={[236, 108]}>
+        <M a={bob(1.5, 3)}>
+          <G transform="rotate(-12 236 108)">
+            <Rider x={232} y={110} s={0.85} gallop armor={false} head={sway(4, 3)} />
+          </G>
+        </M>
+      </M>
+      <M a={drift(5, 0, 1)}>
+        <Cloud x={238} y={120} s={1} color="#FBE7B0" opacity={0.9} />
+      </M>
       <Finish c={c} vignette={0.3} />
     </G>
   ),
@@ -591,29 +704,56 @@ const pages = [
       <Hut x={96} y={162} s={0.8} wall={WALL} roof={THATCH} door={DOOR} />
       <Hut x={270} y={160} s={0.75} wall={WALL} roof={THATCH} door={DOOR} />
       <Path d="M70,82 Q180,104 290,82" stroke="#6E4A30" strokeWidth={0.8} fill="none" />
+      {/* Bunting pennants flutter on the string. */}
       {Array.from({ length: 11 }, (_, i) => {
         const t = i / 10;
         const bx = 70 + 220 * t;
         const by = 82 + 22 * 4 * t * (1 - t);
-        return <Path key={i} d={`M${bx - 4},${by} L${bx + 4},${by} L${bx},${by + 8} Z`} fill={i % 2 ? '#C8302A' : BAMBOO_GOLD} />;
+        return (
+          <M key={i} a={sway(8, 2, i * 0.09)} o={[bx, by]}>
+            <Path d={`M${bx - 4},${by} L${bx + 4},${by} L${bx},${by + 8} Z`} fill={i % 2 ? '#C8302A' : BAMBOO_GOLD} />
+          </M>
+        );
       })}
-      <Flag x={70} y={170} h={96} color="#C8302A" />
-      <Flag x={290} y={170} h={96} color="#C8302A" flip />
+      <Flag x={70} y={170} h={96} color="#C8302A" wave={track([0, 0.25, 0.5, 0.75, 1], { sx: [1, 0.9, 1, 0.92, 1], y: [0, 1, 0, 1, 0] })} />
+      <Flag x={290} y={170} h={96} color="#C8302A" flip wave={track([0, 0.25, 0.5, 0.75, 1], { sx: [1, 0.92, 1, 0.9, 1], y: [0, 1, 0, 1, 0] })} />
       <Rect x={0} y={166} width={c.W} height={80} fill={c.p.ground} />
       {/* round ponds */}
       <Ellipse cx={62} cy={216} rx={30} ry={8} fill="#6E8A8A" />
-      <Ellipse cx={58} cy={214} rx={18} ry={3} fill="#A8C4C0" opacity={0.6} />
+      <M a={drift(5, 0, 1)}>
+        <Ellipse cx={58} cy={214} rx={18} ry={3} fill="#A8C4C0" opacity={0.6} />
+      </M>
       <Ellipse cx={306} cy={222} rx={26} ry={7} fill="#6E8A8A" />
-      <Ellipse cx={302} cy={220} rx={14} ry={2.4} fill="#A8C4C0" opacity={0.6} />
-      <BronzeDrum x={180} y={200} s={1.25} />
-      <Figure x={140} y={208} s={0.8} top={VILLAGER_TOPS[4]} bottom="#4A3020" hat="khan" hatColor="#C8302A" pose="up" />
-      <Path d="M150,160 L160,176" stroke="#6E4A30" strokeWidth={2} strokeLinecap="round" />
-      {/* children playing */}
-      <Figure x={114} y={232} s={0.6} top="#C8302A" bottom="#4A3020" hairStyle="topknot" pose="up" />
-      <Figure x={236} y={230} s={0.6} top={VILLAGER_TOPS[3]} bottom="#4A3020" hairStyle="braid" pose="wave" flip />
-      <Figure x={258} y={234} s={0.56} top={VILLAGER_TOPS[1]} bottom="#4A3020" hairStyle="bob" pose="out" flip />
-      <Path d="M244,180 L246,198" stroke="#6E4A30" strokeWidth={1} />
-      <DrumStar x={244} y={178} r={6} color={BAMBOO_GOLD} points={8} />
+      <M a={drift(-4, 0, 1)}>
+        <Ellipse cx={302} cy={220} rx={14} ry={2.4} fill="#A8C4C0" opacity={0.6} />
+      </M>
+      {/* The great drum shivers with each beat. */}
+      <M a={track([0, 0.22, 0.27, 0.35, 0.72, 0.77, 0.85, 1], { sy: [1, 1, 0.97, 1, 1, 0.97, 1, 1] })} o={[180, 202]}>
+        <BronzeDrum x={180} y={200} s={1.25} />
+      </M>
+      {/* The drummer lifts and brings down his stick: boom, boom. */}
+      <M a={track([0, 0.22, 0.27, 0.35, 0.72, 0.77, 0.85, 1], { y: [0, 0, 1.5, 0, 0, 1.5, 0, 0] })} o={[140, 208]}>
+        <Figure x={140} y={208} s={0.8} top={VILLAGER_TOPS[4]} bottom="#4A3020" hat="khan" hatColor="#C8302A" pose="up" />
+        <M a={track([0, 0.12, 0.25, 0.5, 0.62, 0.75, 1], { r: [0, -14, 6, 0, -14, 6, 0] })} o={[150, 160]}>
+          <Path d="M150,160 L160,176" stroke="#6E4A30" strokeWidth={2} strokeLinecap="round" />
+        </M>
+      </M>
+      {/* children playing: a jump, a wave, a skip, and a spinning sun-star toy */}
+      <M a={hops(6, [[0.1, 0.35], [0.6, 0.85]])} o={[114, 232]}>
+        <Figure x={114} y={232} s={0.6} top="#C8302A" bottom="#4A3020" hairStyle="topknot" pose="up" />
+      </M>
+      <M a={both(sway(4, 2), bob(1, 2))} o={[236, 230]}>
+        <Figure x={236} y={230} s={0.6} top={VILLAGER_TOPS[3]} bottom="#4A3020" hairStyle="braid" pose="wave" flip />
+      </M>
+      <M a={both(track([0, 0.5, 1], { x: [0, 8, 0] }), hops(3, [[0.05, 0.2], [0.25, 0.4], [0.55, 0.7], [0.75, 0.9]], 0.04))} o={[258, 234]}>
+        <Figure x={258} y={234} s={0.56} top={VILLAGER_TOPS[1]} bottom="#4A3020" hairStyle="bob" pose="out" flip />
+      </M>
+      <M a={both(sway(4, 2), bob(1, 2))} o={[236, 230]}>
+        <Path d="M244,180 L246,198" stroke="#6E4A30" strokeWidth={1} />
+        <M a={spin(90)} o={[244, 178]}>
+          <DrumStar x={244} y={178} r={6} color={BAMBOO_GOLD} points={8} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),

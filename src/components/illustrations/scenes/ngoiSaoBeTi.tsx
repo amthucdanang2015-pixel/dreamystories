@@ -7,6 +7,15 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { Bird, Finish, Glow, Mist, MoonDisc, Paddies, Ridge, SceneCtx, Sky, Stars, StiltHouse, StoryScenes } from '../kit';
+import { M, MotionFn, both, bob, drift, flicker, sway, track } from '../motion';
+
+/** Wings beating: a vertical squash n times per loop (rest at t = 0). */
+function flap(amount = 0.5, n = 6): MotionFn {
+  return (t: number) => {
+    'worklet';
+    return { sy: 1 - amount * (0.5 - 0.5 * Math.cos(Math.PI * 2 * n * t)) };
+  };
+}
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -42,7 +51,28 @@ const BULBUL = '#C9AE92';
 type StarMood = 'curious' | 'wistful' | 'effort' | 'glad' | 'calm';
 
 /** Tí, the littlest star. (x, y) = centre; s = 1 is ~18 units across. */
-function Ti({ x, y, s = 1, mood = 'curious', halo = 1 }: { x: number; y: number; s?: number; mood?: StarMood; halo?: number }) {
+function Ti({
+  x,
+  y,
+  s = 1,
+  mood = 'curious',
+  halo = 1,
+  glow,
+  face,
+  rays,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  mood?: StarMood;
+  halo?: number;
+  /** Optional motion for the soft halo rings. */
+  glow?: MotionFn;
+  /** Optional motion for the eyes & mouth (looking around). */
+  face?: MotionFn;
+  /** Optional motion for the effort rays. */
+  rays?: MotionFn;
+}) {
   const pts = Array.from({ length: 10 }, (_, i) => {
     const a = -Math.PI / 2 + (i * Math.PI) / 5;
     const r = i % 2 ? 4.2 : 9.5;
@@ -69,15 +99,21 @@ function Ti({ x, y, s = 1, mood = 'curious', halo = 1 }: { x: number; y: number;
     );
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
-      <Circle cx={0} cy={0} r={22 * halo} fill={HALO} opacity={0.08} />
-      <Circle cx={0} cy={0} r={14 * halo} fill={HALO} opacity={0.16} />
-      <Circle cx={0} cy={0} r={10} fill={STAR} opacity={0.18} />
+      <M a={glow}>
+        <Circle cx={0} cy={0} r={22 * halo} fill={HALO} opacity={0.08} />
+        <Circle cx={0} cy={0} r={14 * halo} fill={HALO} opacity={0.16} />
+        <Circle cx={0} cy={0} r={10} fill={STAR} opacity={0.18} />
+      </M>
       {mood === 'effort' ? (
-        <Path d="M0,-17 L0,-13 M12,-12 L9,-9 M-12,-12 L-9,-9 M15,2 L11,2 M-15,2 L-11,2" stroke={STAR} strokeWidth={1} strokeLinecap="round" opacity={0.8} />
+        <M a={rays}>
+          <Path d="M0,-17 L0,-13 M12,-12 L9,-9 M-12,-12 L-9,-9 M15,2 L11,2 M-15,2 L-11,2" stroke={STAR} strokeWidth={1} strokeLinecap="round" opacity={0.8} />
+        </M>
       ) : null}
       <Path d={`M${pts} Z`} fill={STAR} />
-      {eyes}
-      {mouth}
+      <M a={face}>
+        {eyes}
+        {mouth}
+      </M>
       <Circle cx={-3.6} cy={1} r={1} fill="#E7A9C4" opacity={0.6} />
       <Circle cx={3.6} cy={1} r={1} fill="#E7A9C4" opacity={0.6} />
     </G>
@@ -85,7 +121,7 @@ function Ti({ x, y, s = 1, mood = 'curious', halo = 1 }: { x: number; y: number;
 }
 
 /** Lan sitting up or lying in bed under a striped blanket. (x, y) = bed foot, left. */
-function LanInBed({ x, y, s = 1, pose = 'sit', smile = false }: { x: number; y: number; s?: number; pose?: 'sit' | 'sleep'; smile?: boolean }) {
+function LanInBed({ x, y, s = 1, pose = 'sit', smile = false, body }: { x: number; y: number; s?: number; pose?: 'sit' | 'sleep'; smile?: boolean; body?: MotionFn }) {
   const sit = pose === 'sit';
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
@@ -96,7 +132,7 @@ function LanInBed({ x, y, s = 1, pose = 'sit', smile = false }: { x: number; y: 
       <Rect x={86} y={-34} width={8} height={22} rx={2} fill={BED} />
       <Ellipse cx={76} cy={sit ? -22 : -20} rx={14} ry={6} fill={PILLOW} />
       {sit ? (
-        <G>
+        <M a={body} o={[66, -18]}>
           {/* body sitting up against the pillow */}
           <Path d="M58,-18 L58,-42 Q66,-50 74,-42 L74,-18 Z" fill={PJ} />
           <Circle cx={66} cy={-52} r={8} fill={SKIN} />
@@ -119,7 +155,7 @@ function LanInBed({ x, y, s = 1, pose = 'sit', smile = false }: { x: number; y: 
           {/* hands holding the blanket edge */}
           <Circle cx={60} cy={-30} r={2.6} fill={SKIN} />
           <Circle cx={72} cy={-30} r={2.6} fill={SKIN} />
-        </G>
+        </M>
       ) : (
         <G>
           <Circle cx={74} cy={-26} r={7.5} fill={SKIN} />
@@ -270,8 +306,20 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <NightSky c={c} stars={90} seed={11} />
-      <Glow c={c} name="ti1" cx={180} cy={110} r={40} color={c.p.glow} opacity={0.4} />
-      <Ti x={180} y={110} s={1.6} mood="curious" />
+      <M a={flicker(0.7, 1)}>
+        <Glow c={c} name="ti1" cx={180} cy={110} r={40} color={c.p.glow} opacity={0.4} />
+      </M>
+      {/* Tí tilts one way, then the other, eyes peeking around at all the big stars. */}
+      <M a={both(track([0, 0.12, 0.38, 0.5, 0.62, 0.88, 1], { r: [0, -10, -10, 0, 10, 10, 0] }), bob(2, 1))} o={[180, 110]}>
+        <Ti
+          x={180}
+          y={110}
+          s={1.6}
+          mood="curious"
+          face={track([0, 0.12, 0.38, 0.5, 0.62, 0.88, 1], { x: [0, -1.6, -1.6, 0, 1.6, 1.6, 0], y: [0, -0.6, -0.6, 0, -0.6, -0.6, 0] })}
+          glow={flicker(0.6, 2)}
+        />
+      </M>
       <Ridge c={c} y={226} amp={16} seed={12} color={MOUNTAIN_NEAR} opacity={0.9} />
       <Finish c={c} vignette={0.38} />
     </G>
@@ -280,12 +328,20 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <NightSky c={c} stars={40} seed={21} />
-      <Glow c={c} name="moon" cx={130} cy={70} r={90} color={MOON} opacity={0.5} />
-      <MoonDisc cx={130} cy={70} r={30} color={MOON} shade={MOON_SHADE} />
-      <Path d="M120,68 Q123,65 126,68 M134,68 Q137,65 140,68 M126,78 Q130,81 134,78" stroke="#B9AE8E" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      <M a={flicker(0.8, 1)}>
+        <Glow c={c} name="moon" cx={130} cy={70} r={90} color={MOON} opacity={0.5} />
+      </M>
+      {/* The big round Moon floats serenely, smiling. */}
+      <M a={bob(1.5, 1)}>
+        <MoonDisc cx={130} cy={70} r={30} color={MOON} shade={MOON_SHADE} />
+        <Path d="M120,68 Q123,65 126,68 M134,68 Q137,65 140,68 M126,78 Q130,81 134,78" stroke="#B9AE8E" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      </M>
       <Valley c={c} y={200} seed={22} />
       <House x={178} y={204} s={0.9} />
-      <Ti x={252} y={56} s={1.1} mood="wistful" halo={0.7} />
+      {/* Tí leans towards the Moon, gazing, then sinks back with a small sigh; her glow dims. */}
+      <M a={track([0, 0.15, 0.45, 0.6, 0.85, 1], { r: [0, 0, -8, -8, 0, 0], x: [0, 0, -3, -3, 0, 0], y: [0, 0, 0, 2, 2, 0] })} o={[252, 56]}>
+        <Ti x={252} y={56} s={1.1} mood="wistful" halo={0.7} face={track([0, 0.15, 0.45, 0.85, 1], { x: [0, 0, -1.4, -1.4, 0] })} glow={track([0, 0.5, 0.75, 1], { o: [1, 1, 0.45, 1] })} />
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -294,10 +350,20 @@ const pages = [
     <G>
       <Sky c={c} top="#140F30" bottom="#262050" />
       <Stars c={c} count={10} seed={31} color="#E8E4FF" maxY={40} opacity={0.4} />
-      <Glow c={c} name="hidden" cx={150} cy={80} r={50} color={MOON} opacity={0.18} />
-      <SoftCloud x={150} y={96} s={2} />
-      <SoftCloud x={70} y={70} s={1.3} light />
-      <SoftCloud x={270} y={84} s={1.5} light />
+      {/* The hidden Moon's glow fades behind the rolling clouds. */}
+      <M a={flicker(0.45, 1)}>
+        <Glow c={c} name="hidden" cx={150} cy={80} r={50} color={MOON} opacity={0.18} />
+      </M>
+      {/* The clouds roll slowly across, swelling as they go. */}
+      <M a={both(drift(-8, 0), track([0, 0.5, 1], { s: [1, 1.04, 1] }))} o={[150, 96]}>
+        <SoftCloud x={150} y={96} s={2} />
+      </M>
+      <M a={drift(12, 2)}>
+        <SoftCloud x={70} y={70} s={1.3} light />
+      </M>
+      <M a={drift(-14, 2)}>
+        <SoftCloud x={270} y={84} s={1.5} light />
+      </M>
       <G opacity={0.6}>
         <Valley c={c} y={204} seed={32} mist={false} />
       </G>
@@ -309,7 +375,14 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Room c={c} windowX={198} windowY={46} />
-      <LanInBed x={86} y={206} s={1.3} pose="sit" />
+      {/* Lan sits up a little straighter and leans to peer at the dark window, then settles. */}
+      <LanInBed
+        x={86}
+        y={206}
+        s={1.3}
+        pose="sit"
+        body={track([0, 0.15, 0.35, 0.65, 0.85, 1], { sy: [1, 1, 1.05, 1.05, 1, 1], r: [0, 0, 6, 6, 0, 0] })}
+      />
       <Finish c={c} vignette={0.4} />
     </G>
   ),
@@ -318,11 +391,29 @@ const pages = [
     <G>
       <Sky c={c} top={c.p.sky} bottom="#2A2258" />
       <Stars c={c} count={40} seed={51} color="#E8E4FF" maxY={90} opacity={0.6} />
-      <SoftCloud x={86} y={176} s={2.2} light />
-      <SoftCloud x={290} y={180} s={2.2} light />
+      {/* The clouds part a little to open the gap. */}
+      <M a={drift(-10, 0)}>
+        <SoftCloud x={86} y={176} s={2.2} light />
+      </M>
+      <M a={drift(10, 0)}>
+        <SoftCloud x={290} y={180} s={2.2} light />
+      </M>
       <SoftCloud x={180} y={232} s={2.4} />
-      <Glow c={c} name="ti5" cx={182} cy={110} r={70} color={c.p.glow} opacity={0.55} />
-      <Ti x={182} y={110} s={2.3} mood="effort" halo={1.2} />
+      <M a={flicker(0.6, 2)}>
+        <Glow c={c} name="ti5" cx={182} cy={110} r={70} color={c.p.glow} opacity={0.55} />
+      </M>
+      {/* Tí squeezes and shines with all her might: two big pulses, rays flaring. */}
+      <M a={track([0, 0.1, 0.25, 0.35, 0.5, 0.6, 0.75, 0.85, 1], { s: [1, 0.94, 1.08, 1.08, 1, 0.94, 1.1, 1.1, 1] })} o={[182, 110]}>
+        <Ti
+          x={182}
+          y={110}
+          s={2.3}
+          mood="effort"
+          halo={1.2}
+          glow={track([0, 0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1], { s: [1, 0.9, 1.15, 1, 0.9, 1.2, 1, 1] })}
+          rays={track([0, 0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1], { s: [1, 0.9, 1.2, 1, 0.9, 1.25, 1, 1], o: [1, 0.4, 1, 1, 0.4, 1, 1, 1] })}
+        />
+      </M>
       <Finish c={c} vignette={0.35} />
     </G>
   ),
@@ -330,8 +421,19 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Room c={c} windowX={198} windowY={30} lit />
-      <Beam x1={236} y1={44} x2={170} y2={170} w={26} opacity={0.35} />
-      <LanInBed x={86} y={206} s={1.3} pose="sit" smile />
+      {/* The silver beam shimmers softly. */}
+      <M a={flicker(0.55, 2)}>
+        <Beam x1={236} y1={44} x2={170} y2={170} w={26} opacity={0.35} />
+      </M>
+      {/* Lan smiles up at it, leaning towards the light with a happy little wiggle. */}
+      <LanInBed
+        x={86}
+        y={206}
+        s={1.3}
+        pose="sit"
+        smile
+        body={both(track([0, 0.2, 0.4, 0.75, 0.95, 1], { r: [0, 0, 5, 5, 0, 0], y: [0, 0, -2, -2, 0, 0] }), sway(1.5, 3))}
+      />
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -341,13 +443,23 @@ const pages = [
       <NightSky c={c} stars={40} seed={71} />
       <SoftCloud x={90} y={50} s={1.4} />
       <SoftCloud x={290} y={56} s={1.4} light />
-      <Beam x1={190} y1={30} x2={212} y2={176} w={14} opacity={0.35} />
+      <M a={flicker(0.6, 1)}>
+        <Beam x1={190} y1={30} x2={212} y2={176} w={14} opacity={0.35} />
+      </M>
       <Valley c={c} y={214} seed={72} />
       <House x={210} y={206} s={1.2} lit />
       <PlumTree x={124} y={212} s={1.5} />
-      <Circle cx={164} cy={132} r={10} fill={BEAM} opacity={0.18} />
-      <Bird x={164} y={132} s={1.4} color={BULBUL} wing="down" />
-      <Ti x={190} y={30} s={0.9} mood="glad" halo={0.8} />
+      {/* The bulbul flaps down along the light to her nest, then the flight replays. */}
+      <M a={track([0, 0.1, 0.65, 0.78, 0.84, 0.85, 1], { x: [0, 0, -15, -15, -15, 0, 0], y: [0, 0, 19, 19, 19, 0, 0], o: [1, 1, 1, 1, 0, 0, 1] })}>
+        <Circle cx={164} cy={132} r={10} fill={BEAM} opacity={0.18} />
+        <M a={both(flap(0.5, 5), bob(1.5, 5))} o={[164, 132]}>
+          <Bird x={164} y={132} s={1.4} color={BULBUL} wing="down" />
+        </M>
+      </M>
+      {/* Tí twinkles happily, watching over them. */}
+      <M a={both(bob(1.5, 1), sway(6, 1))} o={[190, 30]}>
+        <Ti x={190} y={30} s={0.9} mood="glad" halo={0.8} glow={flicker(0.6, 2)} />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -355,12 +467,21 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <NightSky c={c} stars={70} seed={81} />
-      <SoftCloud x={70} y={128} s={1.2} light />
-      <SoftCloud x={300} y={120} s={1.3} light />
+      <M a={drift(6, 0)}>
+        <SoftCloud x={70} y={128} s={1.2} light />
+      </M>
+      <M a={drift(-6, 0)}>
+        <SoftCloud x={300} y={120} s={1.3} light />
+      </M>
       <Valley c={c} y={208} seed={82} />
       <House x={182} y={210} s={1} lit />
-      <Glow c={c} name="ti8" cx={182} cy={74} r={56} color={c.p.glow} opacity={0.45} />
-      <Ti x={182} y={74} s={1.6} mood="calm" />
+      <M a={flicker(0.75, 1)}>
+        <Glow c={c} name="ti8" cx={182} cy={74} r={56} color={c.p.glow} opacity={0.45} />
+      </M>
+      {/* Tí floats gently, rocking like a lullaby, her halo breathing slowly. */}
+      <M a={both(bob(2, 1), sway(4, 1))} o={[182, 74]}>
+        <Ti x={182} y={74} s={1.6} mood="calm" glow={flicker(0.6, 1)} />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),

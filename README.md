@@ -142,6 +142,13 @@ node scripts/story-assets.mjs --check  # same, exit 1 unless every asset is pres
 
 `expo-audio` is a native module: rebuild the dev client after pulling (`npx expo run:ios` / `npx expo run:android`).
 
+### English voice: Kokoro AI (default) or the original recordings
+Settings → Narration → **English Voice** lets the reader pick **Kokoro AI Voice** (default, also for existing installs without a saved choice) or **Existing English Voice** (the original clips, unchanged). The choice is saved with the other preferences (`englishVoice`) and applies from the next sentence played; Vietnamese narration is never affected.
+- One module decides the English clip: `src/services/englishVoice.ts`. Kokoro URLs come from `src/data/kokoroAudio.generated.ts` (Cloudinary folder `kokoro-en/`, new account); original URLs are untouched (`premiumAudio.generated.ts`, the free catalogue).
+- A sentence without a Kokoro clip keeps its own original clip; one without any recording is read with on-device TTS, as before.
+- Offline downloads keep the voices apart (`<story>/<sentence>/en-kokoro` vs `/en`). A story already downloaded in one voice stays offline; a Kokoro clip that can't stream falls back to the downloaded original of the same sentence.
+- Kokoro clips are generated and uploaded with `../kokoro-tts` (`generate_en.py`, `cloudinary_migrate.py plan|backup|account|upload|register|validate|sync`). They are hosted on the Cloudinary account `fptuniversity` under `kokoro-en/<story>/page-NN/sentence-NN-en`; `src/data/kokoroAudio.generated.ts` lists only clips verified byte-for-byte. API credentials, when used, stay in `../kokoro-tts/.cloudinary.env`, never in the app.
+
 ### Generating narration with VoiceStudio (local authoring tool, not bundled)
 1. Install and start [VoiceStudio](https://github.com/debpalash/VoiceStudio) (Apple Silicon macOS 13.3+). Its backend listens on `127.0.0.1:3900`.
 2. Create or pick one saved voice profile per language (a gentle, clear narrator) so every sentence uses the same voice. Only clone a voice with its owner's permission.
@@ -156,16 +163,24 @@ node scripts/story-assets.mjs --check  # same, exit 1 unless every asset is pres
 
 ---
 
-## ☁️ Online Stories
+## ⬇️ Offline Audio (downloads)
 
-The Library has an **Online Stories** section. These stories keep their text, metadata and covers in the app, so they display offline, but their narration MP3s stream from `HOST_ONLINE`. Set it in `src/constants/onlineStories.ts`; until then the stories stay readable and Play shows a clear message. The MP3s live outside the app in `../online-stories/<story-id>/page-NN/sentence-NN-<en|vi>.mp3` and are never bundled.
+Narration for every story is hosted on Cloudinary (premium MP3s were moved out of the bundle) and can be downloaded per story or with **Download all** per shelf, managed in **Downloads** (Library ↓ button, Settings → Offline listening). Downloaded Premium narration keeps working after a subscription ends. See [docs/OFFLINE_AUDIO.md](docs/OFFLINE_AUDIO.md).
 
 ```bash
-node scripts/voicestudio/generate-narration.mjs --online --all --voice-en <profile> --voice-vi <profile>
-node scripts/online-stories.mjs          # covers, registry, MP3 audit, durations
+node scripts/premium-audio.mjs urls --urls ../premium-stories/urls.json --verify   # regenerate premium URL map
 ```
 
-See [docs/ONLINE_STORIES.md](docs/ONLINE_STORIES.md) for host setup, URL mapping and how to add a story.
+## ☁️ Free Stories (Cloudinary)
+
+The Library opens with one **Free Story Collection**: every free story (folk tales, original bedtime stories, *100 Everyday Conversations* and the former "Online Stories"). None of them is bundled. Their text, metadata, narration MP3s and covers live in Cloudinary (cloud `dpmczirwo`, folder `free-stories`); the app downloads one catalogue JSON, caches it for offline reading and streams narration. Premium story text stays bundled; premium narration is hosted too (see Offline Audio).
+
+```bash
+node scripts/free-stories.mjs stage                          # rebuild ../free-stories from local sources
+node scripts/free-stories.mjs catalog --urls ../free-stories/urls.json   # write catalog.json
+```
+
+See [docs/FREE_STORIES.md](docs/FREE_STORIES.md) for the Cloudinary layout, how the app loads and caches the shelf, and how to update it.
 
 ## 🔗 Sharing
 

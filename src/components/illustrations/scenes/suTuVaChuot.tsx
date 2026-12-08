@@ -7,6 +7,7 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path } from 'react-native-svg';
 import { Bird, Finish, Glow, Ridge, SceneCtx, Sky, StoryScenes, Sun, rng } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -58,6 +59,9 @@ function Lion({
   paw = 'down',
   tilt = 0,
   brows = false,
+  head,
+  tail,
+  pawMove,
 }: {
   x: number;
   y: number;
@@ -68,6 +72,12 @@ function Lion({
   paw?: LionPaw;
   tilt?: number;
   brows?: boolean;
+  /** Optional motion for the head + mane (pivot at the neck). */
+  head?: MotionFn;
+  /** Optional motion for the tail (pivot at its root). */
+  tail?: MotionFn;
+  /** Optional motion for the near front leg (pivot at the shoulder). */
+  pawMove?: MotionFn;
 }) {
   const eye = (ex: number) =>
     eyes === 'open' ? (
@@ -89,8 +99,10 @@ function Lion({
       {/* long soft afternoon shadow */}
       <Ellipse cx={-4} cy={1} rx={104} ry={6.5} fill={SHADOW} opacity={0.2} />
       {/* tail with russet tuft */}
-      <Path d="M-66,-16 C-90,-20 -96,-2 -112,-7" stroke={LION} strokeWidth={4.4} fill="none" strokeLinecap="round" />
-      <Ellipse cx={-114} cy={-8} rx={7.5} ry={5.4} fill={MANE} />
+      <M a={tail} o={[-66, -16]}>
+        <Path d="M-66,-16 C-90,-20 -96,-2 -112,-7" stroke={LION} strokeWidth={4.4} fill="none" strokeLinecap="round" />
+        <Ellipse cx={-114} cy={-8} rx={7.5} ry={5.4} fill={MANE} />
+      </M>
       {/* haunch, body, back paw */}
       <Ellipse cx={-52} cy={-24} rx={30} ry={24} fill={LION} />
       <Ellipse cx={-18} cy={-24} rx={56} ry={24} fill={LION} />
@@ -104,6 +116,7 @@ function Lion({
       <Ellipse cx={38} cy={-5.5} rx={13} ry={6} fill={LION_SHADE} />
       {/* head */}
       <G transform={`rotate(${tilt} 30 -44)`}>
+        <M a={head} o={[30, -24]}>
         {/* fluffy russet mane */}
         <Circle cx={32} cy={-46} r={30} fill={MANE} />
         {Array.from({ length: 14 }, (_, i) => {
@@ -158,8 +171,10 @@ function Lion({
           </G>
         )}
         <Path d="M27,-41 Q32,-43 37,-41 Q34,-36 32,-35.5 Q30,-36 27,-41 Z" fill={NOSE} />
+        </M>
       </G>
       {/* near front leg and big soft paw (no claws) */}
+      <M a={pawMove} o={[16, -24]}>
       {paw === 'down' ? (
         <G>
           <Path d="M16,-22 L44,-8" stroke={LION} strokeWidth={15} strokeLinecap="round" />
@@ -182,6 +197,7 @@ function Lion({
           ))}
         </G>
       )}
+      </M>
     </G>
   );
 }
@@ -189,7 +205,7 @@ function Lion({
 type MousePose = 'stand' | 'run' | 'nibble' | 'plead' | 'cheer';
 
 /** The brave little mouse, facing right. (x, y) = feet; upright s = 1 is ~30 units tall. */
-function Mouse({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: number; s?: number; flip?: boolean; pose?: MousePose }) {
+function Mouse({ x, y, s = 1, flip = false, pose = 'stand', head }: { x: number; y: number; s?: number; flip?: boolean; pose?: MousePose; head?: MotionFn }) {
   const upright = pose === 'plead' || pose === 'cheer';
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
@@ -238,6 +254,7 @@ function Mouse({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: nu
           <Ellipse cx={0} cy={-5.5} rx={7.5} ry={5.2} fill={MOUSE} />
           <Ellipse cx={1} cy={-3.5} rx={5} ry={2.4} fill={MOUSE_LIGHT} />
           <G transform={pose === 'nibble' ? 'rotate(28 5 -7)' : undefined}>
+            <M a={head} o={[5, -7]}>
             <Circle cx={8.5} cy={-13.5} r={3.6} fill={MOUSE_DEEP} />
             <Circle cx={8.5} cy={-13.5} r={2.3} fill={EAR_PINK} opacity={0.8} />
             <Circle cx={7} cy={-8} r={4.2} fill={MOUSE} />
@@ -248,6 +265,7 @@ function Mouse({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: nu
             <Circle cx={9} cy={-9.2} r={1.1} fill="#1E1410" />
             <Circle cx={9.4} cy={-9.6} r={0.4} fill="#FFFFFF" />
             <Path d="M12.5,-7.5 l4,-1.2 M12.5,-6.8 l4,0.6" stroke={MOUSE_DEEP} strokeWidth={0.4} />
+            </M>
           </G>
           {pose === 'nibble' ? <Circle cx={10} cy={-4} r={1.4} fill={MOUSE_LIGHT} /> : null}
         </G>
@@ -431,9 +449,29 @@ const pages = [
       <Sun cx={304} cy={56} r={20} color="#FFE9B6" />
       <Savanna c={c} horizon={150} seed={11} />
       <Acacia x={92} y={176} s={1.7} />
-      <Lion x={150} y={204} s={1.25} eyes="closed" mouth="smile" tilt={10} />
-      <Zzz x={206} y={118} color={c.p.ink} />
-      <Mouse x={192} y={148} s={0.7} pose="run" />
+      {/* The lion snores: slow breaths, a lazy tail, and a nose-twitch as the mouse tickles past. */}
+      <M a={breathe(0.025, 1)} o={[150, 204]}>
+        <Lion
+          x={150}
+          y={204}
+          s={1.25}
+          eyes="closed"
+          mouth="smile"
+          tilt={10}
+          tail={sway(8, 1)}
+          head={track([0, 0.35, 0.45, 0.55, 0.65, 1], { r: [0, 0, 3, -1, 0, 0] })}
+        />
+        {/* Snores drift up and fade. */}
+        <M a={track([0, 0.3, 0.85, 0.86, 1], { x: [0, 0, 8, 0, 0], y: [0, 0, -14, 0, 0], o: [1, 1, 0, 0, 1] })}>
+          <Zzz x={206} y={118} color={c.p.ink} />
+        </M>
+        {/* The mouse scampers across his nose, then pops back to the start. */}
+        <M a={track([0, 0.1, 0.6, 0.7, 0.71, 0.85, 1], { x: [0, 0, 18, 22, 0, 0, 0], y: [0, 0, 8, 10, 0, 0, 0], o: [1, 1, 1, 0, 0, 0, 1] })} o={[192, 148]}>
+          <M a={hops(2, [[0.1, 0.2], [0.22, 0.32], [0.34, 0.44], [0.46, 0.56]], 0)} o={[192, 148]}>
+            <Mouse x={192} y={148} s={0.7} pose="run" />
+          </M>
+        </M>
+      </M>
       <TallGrass c={c} y={212} seed={13} n={34} h={24} depth={30} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -446,9 +484,26 @@ const pages = [
       <Savanna c={c} horizon={146} seed={21} />
       <Acacia x={300} y={170} s={1.4} />
       <Rock x={74} y={196} s={1.1} />
-      <Lion x={132} y={208} s={1.3} eyes="open" mouth="smile" paw="hover" tilt={8} />
-      <Mouse x={214} y={208} s={0.55} flip pose="plead" />
-      <Path d="M204,184 l-4,-4 M210,181 l0,-5 M216,184 l4,-4" stroke={c.p.accent} strokeWidth={1.2} strokeLinecap="round" opacity={0.7} />
+      {/* The big paw hovers, bobbing over the mouse; the lion tilts his head to listen. */}
+      <Lion
+        x={132}
+        y={208}
+        s={1.3}
+        eyes="open"
+        mouth="smile"
+        paw="hover"
+        tilt={8}
+        pawMove={track([0, 0.15, 0.4, 0.6, 0.85, 1], { r: [0, 0, -4, -4, 0, 0] })}
+        head={track([0, 0.3, 0.55, 0.8, 1], { r: [0, 0, 5, 5, 0] })}
+        tail={sway(6, 2)}
+      />
+      {/* The mouse pleads, paws together, with a little nervous tremble. */}
+      <M a={both(sway(3, 6), bob(1, 3))} o={[214, 208]}>
+        <Mouse x={214} y={208} s={0.55} flip pose="plead" />
+      </M>
+      <M a={flicker(0.3, 3)}>
+        <Path d="M204,184 l-4,-4 M210,181 l0,-5 M216,184 l4,-4" stroke={c.p.accent} strokeWidth={1.2} strokeLinecap="round" opacity={0.7} />
+      </M>
       <TallGrass c={c} y={214} seed={23} n={30} h={20} depth={26} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -460,11 +515,23 @@ const pages = [
       <Glow c={c} name="sun" cx={250} cy={70} r={110} color={c.p.glow} opacity={0.8} />
       <Savanna c={c} horizon={150} seed={31} />
       <Acacia x={40} y={168} s={1.5} />
-      <Lion x={120} y={208} s={1.22} eyes="closed" mouth="chuckle" paw="up" tilt={-8} />
-      <Arcs x={150} y={112} color={c.p.accent} n={2} rot={20} />
+      {/* The lion chuckles: head shaking with laughter, lifted paw waving goodbye. */}
+      <M a={bob(1, 4)} o={[120, 208]}>
+        <Lion x={120} y={208} s={1.22} eyes="closed" mouth="chuckle" paw="up" tilt={-8} head={sway(3, 4)} pawMove={sway(8, 2)} tail={sway(8, 1, 0.25)} />
+      </M>
+      <M a={both(bob(2, 2), flicker(0.35, 2))} o={[150, 112]}>
+        <Arcs x={150} y={112} color={c.p.accent} n={2} rot={20} />
+      </M>
       <TallGrass c={c} y={196} seed={33} n={20} h={34} depth={8} lean={10} />
-      <Mouse x={284} y={214} s={0.8} pose="run" />
-      <Path d="M252,206 l14,0 M248,212 l16,0 M254,200 l10,0" stroke={c.p.ink} strokeWidth={1.2} strokeLinecap="round" opacity={0.4} />
+      {/* The mouse dashes off through the grass, speed lines trailing, then scurries back in. */}
+      <M a={track([0, 0.65, 0.75, 0.76, 0.85, 1], { x: [0, 34, 40, 0, 0, 0], o: [1, 1, 0, 0, 0, 1] })} o={[284, 214]}>
+        <M a={hops(2.5, [[0, 0.1], [0.12, 0.22], [0.24, 0.34], [0.36, 0.46], [0.48, 0.58], [0.6, 0.7]], 0)} o={[284, 214]}>
+          <Mouse x={284} y={214} s={0.8} pose="run" />
+        </M>
+        <M a={flicker(0.3, 4)}>
+          <Path d="M252,206 l14,0 M248,212 l16,0 M254,200 l10,0" stroke={c.p.ink} strokeWidth={1.2} strokeLinecap="round" opacity={0.4} />
+        </M>
+      </M>
       <TallGrass c={c} y={216} seed={35} n={32} h={22} depth={24} lean={9} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -476,12 +543,26 @@ const pages = [
       <Glow c={c} name="sun" cx={300} cy={150} r={90} color={c.p.glow} opacity={0.6} />
       <Savanna c={c} horizon={160} seed={41} />
       <Acacia x={120} y={214} s={2} />
-      <Lion x={146} y={212} s={1.1} eyes="closed" mouth="roar" tilt={-22} brows />
-      <Net x={174} top={102} w={210} h={110} />
-      <Arcs x={214} y={110} color={c.p.accent} n={3} rot={30} />
-      <Bird x={60} y={40} s={0.9} color={c.p.accent} />
-      <Bird x={250} y={30} s={0.8} color={c.p.accent} wing="down" />
-      <Bird x={284} y={48} s={0.7} color={c.p.accent} />
+      {/* Tangled, the lion wriggles and roars up at the sky; the net sways with him. */}
+      <M a={sway(1.5, 2)} o={[146, 212]}>
+        <Lion x={146} y={212} s={1.1} eyes="closed" mouth="roar" tilt={-22} brows head={track([0, 0.2, 0.4, 0.7, 1], { r: [0, 0, -5, -5, 0] })} tail={sway(12, 2)} />
+      </M>
+      <M a={sway(1.2, 2, 0.05)} o={[174, 102]}>
+        <Net x={174} top={102} w={210} h={110} />
+      </M>
+      <M a={track([0, 0.3, 0.5, 0.8, 1], { s: [1, 1, 1.12, 1.18, 1], o: [0.3, 0.3, 1, 0.6, 0.3] })} o={[214, 110]}>
+        <Arcs x={214} y={110} color={c.p.accent} n={3} rot={30} />
+      </M>
+      {/* Startled birds flap up and away. */}
+      <M a={both(drift(-12, -6), bob(1.5, 4))}>
+        <Bird x={60} y={40} s={0.9} color={c.p.accent} />
+      </M>
+      <M a={both(drift(14, -8), bob(1.5, 4, 0.2))}>
+        <Bird x={250} y={30} s={0.8} color={c.p.accent} wing="down" />
+      </M>
+      <M a={both(drift(16, -6), bob(1.5, 4, 0.4))}>
+        <Bird x={284} y={48} s={0.7} color={c.p.accent} />
+      </M>
       <TallGrass c={c} y={214} seed={43} n={28} h={18} depth={24} />
       <Finish c={c} vignette={0.28} />
     </G>
@@ -495,11 +576,31 @@ const pages = [
         <Glow c={c} name="sun" cx={300} cy={150} r={90} color={c.p.glow} opacity={0.6} />
         <Savanna c={c} horizon={160} seed={41} />
         <Acacia x={120} y={214} s={2} />
-        <Lion x={146} y={212} s={1.1} eyes="open" mouth="smile" tilt={-10} brows />
+        {/* The lion watches hopefully, nodding along; his tail thumps. */}
+        <Lion
+          x={146}
+          y={212}
+          s={1.1}
+          eyes="open"
+          mouth="smile"
+          tilt={-10}
+          brows
+          head={track([0, 0.25, 0.4, 0.55, 0.7, 1], { r: [0, 0, 3, 0, 3, 0] })}
+          tail={sway(10, 2)}
+        />
         <Net x={174} top={102} w={210} h={110} cut={[4, 2]} />
-        <Path d={`M${mx - 9},${my - 2} l-4,-2 M${mx - 9},${my} l-5,1 M${mx + 9},${my + 4} l4,3`} stroke={ROPE} strokeWidth={1.4} strokeLinecap="round" />
-        <Mouse x={mx - 2} y={my - 1} s={0.7} pose="nibble" />
-        <RopeBits x={mx + 4} y={my + 12} />
+        {/* The frayed rope ends twitch as the mouse gnaws. */}
+        <M a={sway(4, 6)} o={[mx, my]}>
+          <Path d={`M${mx - 9},${my - 2} l-4,-2 M${mx - 9},${my} l-5,1 M${mx + 9},${my + 4} l4,3`} stroke={ROPE} strokeWidth={1.4} strokeLinecap="round" />
+        </M>
+        {/* The mouse nibbles busily at the knot. */}
+        <M a={bob(0.6, 6)} o={[mx - 2, my - 1]}>
+          <Mouse x={mx - 2} y={my - 1} s={0.7} pose="nibble" head={sway(6, 8)} />
+        </M>
+        {/* Cut rope bits tumble down and fade. */}
+        <M a={track([0, 0.1, 0.8, 0.81, 1], { y: [0, 0, 18, 0, 0], o: [1, 1, 0, 0, 1] })}>
+          <RopeBits x={mx + 4} y={my + 12} />
+        </M>
         <TallGrass c={c} y={214} seed={53} n={28} h={18} depth={24} />
         <Finish c={c} vignette={0.26} />
       </G>
@@ -514,10 +615,20 @@ const pages = [
       <Ridge c={c} y={168} amp={8} seed={61} color="#D9955A" />
       <Ridge c={c} y={176} amp={5} seed={62} color={c.p.groundDeep} />
       <Acacia x={300} y={172} s={1.3} leaf="#7A5A3A" light="#94704A" trunk="#5A3A26" />
-      <Bird x={90} y={60} s={0.8} color={c.p.accent} />
-      <Bird x={110} y={52} s={0.6} color={c.p.accent} wing="down" />
-      <Lion x={134} y={212} s={1.25} eyes="half" mouth="smile" tilt={6} />
-      <Mouse x={176} y={128} s={0.62} pose="cheer" />
+      <M a={both(drift(14, -4), bob(1.5, 3))}>
+        <Bird x={90} y={60} s={0.8} color={c.p.accent} />
+      </M>
+      <M a={both(drift(14, -4), bob(1.5, 3, 0.3))}>
+        <Bird x={110} y={52} s={0.6} color={c.p.accent} wing="down" />
+      </M>
+      {/* Free at last, the lion breathes contentedly and swishes his tail. */}
+      <M a={breathe(0.02, 1)} o={[134, 212]}>
+        <Lion x={134} y={212} s={1.25} eyes="half" mouth="smile" tilt={6} tail={sway(10, 1)} />
+        {/* The mouse cheers proudly from his mane with two little hops. */}
+        <M a={hops(4, [[0.15, 0.35], [0.55, 0.75]])} o={[176, 128]}>
+          <Mouse x={176} y={128} s={0.62} pose="cheer" />
+        </M>
+      </M>
       <NetPile x={282} y={214} s={1.1} />
       <TallGrass c={c} y={214} seed={63} n={30} h={18} depth={24} color="#E0A050" />
       <Finish c={c} vignette={0.3} />

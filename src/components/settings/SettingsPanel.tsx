@@ -23,6 +23,7 @@ import {
   Clock,
   GraduationCap,
   Languages,
+  Mic,
 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useLocales } from 'expo-localization';
@@ -30,6 +31,7 @@ import { Typography, Spacing, BorderRadius } from '../../constants/theme';
 import { createThemedStyles, useTheme } from '../../theme';
 import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
 import { AppAppearancePicker, ReadingAppearancePicker } from './AppearancePicker';
+import { EnglishVoicePicker } from './EnglishVoicePicker';
 import { Chip, Segmented } from '../ui/Chip';
 import { usePreferencesStore } from '../../store/preferencesStore';
 import { Language, ReadingMode, ReaderLayout } from '../../types/story';
@@ -218,6 +220,13 @@ export function SettingsPanel({ showAppSettings = true }: { showAppSettings?: bo
       </SettingsSection>
 
       <SettingsSection title={t('settings.sectionNarration')}>
+        <SettingsItem
+          icon={<Mic size={18} color={icon} />}
+          label={t('settings.englishVoice')}
+          description={t('settings.englishVoiceDescription')}
+          below={<EnglishVoicePicker />}
+        />
+
         <SettingsItem
           icon={<Gauge size={18} color={icon} />}
           label={t('settings.speed')}

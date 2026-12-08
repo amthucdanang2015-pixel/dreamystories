@@ -7,6 +7,7 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { Figure, Finish, Glow, Lantern, MoonDisc, SceneCtx, Sky, Stars, StoryScenes, Water } from '../kit';
+import { M, MotionFn, both, bob, breathe, flicker, hops, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -47,7 +48,7 @@ function Grandma({ x, y, s = 1, pose = 'down', flip = false }: { x: number; y: n
 }
 
 /** Five-pointed star lantern; point 2 (upper right) is crooked. (x, y) = centre. */
-function StarLantern({ x, y, s = 1, mode = 'lit', stick }: { x: number; y: number; s?: number; mode?: 'lit' | 'unlit' | 'frame'; stick?: [number, number] }) {
+function StarLantern({ x, y, s = 1, mode = 'lit', stick, flame }: { x: number; y: number; s?: number; mode?: 'lit' | 'unlit' | 'frame'; stick?: [number, number]; flame?: MotionFn }) {
   const pts = Array.from({ length: 10 }, (_, i) => {
     let a = -Math.PI / 2 + (i * Math.PI) / 5;
     let r = i % 2 ? 4.4 : 10;
@@ -64,7 +65,11 @@ function StarLantern({ x, y, s = 1, mode = 'lit', stick }: { x: number; y: numbe
       <G transform={`translate(${x},${y}) scale(${s})`}>
         {mode === 'lit' ? <Circle cx={0} cy={0} r={18} fill="#FFD58A" opacity={0.22} /> : null}
         {mode !== 'frame' ? <Path d={d} fill={mode === 'lit' ? RED_LIT : RED} /> : null}
-        {mode === 'lit' ? <Circle cx={0} cy={0.6} r={3.4} fill="#FFE3A0" opacity={0.85} /> : null}
+        {mode === 'lit' ? (
+          <M a={flame} o={[0, 0.6]}>
+            <Circle cx={0} cy={0.6} r={3.4} fill="#FFE3A0" opacity={0.85} />
+          </M>
+        ) : null}
         <Path d={d} stroke={BAMBOO} strokeWidth={0.7} fill="none" strokeLinejoin="round" />
         {mode !== 'frame' ? (
           <Path d="M-8,-2.6 L-12,4 M8,-2.6 L12,4" stroke="#F3C26A" strokeWidth={0.6} opacity={0.7} />
@@ -173,6 +178,12 @@ const cover = (c: SceneCtx) => (
   </G>
 );
 
+/** Candle flame inside a lantern: a soft, slow flicker. */
+const candle = both(flicker(0.6, 3), (t: number) => {
+  'worklet';
+  return { s: 1 + 0.06 * Math.sin(Math.PI * 2 * 5 * t) };
+});
+
 const pages = [
   // 1 — golden afternoon courtyard; Mai runs to Grandma, mooncakes on a tray
   (c: SceneCtx) => (
@@ -187,8 +198,14 @@ const pages = [
       ))}
       <Table x={230} y={176} w={100} />
       <Mooncakes x={232} y={174} />
-      <Grandma x={272} y={214} s={1.05} flip pose="hold" />
-      <Figure x={150} y={220} s={0.78} {...MAI} pose="out" />
+      <M a={both(track([0, 0.45, 0.6, 0.8, 1], { r: [0, 0, -6, -6, 0] }), breathe(0.02, 1))} o={[272, 214]}>
+        <Grandma x={272} y={214} s={1.05} flip pose="hold" />
+      </M>
+      <M a={track([0, 0.5, 0.82, 0.92, 0.93, 1], { x: [0, 34, 36, 38, 0, 0], o: [1, 1, 1, 0, 0, 1] })} o={[150, 220]}>
+        <M a={both(hops(3, [[0, 0.1], [0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5]], 0), track([0, 0.05, 0.5, 0.6, 1], { r: [0, 5, 5, 0, 0] }))} o={[150, 220]}>
+          <Figure x={150} y={220} s={0.78} {...MAI} pose="out" />
+        </M>
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -199,17 +216,27 @@ const pages = [
       <Rect x={0} y={0} width={c.W} height={150} fill={WALL} opacity={0.75} />
       <Rect x={30} y={30} width={60} height={70} fill={DOOR} opacity={0.5} />
       <Glow c={c} name="light" cx={180} cy={150} r={130} color="#FFE6A8" opacity={0.5} />
-      <Grandma x={230} y={200} s={1.3} pose="hold" flip />
-      <Figure x={128} y={204} s={1} {...MAI} pose="hold" />
+      <M a={both(bob(1.5, 3), sway(2, 1))} o={[230, 200]}>
+        <Grandma x={230} y={200} s={1.3} pose="hold" flip />
+      </M>
+      <M a={both(bob(1.5, 3, 0.5), sway(-2, 1, 0.25))} o={[128, 204]}>
+        <Figure x={128} y={204} s={1} {...MAI} pose="hold" />
+      </M>
       <Rect x={0} y={170} width={c.W} height={74} fill={WOOD} />
       <Rect x={0} y={170} width={c.W} height={4} fill="#A87048" />
-      {[0, 1, 2, 3].map((i) => (
-        <Path key={i} d={`M${40 + i * 4},${196 + i * 3} L${110 + i * 4},${186 + i * 3}`} stroke={BAMBOO} strokeWidth={1.6} strokeLinecap="round" />
-      ))}
-      <Rect x={250} y={186} width={46} height={30} fill={RED} opacity={0.75} transform="rotate(-8 273 201)" />
+      <M a={track([0, 0.15, 0.35, 0.7, 0.9, 1], { x: [0, 0, 6, 6, 0, 0], r: [0, 0, -3, -3, 0, 0] })} o={[75, 191]}>
+        {[0, 1, 2, 3].map((i) => (
+          <Path key={i} d={`M${40 + i * 4},${196 + i * 3} L${110 + i * 4},${186 + i * 3}`} stroke={BAMBOO} strokeWidth={1.6} strokeLinecap="round" />
+        ))}
+      </M>
+      <M a={track([0, 0.4, 0.55, 0.7, 1], { y: [0, 0, -3, 0, 0], r: [0, 0, -3, 0, 0] })} o={[273, 216]}>
+        <Rect x={250} y={186} width={46} height={30} fill={RED} opacity={0.75} transform="rotate(-8 273 201)" />
+      </M>
       <Ellipse cx={312} cy={210} rx={14} ry={5} fill="#E8E0D0" />
       <Ellipse cx={312} cy={208} rx={10} ry={3} fill="#F6F2E8" />
-      <StarLantern x={180} y={186} s={2.6} mode="frame" />
+      <M a={sway(4, 2)} o={[180, 196]}>
+        <StarLantern x={180} y={186} s={2.6} mode="frame" />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),
@@ -219,11 +246,17 @@ const pages = [
       <Sky c={c} top="#E8AE6A" bottom="#F4D6A6" />
       <Rect x={0} y={0} width={c.W} height={c.H} fill={WALL} opacity={0.5} />
       <Glow c={c} name="star3" cx={180} cy={104} r={110} color="#FFE6A8" opacity={0.55} />
-      <StarLantern x={180} y={104} s={6.4} mode="unlit" />
-      <Figure x={70} y={244} s={1.5} {...MAI} pose="hold" />
-      <Path d="M68.2,174.6 Q69.7,173 71.2,174.6" stroke="#2A1A10" strokeWidth={0.9} fill="none" strokeLinecap="round" />
-      <Grandma x={292} y={248} s={1.75} flip />
-      <Path d="M290.5,166.5 Q292.5,169 294.5,166.5" stroke="#2A1A10" strokeWidth={1} fill="none" strokeLinecap="round" />
+      <M a={sway(4, 1)} o={[180, 104]}>
+        <StarLantern x={180} y={104} s={6.4} mode="unlit" />
+      </M>
+      <M a={track([0, 0.15, 0.25, 0.35, 0.45, 0.55, 1], { r: [0, 0, -5, 0, -5, 0, 0], y: [0, 0, 1.5, 0, 1.5, 0, 0], sy: [1, 1, 0.97, 1, 0.97, 1, 1] })} o={[70, 244]}>
+        <Figure x={70} y={244} s={1.5} {...MAI} pose="hold" />
+        <Path d="M68.2,174.6 Q69.7,173 71.2,174.6" stroke="#2A1A10" strokeWidth={0.9} fill="none" strokeLinecap="round" />
+      </M>
+      <M a={both(track([0, 0.5, 0.65, 0.75, 0.85, 1], { r: [0, 0, -4, -1, -4, 0] }), breathe(0.015, 1))} o={[292, 248]}>
+        <Grandma x={292} y={248} s={1.75} flip />
+        <Path d="M290.5,166.5 Q292.5,169 294.5,166.5" stroke="#2A1A10" strokeWidth={1} fill="none" strokeLinecap="round" />
+      </M>
       <Rect x={0} y={222} width={c.W} height={20} fill={WOOD} />
       <Finish c={c} vignette={0.24} />
     </G>
@@ -238,9 +271,15 @@ const pages = [
       <Glow c={c} name="redGlow" cx={190} cy={150} r={60} color={RED_LIT} opacity={0.35} />
       <Table x={190} y={176} w={110} />
       <Mooncakes x={240} y={174} s={0.8} />
-      <StarLantern x={182} y={158} s={1.9} />
-      <Grandma x={222} y={214} s={1.05} pose="hold" flip />
-      <Figure x={142} y={218} s={0.8} {...MAI} pose="down" />
+      <M a={sway(2, 1)} o={[182, 172]}>
+        <StarLantern x={182} y={158} s={1.9} flame={candle} />
+      </M>
+      <M a={track([0, 0.1, 0.3, 0.55, 0.75, 1], { r: [0, 0, -7, -7, 0, 0], x: [0, 0, -3, -3, 0, 0] })} o={[222, 214]}>
+        <Grandma x={222} y={214} s={1.05} pose="hold" flip />
+      </M>
+      <M a={hops(5, [[0.6, 0.76], [0.8, 0.96]])} o={[142, 218]}>
+        <Figure x={142} y={218} s={0.8} {...MAI} pose="down" />
+      </M>
       <Finish c={c} vignette={0.38} />
     </G>
   ),
@@ -250,21 +289,37 @@ const pages = [
       <NightSky c={c} moon={[180, 40, 22]} seed={51} />
       <Riverside c={c} y={112} riverY={120} seed={52} />
       {[[50, 150], [120, 170], [210, 150], [290, 166], [330, 140]].map(([fx, fy], i) => (
-        <FlowerLantern key={i} x={fx} y={fy} s={0.9} color={i % 2 ? '#F2C46A' : '#F2A0A0'} />
+        <M key={i} a={both(bob(1.2, 1, i * 0.2), sway(4, 1, i * 0.2))} o={[fx, fy]}>
+          <FlowerLantern x={fx} y={fy} s={0.9} color={i % 2 ? '#F2C46A' : '#F2A0A0'} />
+        </M>
       ))}
       <Rect x={0} y={186} width={c.W} height={60} fill={c.p.ground} />
       {/* drummer */}
-      <Figure x={84} y={226} s={0.66} top="#5E8C7A" bottom="#2E2228" hairStyle="topknot" pose="hold" />
-      <Ellipse cx={90} cy={208} rx={8} ry={6} fill={RED} />
-      <Ellipse cx={90} cy={203} rx={8} ry={2.4} fill="#F2DEB8" />
-      <StarLantern x={168} y={160} s={1.4} stick={[162, 204]} />
-      <Figure x={156} y={226} s={0.7} {...MAI} pose="hold" />
-      <Path d="M226,204 L232,176" stroke={BAMBOO} strokeWidth={1.4} />
-      <Lantern x={232} y={172} s={0.9} color="#E7A14A" glow={c.p.glow} kind="round" />
-      <Figure x={220} y={226} s={0.66} top="#8D6F9E" bottom="#2E2228" hairStyle="braid" pose="hold" />
-      <Path d="M290,204 L296,176" stroke={BAMBOO} strokeWidth={1.4} />
-      <Lantern x={298} y={172} s={0.9} color="#E46A4A" glow={c.p.glow} kind="carp" />
-      <Figure x={284} y={226} s={0.62} top="#E2C26A" bottom="#2E2228" hairStyle="short" pose="hold" />
+      <M a={hops(1.6, [[0, 0.12], [0.25, 0.37], [0.5, 0.62], [0.75, 0.87]], 0.04)} o={[84, 226]}>
+        <Figure x={84} y={226} s={0.66} top="#5E8C7A" bottom="#2E2228" hairStyle="topknot" pose="hold" />
+        <Ellipse cx={90} cy={208} rx={8} ry={6} fill={RED} />
+        <Ellipse cx={90} cy={203} rx={8} ry={2.4} fill="#F2DEB8" />
+      </M>
+      <M a={bob(1.5, 3)}>
+        <M a={sway(5, 1)} o={[162, 204]}>
+          <StarLantern x={168} y={160} s={1.4} stick={[162, 204]} flame={candle} />
+        </M>
+        <Figure x={156} y={226} s={0.7} {...MAI} pose="hold" />
+      </M>
+      <M a={bob(1.5, 3, 0.33)}>
+        <M a={sway(6, 1, 0.3)} o={[226, 204]}>
+          <Path d="M226,204 L232,176" stroke={BAMBOO} strokeWidth={1.4} />
+          <Lantern x={232} y={172} s={0.9} color="#E7A14A" glow={c.p.glow} kind="round" />
+        </M>
+        <Figure x={220} y={226} s={0.66} top="#8D6F9E" bottom="#2E2228" hairStyle="braid" pose="hold" />
+      </M>
+      <M a={bob(1.5, 3, 0.66)}>
+        <M a={sway(6, 1, 0.6)} o={[290, 204]}>
+          <Path d="M290,204 L296,176" stroke={BAMBOO} strokeWidth={1.4} />
+          <Lantern x={298} y={172} s={0.9} color="#E46A4A" glow={c.p.glow} kind="carp" />
+        </M>
+        <Figure x={284} y={226} s={0.62} top="#E2C26A" bottom="#2E2228" hairStyle="short" pose="hold" />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -273,15 +328,29 @@ const pages = [
     <G>
       <NightSky c={c} moon={[300, 40, 20]} seed={61} />
       <Riverside c={c} y={110} riverY={118} seed={62} />
-      <FlowerLantern x={60} y={150} />
-      <FlowerLantern x={300} y={162} color="#F2C46A" />
+      <M a={both(bob(1, 1), sway(4, 1))} o={[60, 150]}>
+        <FlowerLantern x={60} y={150} />
+      </M>
+      <M a={both(bob(1, 1, 0.5), sway(4, 1, 0.5))} o={[300, 162]}>
+        <FlowerLantern x={300} y={162} color="#F2C46A" />
+      </M>
       <Rect x={0} y={180} width={c.W} height={66} fill={c.p.ground} />
       <Glow c={c} name="share" cx={184} cy={150} r={80} color={c.p.glow} opacity={0.5} />
-      <Figure x={130} y={226} s={0.9} {...MAI} pose="out" />
-      <StarLantern x={172} y={150} s={1.6} stick={[148, 195]} />
-      <Lantern x={200} y={160} s={1.2} color="#E46A4A" glow={c.p.glow} kind="carp" />
-      <Path d="M217,201 L206,166" stroke={BAMBOO} strokeWidth={1.4} />
-      <Figure x={232} y={226} s={0.72} {...BOY} pose="out" flip />
+      <M a={track([0, 0.1, 0.3, 0.65, 0.85, 1], { x: [0, 0, 5, 5, 0, 0] })}>
+        <M a={track([0, 0.1, 0.3, 0.65, 0.85, 1], { r: [0, 0, 3, 3, 0, 0] })} o={[130, 226]}>
+          <Figure x={130} y={226} s={0.9} {...MAI} pose="out" />
+        </M>
+        <M a={track([0, 0.1, 0.3, 0.65, 0.85, 1], { r: [0, 0, 6, 6, 0, 0] })} o={[148, 195]}>
+          <StarLantern x={172} y={150} s={1.6} stick={[148, 195]} flame={candle} />
+        </M>
+      </M>
+      <M a={track([0, 0.35, 0.5, 0.62, 0.74, 0.86, 1], { r: [0, 0, 8, -6, 6, 0, 0] })} o={[217, 201]}>
+        <Lantern x={200} y={160} s={1.2} color="#E46A4A" glow={c.p.glow} kind="carp" />
+        <Path d="M217,201 L206,166" stroke={BAMBOO} strokeWidth={1.4} />
+      </M>
+      <M a={hops(5, [[0.5, 0.66], [0.7, 0.86]])} o={[232, 226]}>
+        <Figure x={232} y={226} s={0.72} {...BOY} pose="out" flip />
+      </M>
       <Finish c={c} vignette={0.36} />
     </G>
   ),
@@ -291,15 +360,27 @@ const pages = [
       <NightSky c={c} moon={[90, 46, 24]} seed={71} />
       <Water c={c} y={130} top={RIVER[0]} bottom={RIVER[1]} shimmer={MOON} name="river7" seed={72} />
       <Ellipse cx={90} cy={150} rx={20} ry={3} fill={MOON} opacity={0.35} />
-      <FlowerLantern x={60} y={168} s={0.8} />
-      <FlowerLantern x={150} y={158} s={0.7} color="#F2C46A" />
+      <M a={both(bob(0.8, 1), sway(4, 1))} o={[60, 168]}>
+        <FlowerLantern x={60} y={168} s={0.8} />
+      </M>
+      <M a={both(bob(0.8, 1, 0.4), sway(4, 1, 0.4))} o={[150, 158]}>
+        <FlowerLantern x={150} y={158} s={0.7} color="#F2C46A" />
+      </M>
       <Shophouse x={318} y={196} s={1.3} night lit={c.p.glow} lantern />
       <Glow c={c} name="home" cx={318} cy={176} r={60} color={c.p.glow} opacity={0.4} />
       <Path d="M-10,196 Q180,184 370,196 L370,250 L-10,250 Z" fill={c.p.ground} />
-      <Grandma x={210} y={222} s={1.1} />
-      <Figure x={180} y={224} s={0.74} {...MAI} pose="out" />
-      <Path d="M190.4,199 Q196,201 199,200" stroke={BA.top} strokeWidth={2} strokeLinecap="round" fill="none" />
-      <StarLantern x={160} y={176} s={1.3} stick={[165, 199]} />
+      <M a={track([0, 0.82, 0.92, 0.93, 1], { x: [0, 22, 24, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        <M a={bob(1, 4)}>
+          <Grandma x={210} y={222} s={1.1} />
+        </M>
+        <M a={bob(1.2, 4, 0.12)}>
+          <Figure x={180} y={224} s={0.74} {...MAI} pose="out" />
+          <Path d="M190.4,199 Q196,201 199,200" stroke={BA.top} strokeWidth={2} strokeLinecap="round" fill="none" />
+          <M a={sway(5, 2)} o={[165, 199]}>
+            <StarLantern x={160} y={176} s={1.3} stick={[165, 199]} flame={candle} />
+          </M>
+        </M>
+      </M>
       <Finish c={c} vignette={0.38} />
     </G>
   ),

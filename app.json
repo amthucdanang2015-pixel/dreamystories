@@ -2,13 +2,14 @@
   "expo": {
     "name": "Dreamy Stories",
     "slug": "storymoon",
-    "version": "1.0.6",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.lwl.storymoon",
+      "buildNumber": "4",
       "privacyManifests": {
         "NSPrivacyAccessedAPITypes": [
           {
@@ -34,7 +35,7 @@
         "NSPrivacyTracking": false
       },
       "infoPlist": {
-        "UIStatusBarStyle": "UIStatusBarStyleDarkContent"
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent"
       }
     },
     "android": {
@@ -51,17 +52,17 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F3E9",
+          "backgroundColor": "#121452",
           "resizeMode": "contain",
           "ios": {
-            "image": "./assets/images/splash-logo.png",
+            "image": "./assets/images/splash-icon.png",
             "imageWidth": 300,
-            "backgroundColor": "#F7F3E9"
+            "backgroundColor": "#121452"
           },
           "android": {
-            "image": "./assets/images/splash-logo-android.png",
+            "image": "./assets/images/splash-icon.png",
             "imageWidth": 192,
-            "backgroundColor": "#F7F3E9"
+            "backgroundColor": "#121452"
           }
         }
       ],

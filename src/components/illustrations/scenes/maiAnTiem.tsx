@@ -23,6 +23,7 @@ import {
   WaveBand,
   rng,
 } from '../kit';
+import { M, both, bob, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -349,25 +350,43 @@ const pages = [
       <Cloud x={80} y={44} s={0.8} color="#FFFFFF" opacity={0.85} />
       <Glow c={c} name="palace" cx={262} cy={140} r={90} color={c.p.glow} opacity={0.5} />
       <Pavilion x={262} y={176} s={1.25} roof="#B8463A" pillar="#8A3A2E" wall="#F2DEB8" trim="#E2B64B" />
-      <Figure x={262} y={170} s={0.6} {...KING} sitting />
+      {/* The king listens from his pavilion with a slow nod. */}
+      <M a={track([0, 0.55, 0.7, 0.85, 1], { r: [0, 0, 3, 0, 0] })} o={[262, 170]}>
+        <Figure x={262} y={170} s={0.6} {...KING} sitting />
+      </M>
       <Rect x={0} y={174} width={c.W} height={70} fill="#9CC46A" />
       <Path d="M150,244 Q170,206 220,178 L246,178 Q214,210 214,244 Z" fill="#E8D8B0" />
       {/* lotus pond */}
       <Ellipse cx={70} cy={212} rx={64} ry={16} fill="#6CB8D6" />
-      <Lotus x={50} y={212} s={0.9} color="#F2A6B8" leaf="#5E9A4A" />
-      <Lotus x={92} y={216} s={0.8} color="#F2A6B8" leaf="#5E9A4A" bloom={false} />
+      <M a={bob(0.8, 1)}>
+        <Lotus x={50} y={212} s={0.9} color="#F2A6B8" leaf="#5E9A4A" />
+      </M>
+      <M a={bob(0.8, 1, 0.3)}>
+        <Lotus x={92} y={216} s={0.8} color="#F2A6B8" leaf="#5E9A4A" bloom={false} />
+      </M>
       <Palm x={28} y={180} s={1.1} trunk="#8A6A4A" leaf="#5E9A4A" kind="areca" />
       <Palm x={340} y={182} s={1.05} trunk="#8A6A4A" leaf="#5E9A4A" kind="areca" lean={-6} />
       {[[300, 196], [318, 204], [190, 190]].map(([fx, fy], i) => (
         <Circle key={i} cx={fx} cy={fy} r={3} fill={i % 2 ? '#F2C26A' : c.p.accent} />
       ))}
-      <Tiem x={150} y={212} s={1.15} pose="hold" />
-      <Hoe x={160} y={208} s={1.1} rot={10} />
-      {/* thought puff */}
-      <Circle cx={170} cy={124} r={2.4} fill="#FFFFFF" opacity={0.85} />
-      <Circle cx={178} cy={114} r={3.6} fill="#FFFFFF" opacity={0.85} />
-      <Ellipse cx={196} cy={98} rx={16} ry={11} fill="#FFFFFF" opacity={0.9} />
-      <Sprout x={196} y={104} s={1.1} />
+      {/* An Tiêm leans on his hoe, thinking, and nods to himself. */}
+      <M a={track([0, 0.2, 0.45, 0.6, 0.75, 1], { r: [0, 0, -3, -3, 1, 0] })} o={[150, 212]}>
+        <Tiem x={150} y={212} s={1.15} pose="hold" />
+        <Hoe x={160} y={208} s={1.1} rot={10} />
+      </M>
+      {/* thought puff: the bubbles pop up in turn, and the sprout in it wiggles */}
+      <M a={track([0, 0.08, 0.16, 1], { s: [1, 0.6, 1, 1] })} o={[170, 124]}>
+        <Circle cx={170} cy={124} r={2.4} fill="#FFFFFF" opacity={0.85} />
+      </M>
+      <M a={track([0, 0.14, 0.24, 1], { s: [1, 0.6, 1, 1] })} o={[178, 114]}>
+        <Circle cx={178} cy={114} r={3.6} fill="#FFFFFF" opacity={0.85} />
+      </M>
+      <M a={both(track([0, 0.2, 0.32, 1], { s: [1, 0.9, 1, 1] }), bob(1, 1))} o={[196, 98]}>
+        <Ellipse cx={196} cy={98} rx={16} ry={11} fill="#FFFFFF" opacity={0.9} />
+        <M a={sway(10, 2)} o={[196, 104]}>
+          <Sprout x={196} y={104} s={1.1} />
+        </M>
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -378,19 +397,37 @@ const pages = [
       <Cloud x={250} y={50} s={1} color="#FFFFFF" opacity={0.85} />
       <Cloud x={70} y={36} s={0.6} color="#FFFFFF" opacity={0.7} />
       <Water c={c} y={112} top={SEA_TOP} bottom={SEA_DEEP} shimmer="#E8F8FF" name="sea" seed={21} />
-      <SeaSparkles c={c} y={118} seed={22} count={10} />
-      <Boat x={290} y={130} s={0.8} hull="#7A5A3A" sail="#E9DCC0" />
-      <Path d="M240,134 q-10,2 -20,0 M248,140 q-14,2 -26,0" stroke="#FFFFFF" strokeWidth={1.2} fill="none" opacity={0.6} />
+      <M a={flicker(0.5, 2)}>
+        <SeaSparkles c={c} y={118} seed={22} count={10} />
+      </M>
+      {/* The small boat sails away over the waves and fades into the distance. */}
+      <M a={track([0, 0.75, 0.88, 0.89, 1], { x: [0, 24, 28, 0, 0], y: [0, -3, -3, 0, 0], s: [1, 0.9, 0.88, 1, 1], o: [1, 1, 0, 0, 1] })} o={[290, 130]}>
+        <M a={both(sway(3, 3), bob(1, 3))} o={[290, 130]}>
+          <Boat x={290} y={130} s={0.8} hull="#7A5A3A" sail="#E9DCC0" />
+        </M>
+        <M a={flicker(0.4, 3)}>
+          <Path d="M240,134 q-10,2 -20,0 M248,140 q-14,2 -26,0" stroke="#FFFFFF" strokeWidth={1.2} fill="none" opacity={0.6} />
+        </M>
+      </M>
       {/* the bare island */}
       <Path d="M-20,250 L-20,176 Q60,150 150,156 Q220,162 252,196 Q262,214 250,250 Z" fill="#F6EEDC" />
       <Path d="M-20,250 L-20,184 Q60,160 148,164 Q212,170 240,200 Q250,220 238,250 Z" fill={c.p.ground} />
       <Path d="M30,210 Q90,196 160,206" stroke={c.p.groundDeep} strokeWidth={1.4} fill="none" opacity={0.5} />
       <Rocks x={40} y={180} s={1.1} />
       <Rocks x={196} y={202} s={0.8} />
-      <Tiem x={110} y={206} s={0.95} pose="wave" />
-      <Wife x={136} y={208} s={0.9} />
-      <Boy x={92} y={210} s={0.6} />
-      <Girl x={154} y={210} s={0.56} pose="hold" />
+      {/* An Tiêm waves goodbye; the family huddles close and watches it go. */}
+      <M a={sway(4, 3)} o={[110, 206]}>
+        <Tiem x={110} y={206} s={0.95} pose="wave" />
+      </M>
+      <M a={track([0, 0.3, 0.6, 0.9, 1], { r: [0, 2, 2, 0, 0] })} o={[136, 208]}>
+        <Wife x={136} y={208} s={0.9} />
+      </M>
+      <M a={hops(3, [[0.4, 0.58]])} o={[92, 210]}>
+        <Boy x={92} y={210} s={0.6} />
+      </M>
+      <M a={sway(2, 1, 0.5)} o={[154, 210]}>
+        <Girl x={154} y={210} s={0.56} pose="hold" />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -405,15 +442,29 @@ const pages = [
       <Palm x={330} y={170} s={1.2} trunk={PALM_TRUNK} leaf={PALM_LEAF} kind="coconut" lean={-10} />
       <DriftHut x={120} y={190} s={1.15} building />
       {/* a log being lifted onto the wall */}
-      <Rect x={124} y={154} width={66} height={5.4} rx={2.7} fill={DRIFT} transform="rotate(-8 157 157)" />
-      <Tiem x={186} y={200} s={1.05} pose="up" flip />
-      {/* tiny garden rows */}
-      {[0, 1, 2].map((row) =>
-        [0, 1, 2, 3].map((k) => <Sprout key={`${row}-${k}`} x={222 + k * 14 + row * 4} y={200 + row * 10} s={0.9} />)
-      )}
-      <Girl x={290} y={226} s={0.62} pose="hold" flip />
-      <Wife x={64} y={220} s={0.92} pose="hold" />
-      <Boy x={92} y={224} s={0.6} pose="out" />
+      {/* An Tiêm heaves the log up and settles it onto the wall. */}
+      <M a={track([0, 0.15, 0.45, 0.6, 0.8, 1], { y: [0, 0, -6, -6, 0, 0], r: [0, 0, -3, 0, 0, 0] })} o={[186, 157]}>
+        <Rect x={124} y={154} width={66} height={5.4} rx={2.7} fill={DRIFT} transform="rotate(-8 157 157)" />
+      </M>
+      <M a={track([0, 0.15, 0.45, 0.6, 0.8, 1], { y: [0, 0, -3, -3, 0, 0], sy: [1, 0.97, 1.03, 1.03, 1, 1] })} o={[186, 200]}>
+        <Tiem x={186} y={200} s={1.05} pose="up" flip />
+      </M>
+      {/* tiny garden rows: the sprouts stretch up, row by row */}
+      {[0, 1, 2].map((row) => (
+        <M key={row} a={track([0, 0.2 + row * 0.15, 0.4 + row * 0.15, 0.6 + row * 0.15, 1], { sy: [1, 1, 1.18, 1, 1] })} o={[243 + row * 4, 200 + row * 10]}>
+          {[0, 1, 2, 3].map((k) => <Sprout key={`${row}-${k}`} x={222 + k * 14 + row * 4} y={200 + row * 10} s={0.9} />)}
+        </M>
+      ))}
+      <M a={track([0, 0.3, 0.5, 0.7, 1], { r: [0, 0, -6, 0, 0] })} o={[290, 226]}>
+        <Girl x={290} y={226} s={0.62} pose="hold" flip />
+      </M>
+      {/* Wife bends to gather shells; the boy hops to show her one. */}
+      <M a={track([0, 0.1, 0.3, 0.5, 0.65, 1], { r: [0, 0, 8, 8, 0, 0] })} o={[64, 220]}>
+        <Wife x={64} y={220} s={0.92} pose="hold" />
+      </M>
+      <M a={hops(5, [[0.55, 0.75], [0.8, 0.97]])} o={[92, 224]}>
+        <Boy x={92} y={224} s={0.6} pose="out" />
+      </M>
       {[[74, 196], [100, 230], [40, 228], [116, 222]].map(([sx, sy], i) => (
         <Shell key={i} x={sx} y={sy} s={1.2} color={i % 2 ? '#F6C9B8' : '#F2E2C8'} />
       ))}
@@ -425,25 +476,38 @@ const pages = [
     <G>
       <Sky c={c} top="#6DBCE0" bottom="#E6F3F0" />
       <Glow c={c} name="sun" cx={300} cy={40} r={70} color={c.p.glow} opacity={0.6} />
-      <Gull x={120} y={52} s={1.3} />
-      <Gull x={176} y={36} s={1.0} up={false} />
-      <Gull x={218} y={66} s={1.1} />
-      <Gull x={80} y={84} s={0.7} up={false} />
+      {/* The seabirds glide and bob in a loose circle. */}
+      <M a={both(drift(8, -2), bob(2, 2))}>
+        <Gull x={120} y={52} s={1.3} />
+      </M>
+      <M a={both(drift(-6, 2), bob(2, 2, 0.25))}>
+        <Gull x={176} y={36} s={1.0} up={false} />
+      </M>
+      <M a={both(drift(6, 2), bob(2.5, 2, 0.5))}>
+        <Gull x={218} y={66} s={1.1} />
+      </M>
+      <M a={both(drift(-8, -2), bob(1.5, 2, 0.75))}>
+        <Gull x={80} y={84} s={0.7} up={false} />
+      </M>
+      {/* Little black seeds tumble down one after another. */}
       {[[124, 74], [130, 96], [178, 58], [184, 84], [220, 90], [214, 118], [190, 112], [140, 120]].map(([sx, sy], i) => (
-        <G key={i}>
+        <M key={i} a={track([0, i * 0.04, i * 0.04 + 0.55, i * 0.04 + 0.62, i * 0.04 + 0.64, 1], { y: [0, 0, 14, 16, 0, 0], o: [1, 1, 1, 0, 0, 1] })}>
           <Path d={`M${sx},${sy - 10} L${sx},${sy - 4}`} stroke="#1E3A4C" strokeWidth={0.8} strokeDasharray="1.5,2" opacity={0.4} />
           <Seed x={sx} y={sy} s={1.1} />
-        </G>
+        </M>
       ))}
       <Water c={c} y={150} top={SEA_TOP} bottom={SEA_DEEP} shimmer="#E8F8FF" name="sea" seed={41} />
       <Beach c={c} y={168} seed={42} />
       <Palm x={34} y={192} s={1.1} trunk={PALM_TRUNK} leaf={PALM_LEAF} kind="coconut" lean={10} />
-      <Tiem x={180} y={214} s={1.3} sitting pose="hold" />
+      {/* An Tiêm leans down to pick up the seeds, then sits up to look at them. */}
+      <M a={track([0, 0.15, 0.35, 0.5, 0.7, 0.85, 1], { r: [0, 0, 8, 8, 0, -2, 0] })} o={[180, 214]}>
+        <Tiem x={180} y={214} s={1.3} sitting pose="hold" />
+        <Seed x={191} y={186} s={1} />
+        <Seed x={195} y={185} s={1} />
+      </M>
       {[[204, 210], [214, 216], [226, 208], [150, 220]].map(([sx, sy], i) => (
         <Seed key={i} x={sx} y={sy} s={1.1} />
       ))}
-      <Seed x={191} y={186} s={1} />
-      <Seed x={195} y={185} s={1} />
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -457,19 +521,31 @@ const pages = [
       <Rect x={0} y={160} width={c.W} height={90} fill="#D9BC86" opacity={0.6} />
       <Palm x={330} y={150} s={0.9} trunk={PALM_TRUNK} leaf={PALM_LEAF} kind="coconut" lean={-6} />
       {/* left: sprouts being watered */}
-      {[52, 70, 88].map((sx) => (
-        <Sprout key={sx} x={sx} y={210} s={1.3} />
+      {/* Each sprout perks up as the water reaches it. */}
+      {[52, 70, 88].map((sx, i) => (
+        <M key={sx} a={track([0, 0.5 - i * 0.15, 0.62 - i * 0.15, 0.8 - i * 0.15, 1], { sy: [1, 1, 1.15, 1, 1] })} o={[sx, 210]}>
+          <Sprout x={sx} y={210} s={1.3} />
+        </M>
       ))}
-      <Tiem x={110} y={216} s={1.1} pose="out" flip />
-      <Path d="M88,178 Q94,186 102,180 Q98,174 88,178 Z" fill="#6A4A2E" />
-      <Path d="M90,184 q-2,8 -4,14 M94,185 q-1,8 -2,14" stroke="#9FD8E8" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+      {/* An Tiêm tips the coconut-shell scoop along the row; the water trickles down. */}
+      <M a={track([0, 0.15, 0.5, 0.75, 1], { x: [0, 0, -6, -6, 0], r: [0, 0, -2, -2, 0] })} o={[110, 216]}>
+        <Tiem x={110} y={216} s={1.1} pose="out" flip />
+        <M a={sway(6, 3)} o={[96, 180]}>
+          <Path d="M88,178 Q94,186 102,180 Q98,174 88,178 Z" fill="#6A4A2E" />
+        </M>
+        <M a={both(bob(-1.5, 4), flicker(0.4, 4))}>
+          <Path d="M90,184 q-2,8 -4,14 M94,185 q-1,8 -2,14" stroke="#9FD8E8" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+        </M>
+      </M>
       {/* right: vines and melons */}
       <Vine pts={[[140, 210], [170, 196], [204, 206], [240, 190], [276, 204], [316, 192], [350, 206]]} seed={53} />
       <Vine pts={[[160, 226], [200, 228], [240, 222], [290, 230], [340, 224]]} seed={54} />
-      <Melon x={196} y={214} r={13} rot={-6} />
-      <Melon x={252} y={204} r={17} rot={8} />
-      <Melon x={304} y={218} r={19} />
-      <Melon x={270} y={232} r={12} rot={-12} />
+      {/* The big striped melons swell, one after another, heavy on the vines. */}
+      {([[196, 214, 13, -6], [252, 204, 17, 8], [304, 218, 19, 0], [270, 232, 12, -12]] as const).map(([mx, my, mr, rot], i) => (
+        <M key={i} a={track([0, 0.1 + i * 0.18, 0.25 + i * 0.18, 0.4 + i * 0.18, 1], { s: [1, 1, 1.06, 1, 1] })} o={[mx, my + mr]}>
+          <Melon x={mx} y={my} r={mr} rot={rot} />
+        </M>
+      ))}
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -487,14 +563,25 @@ const pages = [
       <Palm x={26} y={180} s={1.3} trunk="#7A5A40" leaf="#3E7A46" kind="coconut" lean={10} />
       <MelonHalf x={180} y={196} r={22} />
       <Melon x={152} y={206} r={10} rot={-10} />
-      <Tiem x={112} y={216} s={1.12} sitting pose="hold" />
-      <Slice x={128} y={178} s={1.1} rot={10} />
-      <Wife x={250} y={216} s={1.04} sitting pose="hold" flip />
-      <Slice x={232} y={182} s={1} rot={-10} />
-      <Boy x={146} y={232} s={0.8} pose="up" />
-      <Slice x={157} y={186} s={0.8} rot={20} />
-      <Girl x={212} y={232} s={0.76} pose="up" flip />
-      <Slice x={202} y={186} s={0.8} rot={-20} />
+      {/* Everyone takes big happy bites; the children bounce with laughter. */}
+      <M a={track([0, 0.15, 0.25, 0.35, 0.6, 0.7, 0.8, 1], { r: [0, 0, 3, 0, 0, 3, 0, 0] })} o={[112, 216]}>
+        <Tiem x={112} y={216} s={1.12} sitting pose="hold" />
+        <M a={track([0, 0.15, 0.25, 0.35, 0.6, 0.7, 0.8, 1], { y: [0, 0, -2, 0, 0, -2, 0, 0] })}>
+          <Slice x={128} y={178} s={1.1} rot={10} />
+        </M>
+      </M>
+      <M a={track([0, 0.35, 0.45, 0.55, 0.85, 0.92, 1], { r: [0, 0, -3, 0, 0, -3, 0] })} o={[250, 216]}>
+        <Wife x={250} y={216} s={1.04} sitting pose="hold" flip />
+        <Slice x={232} y={182} s={1} rot={-10} />
+      </M>
+      <M a={both(hops(4, [[0.05, 0.25], [0.5, 0.7]]), sway(2, 2))} o={[146, 232]}>
+        <Boy x={146} y={232} s={0.8} pose="up" />
+        <Slice x={157} y={186} s={0.8} rot={20} />
+      </M>
+      <M a={both(hops(4, [[0.25, 0.45], [0.72, 0.92]]), sway(2, 2, 0.5))} o={[212, 232]}>
+        <Girl x={212} y={232} s={0.76} pose="up" flip />
+        <Slice x={202} y={186} s={0.8} rot={-20} />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -504,21 +591,39 @@ const pages = [
       <Sky c={c} top={c.p.sky} bottom="#F6E2C6" />
       <Cloud x={200} y={46} s={0.9} color="#FFFFFF" opacity={0.85} />
       <Water c={c} y={116} top={SEA_TOP} bottom={SEA_DEEP} shimmer="#E8F8FF" name="sea" seed={71} />
-      <SeaSparkles c={c} y={120} seed={72} count={10} />
-      <TradeBoat x={276} y={146} s={0.95} flip />
-      <Gull x={300} y={54} s={0.7} />
+      <M a={flicker(0.5, 2, 0.25)}>
+        <SeaSparkles c={c} y={120} seed={72} count={10} />
+      </M>
+      {/* The trading boat glides in toward the shore, rocking on the swell. */}
+      <M a={track([0, 0.5, 1], { x: [0, -10, 0] })} o={[276, 146]}>
+        <M a={both(sway(2, 2), bob(1.2, 2))} o={[276, 146]}>
+          <TradeBoat x={276} y={146} s={0.95} flip />
+        </M>
+      </M>
+      <M a={both(drift(-10, 4), bob(2, 3))}>
+        <Gull x={300} y={54} s={0.7} />
+      </M>
       {/* bobbing melons heading out */}
       {[[180, 150, 9], [214, 166, 8], [150, 176, 10]].map(([mx, my, mr], i) => (
-        <G key={i}>
-          <Melon x={mx} y={my} r={mr} rot={i * 10} />
+        <M key={i} a={both(drift(6, -2), bob(1.6, 2, i * 0.3))} o={[mx, my]}>
+          <M a={sway(8, 2, i * 0.3)} o={[mx, my]}>
+            <Melon x={mx} y={my} r={mr} rot={i * 10} />
+          </M>
           <Path d={`M${mx - mr - 6},${my + mr * 0.6} q${mr + 6},4 ${mr * 2 + 12},0`} stroke="#E8F8FF" strokeWidth={1.4} fill="none" opacity={0.8} />
-        </G>
+        </M>
       ))}
       <Path d="M-20,250 L-20,188 Q60,178 120,196 Q150,206 160,250 Z" fill="#F6EEDC" />
       <Path d="M-20,250 L-20,194 Q60,186 116,202 Q140,212 148,250 Z" fill={c.p.ground} />
-      <WaveBand c={c} y={210} amp={3} len={40} color="#8FD6F0" opacity={0.35} />
-      <Tiem x={96} y={222} s={1.15} pose="out" />
-      <Melon x={118} y={190} r={9} />
+      <M a={drift(6, 0, 1)}>
+        <WaveBand c={c} y={210} amp={3} len={40} color="#8FD6F0" opacity={0.35} />
+      </M>
+      {/* An Tiêm leans out and sets another melon on the water. */}
+      <M a={track([0, 0.15, 0.4, 0.6, 0.8, 1], { r: [0, 0, 6, 6, 0, 0] })} o={[96, 222]}>
+        <Tiem x={96} y={222} s={1.15} pose="out" />
+        <M a={track([0, 0.4, 0.6, 0.7, 0.8, 1], { x: [0, 0, 4, 4, 0, 0], y: [0, 0, 3, 3, 0, 0] })} o={[118, 190]}>
+          <Melon x={118} y={190} r={9} />
+        </M>
+      </M>
       <MelonBasket x={46} y={222} s={1.1} />
       <Finish c={c} vignette={0.18} />
     </G>
@@ -531,22 +636,39 @@ const pages = [
       <Pavilion x={180} y={176} s={1.7} roof="#B8463A" pillar="#8A3A2E" wall="#F2DEB8" trim="#E2B64B" />
       <Path d="M164,176 L164,148 Q180,136 196,148 L196,176 Z" fill="#6A2E26" />
       {/* red festival banners */}
-      {[96, 264].map((bx) => (
+      {[96, 264].map((bx, i) => (
         <G key={bx}>
           <Rect x={bx - 1} y={92} width={2} height={84} fill="#6A4A2E" />
-          <Path d={`M${bx + 1},94 L${bx + 16},98 L${bx + 1},112 Z`} fill={c.p.accent} />
+          {/* the banners flutter in the breeze */}
+          <M a={track([0, 0.25, 0.5, 0.75, 1], { sx: [1, 0.88 + i * 0.02, 1, 0.9, 1], r: [0, 3, 0, 2, 0] })} o={[bx + 1, 103]}>
+            <Path d={`M${bx + 1},94 L${bx + 16},98 L${bx + 1},112 Z`} fill={c.p.accent} />
+          </M>
         </G>
       ))}
       <Rect x={0} y={176} width={c.W} height={70} fill="#D9C49A" />
       <Path d="M120,246 L150,176 L210,176 L240,246 Z" fill="#E9DCC0" />
       <Palm x={30} y={190} s={1.1} trunk="#8A6A4A" leaf="#5E9A4A" kind="areca" />
       <Palm x={334} y={190} s={1.1} trunk="#8A6A4A" leaf="#5E9A4A" kind="areca" />
-      <Figure x={226} y={214} s={1.12} {...KING} pose="out" flip />
-      <MelonBasket x={182} y={218} s={1.2} />
-      <Tiem x={150} y={218} s={1.1} pose="out" />
-      <Wife x={118} y={218} s={1.02} />
-      <Boy x={92} y={222} s={0.68} pose="wave" />
-      <Girl x={68} y={222} s={0.64} pose="hold" />
+      {/* The king leans in to welcome them; An Tiêm lifts the basket of melons to him. */}
+      <M a={track([0, 0.4, 0.55, 0.8, 1], { r: [0, 0, -4, -4, 0] })} o={[226, 214]}>
+        <Figure x={226} y={214} s={1.12} {...KING} pose="out" flip />
+      </M>
+      <M a={track([0, 0.1, 0.35, 0.7, 0.9, 1], { y: [0, 0, -4, -4, 0, 0], x: [0, 0, 2, 2, 0, 0] })} o={[182, 218]}>
+        <MelonBasket x={182} y={218} s={1.2} />
+      </M>
+      <M a={track([0, 0.1, 0.35, 0.7, 0.9, 1], { r: [0, 0, 3, 3, 0, 0] })} o={[150, 218]}>
+        <Tiem x={150} y={218} s={1.1} pose="out" />
+      </M>
+      {/* The family bows; the boy waves and his sister hops for joy. */}
+      <M a={track([0, 0.3, 0.45, 0.65, 0.8, 1], { r: [0, 0, 6, 6, 0, 0] })} o={[118, 218]}>
+        <Wife x={118} y={218} s={1.02} />
+      </M>
+      <M a={sway(5, 3)} o={[92, 222]}>
+        <Boy x={92} y={222} s={0.68} pose="wave" />
+      </M>
+      <M a={hops(4, [[0.15, 0.35], [0.6, 0.8]])} o={[68, 222]}>
+        <Girl x={68} y={222} s={0.64} pose="hold" />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),

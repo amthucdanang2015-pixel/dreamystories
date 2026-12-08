@@ -21,6 +21,7 @@ import {
   Sun,
   rng,
 } from '../kit';
+import { M, MotionFn, both, bob, delay, drift, flicker, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -48,7 +49,7 @@ type TortPose = 'walk' | 'munch' | 'smile' | 'cheer' | 'shake';
 // ─── Local helpers ────────────────────────────────────────────
 
 /** Lanky hare. Faces right; (x, y) = feet. */
-function Hare({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: number; s?: number; flip?: boolean; pose?: HarePose }) {
+function Hare({ x, y, s = 1, flip = false, pose = 'stand', ears: earMotion }: { x: number; y: number; s?: number; flip?: boolean; pose?: HarePose; ears?: MotionFn }) {
   const run = pose === 'run';
   const sit = pose === 'laugh' || pose === 'droop';
   const tilt = run ? 'rotate(24 0 -20)' : pose === 'bounce' ? 'rotate(-6 0 -20)' : undefined;
@@ -82,8 +83,10 @@ function Hare({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: num
           {/* ears pivot from the top of the head */}
           {ears.map((a, i) => (
             <G key={i} transform={`translate(${4 + i * 3},${-48 + lift}) rotate(${a})`}>
-              <Ellipse cx={0} cy={-15} rx={3.8} ry={16} fill={HARE} />
-              <Ellipse cx={0} cy={-15} rx={1.8} ry={12} fill={EAR_PINK} />
+              <M a={earMotion && delay(earMotion, i * 0.06)}>
+                <Ellipse cx={0} cy={-15} rx={3.8} ry={16} fill={HARE} />
+                <Ellipse cx={0} cy={-15} rx={1.8} ry={12} fill={EAR_PINK} />
+              </M>
             </G>
           ))}
           {/* head */}
@@ -131,7 +134,7 @@ function Hare({ x, y, s = 1, flip = false, pose = 'stand' }: { x: number; y: num
 }
 
 /** Small round tortoise with patterned olive shell and a leaf on top. Faces right; (x, y) = feet. */
-function Tortoise({ x, y, s = 1, flip = false, pose = 'walk' }: { x: number; y: number; s?: number; flip?: boolean; pose?: TortPose }) {
+function Tortoise({ x, y, s = 1, flip = false, pose = 'walk', head }: { x: number; y: number; s?: number; flip?: boolean; pose?: TortPose; head?: MotionFn }) {
   const headY = pose === 'cheer' ? -16 : -10;
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
@@ -144,6 +147,7 @@ function Tortoise({ x, y, s = 1, flip = false, pose = 'walk' }: { x: number; y: 
       ) : null}
       <Path d="M-15,-5 L-21,-3 L-15,-2 Z" fill={TORT_SKIN} />
       {/* head & neck */}
+      <M a={head} o={[10, -8]}>
       <Path d={`M10,-8 Q16,${headY - 2} 20,${headY}`} stroke={TORT_SKIN} strokeWidth={6} fill="none" strokeLinecap="round" />
       <Circle cx={21} cy={headY - 1} r={6} fill={TORT_SKIN} />
       <Path d={`M20,${headY - 4} q2.4,-1.6 4.4,0`} stroke={EYE} strokeWidth={1.2} fill="none" strokeLinecap="round" />
@@ -152,6 +156,7 @@ function Tortoise({ x, y, s = 1, flip = false, pose = 'walk' }: { x: number; y: 
       <Path d={`M21,${headY + 1} q2.4,2 5,0`} stroke={EYE} strokeWidth={1} fill="none" strokeLinecap="round" />
       <Circle cx={18.6} cy={headY + 0.4} r={1.6} fill="#E58C7A" opacity={0.4} />
       {pose === 'munch' ? <Path d={`M25,${headY + 1} q8,-6 12,0 q-6,4 -12,0 Z`} fill={LEAF} /> : null}
+      </M>
       {/* shell */}
       <Path d="M-17,-5 Q-17,-27 0,-28 Q17,-27 17,-5 Z" fill={SHELL} />
       <Path d="M-6,-24 L6,-24 L9,-15 L0,-10 L-9,-15 Z" fill={SHELL_DARK} opacity={0.75} />
@@ -166,7 +171,7 @@ function Tortoise({ x, y, s = 1, flip = false, pose = 'walk' }: { x: number; y: 
 }
 
 /** Red squirrel with bushy tail, waving a little orange flag. */
-function Squirrel({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; flip?: boolean }) {
+function Squirrel({ x, y, s = 1, flip = false, flag }: { x: number; y: number; s?: number; flip?: boolean; flag?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <Path d="M-6,-4 Q-24,-8 -20,-28 Q-16,-40 -6,-36 Q-14,-28 -8,-14 Z" fill={SQUIRREL} />
@@ -175,8 +180,10 @@ function Squirrel({ x, y, s = 1, flip = false }: { x: number; y: number; s?: num
       <Circle cx={3} cy={-24} r={6} fill={SQUIRREL} />
       <Path d="M0,-29 L1,-34 L4,-29 Z" fill={SQUIRREL} />
       <Circle cx={5} cy={-25} r={1} fill={EYE} />
-      <Path d="M4,-16 L12,-32" stroke={BARK} strokeWidth={1.4} />
-      <Path d="M12,-32 L24,-28 L12,-24 Z" fill={SCARF} />
+      <M a={flag} o={[4, -16]}>
+        <Path d="M4,-16 L12,-32" stroke={BARK} strokeWidth={1.4} />
+        <Path d="M12,-32 L24,-28 L12,-24 Z" fill={SCARF} />
+      </M>
     </G>
   );
 }
@@ -394,13 +401,19 @@ const pages = [
       <Sun cx={70} cy={44} r={16} color="#FFF2B8" rays="#FFE48A" />
       <Cloud x={280} y={50} s={0.9} color="#FFFFFF" opacity={0.85} />
       <RacePath pts={[[90, 244], [150, 214], [230, 190], [300, 168], [360, 158]]} w0={70} w1={20} />
-      <Swoosh x={146} y={210} r={30} />
-      <Hare x={146} y={204} s={1.15} pose="bounce" />
+      {/* Hare boasts with two springy bounces, ears flapping; the swoosh flashes as he lands. */}
+      <M a={flicker(0.2, 2, 0.1)}>
+        <Swoosh x={146} y={210} r={30} />
+      </M>
+      <M a={both(hops(12, [[0.06, 0.34], [0.56, 0.84]]), sway(4, 2))} o={[146, 204]}>
+        <Hare x={146} y={204} s={1.15} pose="bounce" ears={sway(10, 2, 0.15)} />
+      </M>
       {/* mossy log */}
       <Rect x={214} y={196} width={64} height={16} rx={8} fill={BARK} />
       <Ellipse cx={278} cy={204} rx={6} ry={8} fill="#C9A06A" />
       <Path d="M216,198 Q240,190 264,198" stroke="#7FB04A" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <Tortoise x={252} y={226} s={1} pose="munch" flip />
+      {/* Tortoise calmly nibbles his leaf. */}
+      <Tortoise x={252} y={226} s={1} pose="munch" flip head={sway(5, 4)} />
       <Grass c={c} y={196} seed={11} color={c.p.groundDeep} count={12} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -411,11 +424,17 @@ const pages = [
       <Woods c={c} y={146} seed={9} />
       <Cloud x={100} y={46} s={0.8} color="#FFFFFF" opacity={0.85} />
       <Cloud x={270} y={36} s={0.6} color="#FFFFFF" opacity={0.7} />
-      <Hare x={130} y={210} s={1.2} pose="laugh" />
+      {/* Hare shakes with laughter, ears flopping; the "ha-ha" marks pop up in turn. */}
+      <M a={both(sway(3, 6), bob(1.5, 6))} o={[130, 210]}>
+        <Hare x={130} y={210} s={1.2} pose="laugh" ears={sway(8, 3)} />
+      </M>
       {[[100, 130], [86, 146], [168, 128]].map(([hx, hy], i) => (
-        <Path key={i} d={`M${hx},${hy} q4,-6 8,0 q4,-6 8,0`} stroke={SCARF} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.8} />
+        <M key={i} a={delay(both(bob(3, 1), flicker(0.25, 1)), i * 0.33)} o={[hx + 8, hy]}>
+          <Path d={`M${hx},${hy} q4,-6 8,0 q4,-6 8,0`} stroke={SCARF} strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.8} />
+        </M>
       ))}
-      <Tortoise x={236} y={214} s={1.3} pose="smile" flip />
+      {/* Tortoise offers the race with a slow, friendly nod. */}
+      <Tortoise x={236} y={214} s={1.3} pose="smile" flip head={track([0, 0.3, 0.45, 0.6, 0.75, 1], { r: [0, 0, 8, 0, 8, 0] })} />
       <Grass c={c} y={196} seed={13} color={c.p.groundDeep} count={14} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -429,15 +448,37 @@ const pages = [
       {/* the starting line scratched in the dirt */}
       <Path d="M120,198 Q128,214 130,226" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" opacity={0.85} />
       <Pennant x={116} y={196} s={0.9} />
-      <Squirrel x={92} y={192} s={1.1} />
-      <Tortoise x={124} y={222} s={0.95} pose="walk" />
-      <Hare x={258} y={196} s={1.05} pose="run" />
-      <Dust x={238} y={198} s={1} />
-      <Dust x={200} y={204} s={0.6} />
-      <Hedgehog x={180} y={176} s={1} />
-      <Duck x={210} y={172} s={0.9} />
-      <Duck x={224} y={174} s={0.7} />
-      <Badger x={56} y={178} s={0.9} />
+      {/* Squirrel waves the start flag. */}
+      <Squirrel x={92} y={192} s={1.1} flag={sway(16, 3)} />
+      {/* Tortoise takes his one slow step forward. */}
+      <M a={track([0, 0.15, 0.45, 0.6, 0.9, 1], { x: [0, 0, 5, 5, 0, 0], y: [0, 0, -1.5, 0, 0, 0] })} o={[124, 222]}>
+        <Tortoise x={124} y={222} s={0.95} pose="walk" head={bob(0.8, 2)} />
+      </M>
+      {/* Hare zooms off up the path, leaving puffs of dust behind. */}
+      <M a={track([0, 0.7, 0.82, 0.83, 1], { x: [0, 40, 48, 0, 0], y: [0, -6, -7, 0, 0], o: [1, 1, 0, 0, 1] })} o={[258, 196]}>
+        <M a={hops(3, [[0, 0.12], [0.14, 0.26], [0.28, 0.4], [0.42, 0.54], [0.56, 0.68]], 0)} o={[258, 196]}>
+          <Hare x={258} y={196} s={1.05} pose="run" />
+        </M>
+      </M>
+      <M a={track([0, 0.2, 0.7, 0.9, 1], { x: [0, 0, 26, 30, 0], s: [1, 1, 1.15, 1.2, 1], o: [1, 1, 0.8, 0, 1] })} o={[238, 198]}>
+        <Dust x={238} y={198} s={1} />
+      </M>
+      <M a={track([0, 0.5, 0.8, 1], { s: [1, 1.3, 1.4, 1], o: [1, 0.3, 0, 1] })} o={[200, 204]}>
+        <Dust x={200} y={204} s={0.6} />
+      </M>
+      {/* The friends cheer with little jumps. */}
+      <M a={hops(4, [[0.1, 0.3], [0.6, 0.8]])} o={[180, 176]}>
+        <Hedgehog x={180} y={176} s={1} />
+      </M>
+      <M a={hops(5, [[0.2, 0.4], [0.7, 0.9]])} o={[210, 172]}>
+        <Duck x={210} y={172} s={0.9} />
+      </M>
+      <M a={hops(4, [[0.3, 0.5], [0.8, 0.98]])} o={[224, 174]}>
+        <Duck x={224} y={174} s={0.7} />
+      </M>
+      <M a={sway(4, 2)} o={[56, 178]}>
+        <Badger x={56} y={178} s={0.9} />
+      </M>
       <Grass c={c} y={210} seed={15} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -452,8 +493,13 @@ const pages = [
         <Pennant key={i} x={px} y={py} s={ps} />
       ))}
       <Oak x={256} y={206} s={0.95} c={c} />
-      <Hare x={236} y={214} s={1.1} pose="yawn" />
-      <Path d="M262,152 q4,-4 8,0 M270,140 q3,-3 6,0" stroke={c.p.ink} strokeWidth={1} fill="none" opacity={0.4} />
+      {/* Hare stretches into a big yawn, then sags; sleepy marks drift up. */}
+      <M a={track([0, 0.15, 0.45, 0.6, 0.85, 1], { sy: [1, 1, 1.07, 1.07, 0.98, 1], r: [0, 0, -3, -3, 1, 0] })} o={[236, 214]}>
+        <Hare x={236} y={214} s={1.1} pose="yawn" ears={sway(5, 1, 0.25)} />
+      </M>
+      <M a={track([0, 0.4, 0.9, 1], { x: [0, 2, 6, 0], y: [0, -4, -12, 0], o: [0.4, 1, 0, 0.4] })}>
+        <Path d="M262,152 q4,-4 8,0 M270,140 q3,-3 6,0" stroke={c.p.ink} strokeWidth={1} fill="none" opacity={0.4} />
+      </M>
       <Grass c={c} y={206} seed={17} color={c.p.groundDeep} count={12} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -469,13 +515,23 @@ const pages = [
       <Rect x={-10} y={196} width={150} height={60} fill={c.p.ground} />
       {/* brook */}
       <Path d="M-10,206 Q60,196 140,214 L150,240 Q60,226 -10,236 Z" fill="#7CC8E2" />
-      <Path d="M20,214 q10,-3 20,0 M80,220 q10,-3 20,0" stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.7} />
+      {/* The brook babbles past the stepping stones. */}
+      <M a={track([0, 0.15, 0.85, 1], { x: [0, 2, 12, 14], o: [1, 1, 1, 0] })}>
+        <Path d="M20,214 q10,-3 20,0 M80,220 q10,-3 20,0" stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.7} />
+      </M>
       {[[30, 222], [66, 218], [102, 224]].map(([sx, sy], i) => (
         <Ellipse key={i} cx={sx} cy={sy} rx={11} ry={4} fill="#B8B4A8" />
       ))}
       <Footprints pts={[[70, 214], [100, 218], [146, 206], [162, 196], [176, 186]]} />
-      <Tortoise x={196} y={180} s={1.1} pose="walk" />
-      <Hedgehog x={276} y={170} s={1.2} flip />
+      {/* Tortoise plods steadily up the sunny hill; the hedgehog jumps to cheer him on. */}
+      <M a={track([0, 0.85, 0.92, 0.93, 1], { x: [0, 12, 13, 0, 0], y: [0, -7, -7.5, 0, 0], o: [1, 1, 0, 0, 1] })} o={[196, 180]}>
+        <M a={bob(1, 5)} o={[196, 180]}>
+          <Tortoise x={196} y={180} s={1.1} pose="walk" head={sway(3, 5)} />
+        </M>
+      </M>
+      <M a={hops(6, [[0.15, 0.35], [0.5, 0.7]])} o={[276, 170]}>
+        <Hedgehog x={276} y={170} s={1.2} flip />
+      </M>
       <LeafTree x={330} y={156} s={0.8} color="#6FAE4C" light="#B6DE84" />
       <Pennant x={226} y={172} s={0.7} />
       <Grass c={c} y={170} seed={23} color={c.p.groundDeep} count={10} />
@@ -491,14 +547,37 @@ const pages = [
       <RacePath pts={[[0, 220], [100, 208], [200, 204], [300, 196], [380, 190]]} w0={50} w1={36} />
       <Birch x={176} y={210} h={96} />
       <Birch x={262} y={206} h={92} />
-      <Ribbon x1={179} x2={259} y={168} broken />
-      <Tortoise x={222} y={214} s={1.15} pose="cheer" />
-      <Hare x={96} y={214} s={1} pose="run" />
-      <Dust x={74} y={216} s={0.9} />
-      <Hedgehog x={300} y={196} s={0.9} flip />
-      <Badger x={322} y={198} s={0.8} flip />
-      <Duck x={150} y={190} s={0.8} />
-      <Squirrel x={130} y={196} s={0.8} />
+      {/* The broken ribbon ends flutter down from the birches. */}
+      <M a={sway(6, 2)} o={[179, 168]}>
+        <Path d={`M179,168 Q199,174 213,186`} stroke={SCARF} strokeWidth={3} fill="none" strokeLinecap="round" />
+      </M>
+      <M a={sway(-6, 2, 0.2)} o={[259, 168]}>
+        <Path d={`M259,168 Q239,174 225,186`} stroke={SCARF} strokeWidth={3} fill="none" strokeLinecap="round" />
+      </M>
+      {/* Tortoise cheers at the finish with a happy little bounce. */}
+      <M a={both(hops(5, [[0.1, 0.35], [0.55, 0.8]]), sway(3, 2))} o={[222, 214]}>
+        <Tortoise x={222} y={214} s={1.15} pose="cheer" />
+      </M>
+      {/* Hare races in too late, kicking up dust. */}
+      <M a={track([0, 0.8, 0.9, 0.91, 1], { x: [0, 30, 34, 0, 0], o: [1, 1, 0, 0, 1] })} o={[96, 214]}>
+        <M a={hops(3, [[0, 0.16], [0.2, 0.36], [0.4, 0.56], [0.6, 0.76]], 0)} o={[96, 214]}>
+          <Hare x={96} y={214} s={1} pose="run" ears={sway(6, 4)} />
+        </M>
+        <M a={flicker(0.3, 4)}>
+          <Dust x={74} y={216} s={0.9} />
+        </M>
+      </M>
+      {/* Friends jump and wave. */}
+      <M a={hops(5, [[0.2, 0.4], [0.65, 0.85]])} o={[300, 196]}>
+        <Hedgehog x={300} y={196} s={0.9} flip />
+      </M>
+      <M a={sway(5, 2, 0.25)} o={[322, 198]}>
+        <Badger x={322} y={198} s={0.8} flip />
+      </M>
+      <M a={hops(4, [[0.05, 0.25], [0.5, 0.7]])} o={[150, 190]}>
+        <Duck x={150} y={190} s={0.8} />
+      </M>
+      <Squirrel x={130} y={196} s={0.8} flag={sway(14, 3)} />
       <Grass c={c} y={210} seed={27} color="#5E8A36" count={10} />
       <Finish c={c} vignette={0.18} />
     </G>
@@ -510,12 +589,22 @@ const pages = [
       <Glow c={c} name="evening" cx={180} cy={150} r={170} color={c.p.glow} opacity={0.75} />
       <Sun cx={180} cy={140} r={18} color="#FFD98A" />
       <RacePath pts={[[180, 250], [140, 214], [200, 182], [170, 156]]} w0={90} w1={10} />
-      <Hare x={154} y={222} s={1.2} pose="droop" />
-      <Tortoise x={214} y={226} s={1.2} pose="shake" flip />
+      {/* Ears drooping, Hare shakes Tortoise's hand: both bob together, three shakes. */}
+      <M a={track([0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1], { y: [0, 0, 1.5, 0, 1.5, 0, 1.5, 0] })} o={[154, 222]}>
+        <Hare x={154} y={222} s={1.2} pose="droop" ears={sway(4, 1)} />
+      </M>
+      <M a={track([0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1], { y: [0, 0, 1.5, 0, 1.5, 0, 1.5, 0] })} o={[214, 226]}>
+        <Tortoise x={214} y={226} s={1.2} pose="shake" flip head={track([0, 0.75, 0.88, 1], { r: [0, 0, 6, 0] })} />
+      </M>
       <Birch x={58} y={200} h={80} />
       <Pennant x={292} y={210} s={0.8} />
-      <Bird x={110} y={70} s={0.8} color="#A0745A" />
-      <Bird x={128} y={62} s={0.6} color="#A0745A" wing="down" />
+      {/* Two birds glide home over the evening path. */}
+      <M a={both(drift(18, -6), bob(2, 3))}>
+        <Bird x={110} y={70} s={0.8} color="#A0745A" />
+      </M>
+      <M a={both(drift(18, -6), bob(2, 3, 0.3))}>
+        <Bird x={128} y={62} s={0.6} color="#A0745A" wing="down" />
+      </M>
       <Grass c={c} y={200} seed={31} color="#5E8A36" count={12} />
       <Finish c={c} vignette={0.2} />
     </G>

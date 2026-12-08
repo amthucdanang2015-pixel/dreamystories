@@ -35,7 +35,8 @@ export function SectionHeader({
   const styles = useStyles();
   const { gutter } = useResponsiveLayout();
   return (
-    <View style={[styles.row, { paddingHorizontal: inset ?? gutter }]}>
+    // With a collapse control, the chevron centres on the eyebrow + title block.
+    <View style={[styles.row, collapse && styles.rowCentered, { paddingHorizontal: inset ?? gutter }]}>
       <View style={{ flex: 1 }}>
         {eyebrow ? <Text style={type.eyebrow}>{eyebrow}</Text> : null}
         <Text style={[type.heading, styles.title]} accessibilityRole="header">
@@ -50,13 +51,15 @@ export function SectionHeader({
       {collapse ? (
         <Pressable
           onPress={collapse.onToggle}
+          // 36pt visual, 44pt touch target.
+          hitSlop={(TouchTarget - TOGGLE) / 2}
           accessibilityRole="button"
           accessibilityLabel={collapse.accessibilityLabel}
           accessibilityState={{ expanded: collapse.expanded }}
           style={({ pressed }) => [styles.toggle, pressed && styles.togglePressed]}
         >
           <ChevronDown
-            size={20}
+            size={18}
             color={colors.textSecondary}
             strokeWidth={2.2}
             style={collapse.expanded ? styles.chevronUp : undefined}
@@ -67,6 +70,8 @@ export function SectionHeader({
   );
 }
 
+const TOGGLE = 36;
+
 const useStyles = createThemedStyles((t) => ({
   row: {
     flexDirection: 'row',
@@ -75,13 +80,14 @@ const useStyles = createThemedStyles((t) => ({
     marginBottom: Spacing.md - 2,
     gap: Spacing.md,
   },
+  rowCentered: { alignItems: 'center' },
   title: { marginTop: 3 },
   actionHit: { minHeight: 32, justifyContent: 'flex-end' },
   action: { fontSize: Typography.sm, fontWeight: '700', color: t.colors.textLink, paddingBottom: 2 },
   toggle: {
-    width: TouchTarget,
-    height: TouchTarget,
-    borderRadius: TouchTarget / 2,
+    width: TOGGLE,
+    height: TOGGLE,
+    borderRadius: TOGGLE / 2,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

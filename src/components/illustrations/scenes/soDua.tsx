@@ -21,6 +21,7 @@ import {
   Sun,
   rng,
 } from '../kit';
+import { M, MotionFn, both, bob, drift, ease, flicker, hops, seg, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -70,11 +71,12 @@ const GOLD = '#F2C14E';
 // ─── Local helpers ────────────────────────────────────────────
 
 /** The coconut-shell boy: round brown shell, tiny sprout, warm tan face. (x, y) = base centre. */
-function Coconut({ x, y, s = 1, flip = false, rot = 0, opacity = 1 }: { x: number; y: number; s?: number; flip?: boolean; rot?: number; opacity?: number }) {
+function Coconut({ x, y, s = 1, flip = false, rot = 0, opacity = 1, roll }: { x: number; y: number; s?: number; flip?: boolean; rot?: number; opacity?: number; roll?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`} opacity={opacity}>
       <Ellipse cx={0} cy={0.5} rx={13} ry={2.6} fill="#3A2618" opacity={0.18} />
       <G transform={`rotate(${rot},0,-13)`}>
+        <M a={roll} o={[0, -13]}>
         <Ellipse cx={0} cy={-13} rx={14} ry={13} fill={SHELL} />
         <Path d="M-9,-3 Q-13,-13 -8,-23 M9,-3 Q13,-13 8,-23" stroke={SHELL_DARK} strokeWidth={0.9} fill="none" opacity={0.6} />
         <Path d="M-11,-18 Q-6,-25 1,-25" stroke={SHELL_LIGHT} strokeWidth={2.6} strokeLinecap="round" fill="none" />
@@ -88,6 +90,7 @@ function Coconut({ x, y, s = 1, flip = false, rot = 0, opacity = 1 }: { x: numbe
         <Path d="M-1.6,-9.6 Q0.8,-7 3.4,-9.6" stroke="#5A3020" strokeWidth={1} strokeLinecap="round" fill="none" />
         <Ellipse cx={-5} cy={-10} rx={1.7} ry={1} fill="#E58C7A" opacity={0.6} />
         <Ellipse cx={7} cy={-10} rx={1.7} ry={1} fill="#E58C7A" opacity={0.6} />
+        </M>
       </G>
     </G>
   );
@@ -147,7 +150,7 @@ function ShadeTree({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 /** Plump cream goat. (x, y) = feet centre, faces right. */
-function Goat({ x, y, s = 1, flip = false, graze = false }: { x: number; y: number; s?: number; flip?: boolean; graze?: boolean }) {
+function Goat({ x, y, s = 1, flip = false, graze = false, head }: { x: number; y: number; s?: number; flip?: boolean; graze?: boolean; head?: MotionFn }) {
   const hx = graze ? 15 : 16;
   const hy = graze ? -7 : -24;
   return (
@@ -158,12 +161,15 @@ function Goat({ x, y, s = 1, flip = false, graze = false }: { x: number; y: numb
       ))}
       <Path d="M-13,-19 q-4,-3 -3,-7" stroke={GOAT_DARK} strokeWidth={2} strokeLinecap="round" fill="none" />
       <Ellipse cx={0} cy={-15} rx={14} ry={9} fill={GOAT} />
+      {/* neck and head pivot at the shoulders */}
+      <M a={head} o={[8, -19]}>
       <Path d={`M8,-19 Q${hx - 2},${(hy - 19) / 2} ${hx},${hy}`} stroke={GOAT} strokeWidth={7} strokeLinecap="round" fill="none" />
       <Ellipse cx={hx + 2} cy={hy} rx={5.6} ry={4.4} fill={GOAT} />
       <Path d={`M${hx - 2},${hy - 3} q-6,-1 -7,3 q4,0 7,-1 Z`} fill={GOAT_DARK} />
       <Path d={`M${hx},${hy - 4} q1,-6 -3,-8`} stroke="#B49A70" strokeWidth={1.6} strokeLinecap="round" fill="none" />
       <Circle cx={hx + 3} cy={hy - 1} r={0.9} fill="#2A1A10" />
       <Path d={`M${hx + 4},${hy + 4} l-1,4 l2,-1 Z`} fill={GOAT_DARK} />
+      </M>
     </G>
   );
 }
@@ -347,6 +353,32 @@ function Bunting({ x1, x2, y, sag = 10 }: { x1: number; x2: number; y: number; s
   );
 }
 
+// ─── Motion helpers ───────────────────────────────────────────
+
+/** Rise by dy (and dx) and fade out inside [a, b], then fade back in at rest. */
+function rise(dy: number, a: number, b: number, dx = 0): MotionFn {
+  return (t: number) => {
+    'worklet';
+    const u = ease(seg(t, a, b));
+    const moving = t < b ? 1 : 0;
+    return {
+      x: dx * u * moving,
+      y: -dy * u * moving,
+      o: t < b ? 1 - seg(t, a + (b - a) * 0.6, b) : seg(t, b, b + 0.15),
+    };
+  };
+}
+
+/** A grazing goat dips its head to nibble twice, starting at `at`. */
+const nibble = (at: number): MotionFn =>
+  track([0, at, at + 0.08, at + 0.16, at + 0.24, at + 0.32, 1], { r: [0, 0, 6, 0, 6, 0, 0] });
+
+/** A lamp flame that wavers and stretches softly. */
+const waver: MotionFn = both(sway(5, 3), (t: number) => {
+  'worklet';
+  return { sy: 1 + 0.12 * Math.sin(Math.PI * 2 * 5 * t) * Math.sin(Math.PI * t) };
+});
+
 // ─── Scenes ───────────────────────────────────────────────────
 
 const cover = (c: SceneCtx) => (
@@ -393,11 +425,21 @@ const pages = [
       <Pot x={76} y={194} s={0.7} color={CLAY_DARK} />
       <Path d="M0,200 Q120,192 360,206" stroke="#C49466" strokeWidth={1.2} fill="none" opacity={0.6} />
       <Glow c={c} name="love" cx={200} cy={170} r={56} color={c.p.glow} opacity={0.8} />
-      <Figure x={196} y={214} s={1.12} {...MOTHER} pose="hold" />
-      <Coconut x={203} y={192} s={0.72} rot={-6} />
-      <Path d="M228,150 c-3,-4 -9,-1 -6,3 l6,6 l6,-6 c3,-4 -3,-7 -6,-3 Z" fill="#E58C7A" opacity={0.8} />
-      <Path d="M242,136 c-2,-3 -6,-1 -4,2 l4,4 l4,-4 c2,-3 -2,-5 -4,-2 Z" fill="#E58C7A" opacity={0.6} />
-      <Bird x={250} y={60} s={0.7} color={NOTE} />
+      {/* Mother rocks the coconut baby in her arms; he wiggles and giggles. */}
+      <M a={sway(3, 1)} o={[196, 214]}>
+        <Figure x={196} y={214} s={1.12} {...MOTHER} pose="hold" />
+        <Coconut x={203} y={192} s={0.72} rot={-6} roll={sway(6, 3)} />
+      </M>
+      {/* Little hearts float up and fade. */}
+      <M a={rise(10, 0.1, 0.6, 3)}>
+        <Path d="M228,150 c-3,-4 -9,-1 -6,3 l6,6 l6,-6 c3,-4 -3,-7 -6,-3 Z" fill="#E58C7A" opacity={0.8} />
+      </M>
+      <M a={rise(10, 0.35, 0.82, 3)}>
+        <Path d="M242,136 c-2,-3 -6,-1 -4,2 l4,4 l4,-4 c2,-3 -2,-5 -4,-2 Z" fill="#E58C7A" opacity={0.6} />
+      </M>
+      <M a={both(drift(14, -4), bob(2, 3))}>
+        <Bird x={250} y={60} s={0.7} color={NOTE} />
+      </M>
       <Grass c={c} y={204} seed={4} color="#A88458" count={8} height={6} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -412,14 +454,27 @@ const pages = [
       <Path d="M-20,250 L-20,150 Q120,120 250,150 Q310,164 380,176 L380,250 Z" fill={c.p.ground} />
       <ClayWall x={262} y={178} w={110} h={24} />
       <Gate x={300} y={180} s={1.05} />
-      <Figure x={300} y={180} s={0.95} {...RICH} pose="out" flip />
-      <Path d="M292,112 l2,-8 M300,110 l0,-9 M308,112 l-2,-8" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" />
-      <Goat x={62} y={176} s={1.05} graze />
-      <Goat x={118} y={206} s={1.15} />
-      <Goat x={226} y={208} s={1} flip graze />
-      <Goat x={196} y={164} s={0.8} flip />
-      <Path d="M138,190 l-16,0 M140,196 l-22,0 M138,202 l-14,0" stroke="#F6EBD8" strokeWidth={1.6} strokeLinecap="round" opacity={0.8} />
-      <Coconut x={168} y={212} s={1.15} rot={18} />
+      {/* The rich man leans forward to stare; his surprise marks pop. */}
+      <M a={track([0, 0.3, 0.5, 0.8, 1], { r: [0, 0, -4, -4, 0] })} o={[300, 180]}>
+        <Figure x={300} y={180} s={0.95} {...RICH} pose="out" flip />
+      </M>
+      <M a={track([0, 0.3, 0.4, 0.5, 1], { s: [1, 1, 1.25, 1, 1] })} o={[300, 112]}>
+        <Path d="M292,112 l2,-8 M300,110 l0,-9 M308,112 l-2,-8" stroke={c.p.accent} strokeWidth={1.6} strokeLinecap="round" />
+      </M>
+      {/* The goats graze and frisk. */}
+      <Goat x={62} y={176} s={1.05} graze head={nibble(0.1)} />
+      <M a={hops(5, [[0.5, 0.7]])} o={[118, 206]}>
+        <Goat x={118} y={206} s={1.15} head={sway(5, 2)} />
+      </M>
+      <Goat x={226} y={208} s={1} flip graze head={nibble(0.45)} />
+      <Goat x={196} y={164} s={0.8} flip head={track([0, 0.2, 0.35, 0.6, 0.75, 1], { r: [0, 0, -8, -8, 0, 0] })} />
+      {/* The coconut boy rolls ahead and back, his speed lines trailing. */}
+      <M a={track([0, 0.1, 0.4, 0.55, 0.9, 1], { x: [0, 0, 18, 18, 0, 0], o: [0.8, 0.8, 1, 0.2, 0.2, 0.8] })}>
+        <Path d="M138,190 l-16,0 M140,196 l-22,0 M138,202 l-14,0" stroke="#F6EBD8" strokeWidth={1.6} strokeLinecap="round" opacity={0.8} />
+      </M>
+      <M a={track([0, 0.1, 0.4, 0.55, 0.9, 1], { x: [0, 0, 18, 18, 0, 0] })}>
+        <Coconut x={168} y={212} s={1.15} rot={18} roll={track([0, 0.1, 0.4, 0.55, 0.9, 1], { r: [0, 0, 60, 60, 0, 0] })} />
+      </M>
       <Path d="M150,214 q-10,-3 -18,0" stroke={c.p.groundDeep} strokeWidth={1.2} fill="none" opacity={0.5} />
       <Grass c={c} y={180} seed={14} color={c.p.groundDeep} count={12} />
       <Finish c={c} vignette={0.22} />
@@ -435,19 +490,32 @@ const pages = [
       <Path d="M-20,250 L-20,166 Q140,150 380,170 L380,250 Z" fill={c.p.ground} />
       <Path d="M-20,214 Q80,190 180,198 Q260,204 380,190 L380,206 Q260,220 180,214 Q80,208 -20,230 Z" fill="#D9B784" />
       <ShadeTree x={322} y={176} s={0.9} />
-      <G transform="rotate(-4,72,206)">
-        <Figure x={72} y={206} s={1.02} {...SIS_TEAL} pose="hold" flip />
-      </G>
-      <RiceBasket x={62} y={184} s={0.9} />
-      <G transform="rotate(-4,112,202)">
-        <Figure x={112} y={202} s={1} {...SIS_PLUM} pose="down" flip />
-      </G>
+      {/* The older sisters toss their heads and lean away, baskets and all. */}
+      <M a={track([0, 0.15, 0.35, 0.7, 0.9, 1], { r: [0, 0, -5, -5, 0, 0] })} o={[72, 206]}>
+        <G transform="rotate(-4,72,206)">
+          <Figure x={72} y={206} s={1.02} {...SIS_TEAL} pose="hold" flip />
+        </G>
+        <RiceBasket x={62} y={184} s={0.9} />
+      </M>
+      <M a={track([0, 0.22, 0.42, 0.75, 0.95, 1], { r: [0, 0, -5, -5, 0, 0] })} o={[112, 202]}>
+        <G transform="rotate(-4,112,202)">
+          <Figure x={112} y={202} s={1} {...SIS_PLUM} pose="down" flip />
+        </G>
+      </M>
       <RiceBasket x={124} y={204} s={0.9} />
-      <Figure x={222} y={214} s={1.05} {...YOUNGEST} pose="out" sitting />
+      {/* The youngest leans in kindly and holds out the rice parcel. */}
+      <M a={track([0, 0.15, 0.4, 0.75, 0.95, 1], { r: [0, 0, 4, 4, 0, 0] })} o={[222, 214]}>
+        <Figure x={222} y={214} s={1.05} {...YOUNGEST} pose="out" sitting />
+      </M>
       <RiceBasket x={206} y={216} s={0.9} />
-      <Parcel x={246} y={188} s={1} />
-      <Coconut x={272} y={214} s={1.05} flip />
-      <Goat x={300} y={216} s={0.75} flip graze />
+      <M a={track([0, 0.15, 0.4, 0.75, 0.95, 1], { x: [0, 0, 6, 6, 0, 0], y: [0, 0, 2, 2, 0, 0] })}>
+        <Parcel x={246} y={188} s={1} />
+      </M>
+      {/* The coconut boy bounces with joy at her kindness. */}
+      <M a={hops(5, [[0.45, 0.6], [0.62, 0.77]])} o={[272, 214]}>
+        <Coconut x={272} y={214} s={1.05} flip roll={sway(6, 2)} />
+      </M>
+      <Goat x={300} y={216} s={0.75} flip graze head={nibble(0.2)} />
       <Grass c={c} y={190} seed={9} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -461,17 +529,35 @@ const pages = [
       <Path d="M-20,250 L-20,170 Q100,138 220,146 Q300,152 380,172 L380,250 Z" fill={c.p.ground} />
       <ShadeTree x={150} y={176} s={1.45} />
       <Glow c={c} name="music" cx={150} cy={150} r={70} color={c.p.glow} opacity={0.6} />
-      <Figure x={140} y={190} s={1.05} {...HERO} pose="hold" sitting />
-      <Flute x={154} y={146} s={0.75} rot={-14} />
-      <Notes x={172} y={130} />
-      <Notes x={196} y={104} s={0.8} opacity={0.7} />
-      <Notes x={218} y={84} s={0.6} opacity={0.5} />
-      <Goat x={62} y={196} s={0.9} graze />
-      <Goat x={90} y={214} s={0.75} flip graze />
-      <Figure x={276} y={196} s={0.98} {...YOUNGEST} pose="hold" flip />
+      {/* He sways gently as he plays the flute. */}
+      <M a={sway(2.5, 2)} o={[140, 190]}>
+        <Figure x={140} y={190} s={1.05} {...HERO} pose="hold" sitting />
+        <Flute x={154} y={146} s={0.75} rot={-14} />
+      </M>
+      {/* Music notes drift up and away, one after another. */}
+      <M a={rise(10, 0.05, 0.5, 6)}>
+        <Notes x={172} y={130} />
+      </M>
+      <M a={rise(10, 0.25, 0.7, 6)}>
+        <Notes x={196} y={104} s={0.8} opacity={0.7} />
+      </M>
+      <M a={rise(10, 0.4, 0.84, 6)}>
+        <Notes x={218} y={84} s={0.6} opacity={0.5} />
+      </M>
+      {/* The goats graze, nodding along. */}
+      <Goat x={62} y={196} s={0.9} graze head={nibble(0.1)} />
+      <Goat x={90} y={214} s={0.75} flip graze head={nibble(0.5)} />
+      {/* The youngest rises on tiptoe behind the bush to peek, then ducks back. */}
+      <M a={track([0, 0.15, 0.35, 0.75, 0.92, 1], { y: [0, 0, -5, -5, 0, 0], r: [0, 0, -3, -3, 0, 0] })} o={[276, 196]}>
+        <Figure x={276} y={196} s={0.98} {...YOUNGEST} pose="hold" flip />
+      </M>
       <Bush x={272} y={202} s={1.1} />
-      <Sparkle x={250} y={140} r={3} color="#FFF4D2" />
-      <Sparkle x={238} y={160} r={2} color="#FFF4D2" />
+      <M a={flicker(0.3, 1)} o={[250, 140]}>
+        <Sparkle x={250} y={140} r={3} color="#FFF4D2" />
+      </M>
+      <M a={track([0, 0.4, 0.65, 0.9, 1], { o: [1, 1, 0.3, 1, 1] })} o={[238, 160]}>
+        <Sparkle x={238} y={160} r={2} color="#FFF4D2" />
+      </M>
       <Grass c={c} y={196} seed={19} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.22} />
     </G>
@@ -490,17 +576,38 @@ const pages = [
       ))}
       <Glow c={c} name="gold" cx={176} cy={176} r={40} color={GOLD} opacity={0.55} />
       <Pot x={176} y={194} s={1.5} gold />
-      <Sparkle x={160} y={148} r={3} color="#FFF4D2" />
-      <Sparkle x={194} y={152} r={2.4} color="#FFF4D2" />
+      {/* The gold glints. */}
+      <M a={track([0, 0.1, 0.2, 0.3, 1], { s: [1, 1, 1.5, 1, 1] })} o={[160, 148]}>
+        <Sparkle x={160} y={148} r={3} color="#FFF4D2" />
+      </M>
+      <M a={track([0, 0.5, 0.6, 0.7, 1], { s: [1, 1, 1.5, 1, 1] })} o={[194, 152]}>
+        <Sparkle x={194} y={152} r={2.4} color="#FFF4D2" />
+      </M>
       <SilkStack x={124} y={196} s={1.1} />
       <SilkStack x={226} y={198} s={1} />
-      <Pig x={92} y={220} s={0.95} />
-      <Pig x={150} y={224} s={0.9} />
-      <Pig x={212} y={226} s={0.9} flip />
-      <Pig x={262} y={220} s={0.85} flip />
-      <Figure x={300} y={206} s={1.05} {...RICH} pose="up" flip />
-      <Figure x={46} y={208} s={1} {...MOTHER} pose="down" />
-      <Coconut x={70} y={210} s={0.65} />
+      {/* The fat pigs trot on the spot and snuffle about. */}
+      <M a={both(bob(1.2, 4), sway(3, 2))} o={[92, 220]}>
+        <Pig x={92} y={220} s={0.95} />
+      </M>
+      <M a={both(bob(1.2, 4, 0.12), drift(5, 0))} o={[150, 224]}>
+        <Pig x={150} y={224} s={0.9} />
+      </M>
+      <M a={both(bob(1.2, 4, 0.25), drift(-5, 0))} o={[212, 226]}>
+        <Pig x={212} y={226} s={0.9} flip />
+      </M>
+      <M a={both(bob(1.2, 4, 0.37), sway(-3, 2))} o={[262, 220]}>
+        <Pig x={262} y={220} s={0.85} flip />
+      </M>
+      {/* The rich man throws up his hands in amazement; mother and son look on proudly. */}
+      <M a={hops(4, [[0.2, 0.4], [0.45, 0.65]])} o={[300, 206]}>
+        <Figure x={300} y={206} s={1.05} {...RICH} pose="up" flip />
+      </M>
+      <M a={sway(2, 1)} o={[46, 208]}>
+        <Figure x={46} y={208} s={1} {...MOTHER} pose="down" />
+      </M>
+      <M a={hops(4, [[0.6, 0.78]])} o={[70, 210]}>
+        <Coconut x={70} y={210} s={0.65} roll={sway(8, 1)} />
+      </M>
       <Finish c={c} vignette={0.22} />
     </G>
   ),
@@ -512,30 +619,54 @@ const pages = [
       <ClayWall x={-4} y={142} w={368} h={24} />
       <Rect x={0} y={140} width={c.W} height={102} fill="#D9AE7E" />
       <Bunting x1={-4} x2={364} y={30} sag={14} />
-      <Figure x={44} y={170} s={0.85} {...VILLAGER} pose="up" />
-      <Figure x={74} y={174} s={0.8} {...SIS_TEAL} pose="down" flip />
-      <Figure x={300} y={170} s={0.85} {...VILLAGER} pose="up" flip />
-      <Figure x={330} y={174} s={0.82} {...MOTHER} pose="wave" flip />
+      {/* Guests cheer; mother waves. */}
+      <M a={bob(2, 2)} o={[60, 174]}>
+        <Figure x={44} y={170} s={0.85} {...VILLAGER} pose="up" />
+        <Figure x={74} y={174} s={0.8} {...SIS_TEAL} pose="down" flip />
+      </M>
+      <M a={bob(2, 2, 0.25)} o={[314, 174]}>
+        <Figure x={300} y={170} s={0.85} {...VILLAGER} pose="up" flip />
+      </M>
+      <M a={sway(4, 2)} o={[330, 174]}>
+        <Figure x={330} y={174} s={0.82} {...MOTHER} pose="wave" flip />
+      </M>
       <Rect x={28} y={196} width={74} height={12} rx={3} fill="#B04A36" />
       <Circle cx={46} cy={194} r={5} fill="#F6EBD8" />
       <Circle cx={66} cy={194} r={5} fill="#E9B44C" />
       <Circle cx={86} cy={194} r={5} fill="#9DB25A" />
       <Glow c={c} name="open" cx={170} cy={150} r={96} color={c.p.glow} opacity={1} />
-      <Circle cx={170} cy={150} r={34} fill="#FFF6DC" opacity={0.5} />
-      {Array.from({ length: 10 }, (_, i) => {
-        const a = (i / 10) * Math.PI * 2;
-        return (
-          <Path key={i} d={`M${170 + Math.cos(a) * 44},${150 + Math.sin(a) * 44} L${170 + Math.cos(a) * 58},${150 + Math.sin(a) * 58}`} stroke="#FFF1C4" strokeWidth={2} strokeLinecap="round" opacity={0.8} />
-        );
-      })}
-      <HalfShell x={140} y={204} s={1.1} rot={-16} />
-      <HalfShell x={202} y={204} s={1.1} rot={16} />
-      <Figure x={170} y={200} s={1.15} {...HERO} pose="wave" />
-      <Sparkle x={140} y={120} r={4} color="#FFFFFF" />
-      <Sparkle x={204} y={110} r={3} color="#FFFFFF" />
-      <Sparkle x={128} y={160} r={2.4} color="#FFFFFF" />
-      <Figure x={248} y={206} s={1.05} {...YOUNGEST} pose="hold" flip />
-      <Path d="M262,128 c-3,-4 -9,-1 -6,3 l6,6 l6,-6 c3,-4 -3,-7 -6,-3 Z" fill="#E58C7A" />
+      {/* The soft light around the opening shell swells and its rays turn slowly. */}
+      <M a={both(sway(8, 1), track([0, 0.3, 0.6, 1], { s: [1, 1.08, 1.08, 1] }))} o={[170, 150]}>
+        <Circle cx={170} cy={150} r={34} fill="#FFF6DC" opacity={0.5} />
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = (i / 10) * Math.PI * 2;
+          return (
+            <Path key={i} d={`M${170 + Math.cos(a) * 44},${150 + Math.sin(a) * 44} L${170 + Math.cos(a) * 58},${150 + Math.sin(a) * 58}`} stroke="#FFF1C4" strokeWidth={2} strokeLinecap="round" opacity={0.8} />
+          );
+        })}
+      </M>
+      {/* The two shell halves rock open wider as he steps out and waves. */}
+      <M a={track([0, 0.1, 0.35, 0.75, 0.95, 1], { r: [0, 0, -10, -10, 0, 0] })} o={[140, 204]}>
+        <HalfShell x={140} y={204} s={1.1} rot={-16} />
+      </M>
+      <M a={track([0, 0.1, 0.35, 0.75, 0.95, 1], { r: [0, 0, 10, 10, 0, 0] })} o={[202, 204]}>
+        <HalfShell x={202} y={204} s={1.1} rot={16} />
+      </M>
+      <M a={both(track([0, 0.15, 0.35, 0.75, 0.95, 1], { y: [0, 0, -4, -4, 0, 0] }), sway(2, 2))} o={[170, 200]}>
+        <Figure x={170} y={200} s={1.15} {...HERO} pose="wave" />
+      </M>
+      <M a={flicker(0.3, 2)}>
+        <Sparkle x={140} y={120} r={4} color="#FFFFFF" />
+        <Sparkle x={204} y={110} r={3} color="#FFFFFF" />
+        <Sparkle x={128} y={160} r={2.4} color="#FFFFFF" />
+      </M>
+      {/* The youngest gazes on as a heart floats up. */}
+      <M a={sway(-2, 1)} o={[248, 206]}>
+        <Figure x={248} y={206} s={1.05} {...YOUNGEST} pose="hold" flip />
+      </M>
+      <M a={rise(10, 0.2, 0.75, 2)}>
+        <Path d="M262,128 c-3,-4 -9,-1 -6,3 l6,6 l6,-6 c3,-4 -3,-7 -6,-3 Z" fill="#E58C7A" />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),
@@ -566,7 +697,10 @@ const pages = [
       <Glow c={c} name="lamp" cx={200} cy={164} r={60} color={c.p.glow} opacity={0.85} />
       <Ellipse cx={200} cy={174} rx={7} ry={2.6} fill={CLAY_DARK} />
       <Path d="M193,174 Q200,166 207,174 Z" fill={CLAY} />
-      <Path d="M200,166 Q197,160 200,154 Q203,160 200,166 Z" fill="#F7B54A" />
+      {/* The little lamp flame wavers. */}
+      <M a={waver} o={[200, 166]}>
+        <Path d="M200,166 Q197,160 200,154 Q203,160 200,166 Z" fill="#F7B54A" />
+      </M>
       <Rect x={124} y={170} width={30} height={6} rx={1} fill="#F6EBD8" />
       <Rect x={122} y={169} width={3} height={8} rx={1.5} fill="#8A5A3A" />
       <Rect x={153} y={169} width={3} height={8} rx={1.5} fill="#8A5A3A" />
@@ -579,10 +713,17 @@ const pages = [
           <Rect x={sx} y={150 - i * 2} width={8} height={3} rx={1.5} fill="#B04A36" />
         </G>
       ))}
-      <Figure x={128} y={204} s={1.1} {...HERO} pose="hold" sitting />
-      <Figure x={286} y={206} s={1.05} {...YOUNGEST} pose="hold" sitting flip />
+      {/* He nods over his scroll as he reads; she draws her needle and thread up and down. */}
+      <M a={track([0, 0.2, 0.3, 0.5, 0.6, 1], { r: [0, 0, 3, 3, 0, 0] })} o={[128, 204]}>
+        <Figure x={128} y={204} s={1.1} {...HERO} pose="hold" sitting />
+      </M>
+      <M a={sway(-1.5, 2)} o={[286, 206]}>
+        <Figure x={286} y={206} s={1.05} {...YOUNGEST} pose="hold" sitting flip />
+      </M>
       <Rect x={258} y={182} width={18} height={8} rx={3} fill="#EBA9A6" opacity={0.8} />
-      <Path d="M268,182 Q262,168 270,160" stroke="#F6EBD8" strokeWidth={0.8} fill="none" />
+      <M a={track([0, 0.25, 0.5, 0.75, 1], { sy: [1, 1.25, 1, 1.25, 1] })} o={[268, 182]}>
+        <Path d="M268,182 Q262,168 270,160" stroke="#F6EBD8" strokeWidth={0.8} fill="none" />
+      </M>
       <Finish c={c} vignette={0.26} />
     </G>
   ),
@@ -597,23 +738,41 @@ const pages = [
       <Rect x={0} y={176} width={c.W} height={66} fill="#D9AE7E" />
       <ClayWall x={270} y={180} w={100} h={24} />
       <Gate x={310} y={182} s={1} />
-      <Figure x={310} y={182} s={0.92} {...MOTHER} pose="wave" flip />
+      {/* Mother waves warmly from the gate. */}
+      <M a={sway(4, 2)} o={[310, 182]}>
+        <Figure x={310} y={182} s={0.92} {...MOTHER} pose="wave" flip />
+      </M>
       <Pot x={262} y={190} s={0.8} />
-      <G transform="rotate(12,60,212)">
-        <Figure x={60} y={212} s={1} {...SIS_TEAL} pose="down" />
-      </G>
-      <G transform="rotate(12,100,212)">
-        <Figure x={100} y={212} s={1} {...SIS_PLUM} pose="down" />
-      </G>
+      {/* The shy sisters bow their heads a little lower, one then the other. */}
+      <M a={track([0, 0.15, 0.35, 0.65, 0.85, 1], { r: [0, 0, 5, 5, 0, 0] })} o={[60, 212]}>
+        <G transform="rotate(12,60,212)">
+          <Figure x={60} y={212} s={1} {...SIS_TEAL} pose="down" />
+        </G>
+      </M>
+      <M a={track([0, 0.25, 0.45, 0.72, 0.92, 1], { r: [0, 0, 5, 5, 0, 0] })} o={[100, 212]}>
+        <G transform="rotate(12,100,212)">
+          <Figure x={100} y={212} s={1} {...SIS_PLUM} pose="down" />
+        </G>
+      </M>
       <Glow c={c} name="couple" cx={190} cy={170} r={70} color={c.p.glow} opacity={0.5} />
-      <Figure x={176} y={214} s={1.12} {...OFFICIAL} pose="out" flip />
-      <Figure x={212} y={214} s={1.06} {...YOUNGEST} pose="down" flip />
-      <Bird x={110} y={56} s={0.8} color={NOTE} />
-      <Bird x={128} y={66} s={0.6} color={NOTE} wing="down" />
+      {/* He reaches out to forgive them; his wife nods along beside him. */}
+      <M a={track([0, 0.2, 0.4, 0.7, 0.9, 1], { r: [0, 0, -4, -4, 0, 0] })} o={[176, 214]}>
+        <Figure x={176} y={214} s={1.12} {...OFFICIAL} pose="out" flip />
+      </M>
+      <M a={track([0, 0.3, 0.42, 0.54, 0.66, 1], { r: [0, 0, -3, 0, -3, 0] })} o={[212, 214]}>
+        <Figure x={212} y={214} s={1.06} {...YOUNGEST} pose="down" flip />
+      </M>
+      <M a={both(drift(16, -4), bob(2, 3))}>
+        <Bird x={110} y={56} s={0.8} color={NOTE} />
+      </M>
+      <M a={both(drift(16, -4), bob(2, 3, 0.3))}>
+        <Bird x={128} y={66} s={0.6} color={NOTE} wing="down" />
+      </M>
       <Grass c={c} y={204} seed={27} color="#A88458" count={8} height={6} />
       <Finish c={c} vignette={0.22} />
     </G>
   ),
 ];
+
 
 export const SO_DUA: StoryScenes = { cover, pages };

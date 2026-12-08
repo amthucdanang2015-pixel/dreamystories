@@ -22,6 +22,7 @@ import {
   WaveBand,
   rng,
 } from '../kit';
+import { M, MotionFn, both, bob, breathe, delay, drift, hops, sway, track } from '../motion';
 
 // ─── Characters & colours ─────────────────────────────────────
 
@@ -148,6 +149,8 @@ function Phoenix({
   headDown = false,
   worried = false,
   legs = false,
+  wings,
+  head,
 }: {
   x: number;
   y: number;
@@ -157,6 +160,10 @@ function Phoenix({
   headDown?: boolean;
   worried?: boolean;
   legs?: boolean;
+  /** Optional wing beat, pivoting on the shoulder. */
+  wings?: MotionFn;
+  /** Optional head/neck motion, pivoting at the base of the neck. */
+  head?: MotionFn;
 }) {
   const sx = -4;
   const sy = -10;
@@ -199,7 +206,11 @@ function Phoenix({
         </G>
       ))}
       {/* far wing */}
-      {wing !== 'fold' ? <G opacity={0.9}>{feathers(8, -3, '#C27E22', 0.7)}</G> : null}
+      {wing !== 'fold' ? (
+        <M a={wings} o={[sx + 8, sy - 3]}>
+          <G opacity={0.9}>{feathers(8, -3, '#C27E22', 0.7)}</G>
+        </M>
+      ) : null}
       {legs ? (
         <G>
           <Path d="M-2,14 L-4,28 M8,14 L8,28" stroke="#E8873A" strokeWidth={2.6} strokeLinecap="round" />
@@ -210,10 +221,13 @@ function Phoenix({
       <Ellipse cx={0} cy={0} rx={28} ry={17} fill={GOLD} />
       <Ellipse cx={8} cy={5} rx={18} ry={10} fill={GOLD_LIGHT} />
       {/* near wing */}
-      {feathers(0, 0, GOLD_DEEP, 1)}
-      <Ellipse cx={sx - 4} cy={sy + 2} rx={17} ry={11} fill={GOLD} />
-      <Path d={`M${sx - 16},${sy + 4} q4,5 8,0 q4,5 8,0 q4,5 8,0`} stroke={GOLD_LIGHT} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      <M a={wings} o={[sx, sy]}>
+        {feathers(0, 0, GOLD_DEEP, 1)}
+        <Ellipse cx={sx - 4} cy={sy + 2} rx={17} ry={11} fill={GOLD} />
+        <Path d={`M${sx - 16},${sy + 4} q4,5 8,0 q4,5 8,0 q4,5 8,0`} stroke={GOLD_LIGHT} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+      </M>
       {/* neck + head */}
+      <M a={head} o={[14, -4]}>
       <G transform={headDown ? 'rotate(32 14 -4)' : undefined}>
         <Path d="M8,-6 C12,-22 20,-34 28,-38 L40,-32 C31,-25 27,-12 25,4 Z" fill={GOLD} />
         <Path d="M16,-12 C19,-22 23,-28 28,-31" stroke={GOLD_LIGHT} strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.8} />
@@ -245,6 +259,7 @@ function Phoenix({
           <Path d="M32,-43.6 Q35,-45.4 38.5,-44" stroke="#B9782A" strokeWidth={1} fill="none" strokeLinecap="round" />
         )}
       </G>
+      </M>
     </G>
   );
 }
@@ -419,6 +434,19 @@ function SeaSparkles({ c, y, seed, count = 8 }: { c: SceneCtx; y: number; seed: 
   );
 }
 
+// ─── Local motions ────────────────────────────────────────────
+
+/** Water drips falling from the can's spout, twice per loop. */
+const pour: MotionFn = (t: number) => {
+  'worklet';
+  const u = (t * 2) % 1;
+  return { y: 6 * u, o: 1 - 0.7 * u };
+};
+
+/** A gold piece tumbling down to the sea, then the next one appears. */
+const fallGold = (dy: number, spin: number): MotionFn =>
+  track([0, 0.72, 0.8, 0.81, 1], { y: [0, dy, dy + 2, 0, 0], r: [0, spin, spin, 0, 0], o: [1, 1, 0, 0, 1] });
+
 // ─── Scenes ───────────────────────────────────────────────────
 
 const cover = (c: SceneCtx) => (
@@ -460,10 +488,17 @@ const pages = [
       {/* dusty path dividing the two homes */}
       <Path d="M168,240 Q178,206 186,170 L196,170 Q196,206 214,240 Z" fill="#E8D49A" />
       <Ridge c={c} y={184} amp={6} seed={11} color={c.p.groundDeep} opacity={0.35} />
-      <StarFruitTree x={312} y={200} s={0.62} c={c} seed={21} count={12} />
+      <M a={sway(1.2, 1)} o={[312, 200]}>
+        <StarFruitTree x={312} y={200} s={0.62} c={c} seed={21} count={12} />
+      </M>
       <Hut x={262} y={192} s={0.7} wall="#E2C99A" roof="#B8955A" door="#6A4A2E" />
-      <Older x={134} y={214} s={1.08} pose="out" />
-      <Younger x={214} y={216} s={0.98} pose="wave" flip />
+      {/* The older brother puffs up proudly before his big house; the younger one waves cheerfully. */}
+      <M a={track([0, 0.2, 0.5, 0.75, 1], { r: [0, -3, -3, 0, 0], sy: [1, 1.04, 1.04, 1, 1] })} o={[134, 214]}>
+        <Older x={134} y={214} s={1.08} pose="out" />
+      </M>
+      <M a={both(hops(3, [[0.1, 0.3], [0.55, 0.75]]), sway(3, 3))} o={[214, 216]}>
+        <Younger x={214} y={216} s={0.98} pose="wave" flip />
+      </M>
       <Grass c={c} y={200} seed={3} color={c.p.groundDeep} count={10} />
       <Finish c={c} vignette={0.18} />
     </G>
@@ -475,15 +510,27 @@ const pages = [
       <Glow c={c} name="morning" cx={70} cy={60} r={90} color={c.p.glow} opacity={0.6} />
       <Cloud x={300} y={40} s={0.7} color="#FFFFFF" opacity={0.8} />
       <Ridge c={c} y={176} amp={10} seed={7} color={c.p.ground} />
-      <StarFruitTree x={228} y={204} s={1.0} c={c} seed={33} count={22} />
-      <Phoenix x={112} y={70} s={0.62} wing="up" flip={false} />
+      <M a={sway(1, 1)} o={[228, 204]}>
+        <StarFruitTree x={228} y={204} s={1.0} c={c} seed={33} count={22} />
+      </M>
+      {/* The great bird swoops down toward the tree, wings beating, then settles. */}
+      <M a={track([0, 0.6, 0.75, 0.85, 0.86, 1], { x: [0, 44, 50, 50, 0, 0], y: [0, 22, 26, 26, 0, 0], o: [1, 1, 1, 0, 0, 1] })} o={[112, 70]}>
+        <Phoenix x={112} y={70} s={0.62} wing="up" flip={false} wings={sway(14, 3)} />
+      </M>
       <Rect x={0} y={200} width={c.W} height={44} fill={c.p.groundDeep} />
       <Ellipse cx={226} cy={206} rx={26} ry={5} fill="#5E4430" opacity={0.5} />
-      <Younger x={160} y={218} s={0.98} pose="out" />
-      <WateringCan x={180} y={186} s={1} />
-      {[0, 1, 2].map((i) => (
-        <Path key={i} d={`M${196 + i * 2},${176 + i * 2} q4,8 2,16`} stroke="#9FD8E8" strokeWidth={1.4} fill="none" strokeLinecap="round" />
-      ))}
+      {/* He waters the tree, tipping the can gently as the water pours out. */}
+      <M a={sway(1.5, 2)} o={[160, 218]}>
+        <Younger x={160} y={218} s={0.98} pose="out" />
+      </M>
+      <M a={sway(3, 2)} o={[174, 186]}>
+        <WateringCan x={180} y={186} s={1} />
+      </M>
+      <M a={pour}>
+        {[0, 1, 2].map((i) => (
+          <Path key={i} d={`M${196 + i * 2},${176 + i * 2} q4,8 2,16`} stroke="#9FD8E8" strokeWidth={1.4} fill="none" strokeLinecap="round" />
+        ))}
+      </M>
       {[[256, 214], [276, 220], [204, 222]].map(([fx, fy], i) => (
         <StarFruit key={i} x={fx} y={fy} r={5} rot={i * 25} />
       ))}
@@ -501,13 +548,30 @@ const pages = [
       <Ellipse cx={40} cy={18} rx={70} ry={26} fill={c.p.groundDeep} />
       <Ellipse cx={170} cy={14} rx={70} ry={22} fill={c.p.ground} />
       <Ellipse cx={300} cy={10} rx={80} ry={24} fill={c.p.groundDeep} />
+      {/* the fruit dangles gently from the branch */}
       {[[60, 34], [104, 30], [150, 30], [230, 26], [276, 30]].map(([fx, fy], i) => (
-        <StarFruit key={i} x={fx} y={fy} r={6.5} rot={i * 17} />
+        <M key={i} a={sway(5, 1, i * 0.2)} o={[fx, fy - 7]}>
+          <StarFruit x={fx} y={fy} r={6.5} rot={i * 17} />
+        </M>
       ))}
       <Ridge c={c} y={194} amp={8} seed={13} color={c.p.ground} />
       <Rect x={0} y={206} width={c.W} height={40} fill={c.p.groundDeep} />
-      <Phoenix x={146} y={150} s={1.25} wing="fold" headDown legs />
-      <Younger x={250} y={216} s={1.18} pose="hold" flip />
+      {/* The brother bows politely; the bird answers with a slow, kind nod. */}
+      <M a={breathe(0.02, 1)} o={[146, 186]}>
+        <Phoenix
+          x={146}
+          y={150}
+          s={1.25}
+          wing="fold"
+          headDown
+          legs
+          head={track([0, 0.35, 0.55, 0.75, 0.9, 1], { r: [0, 0, 8, 8, 0, 0] })}
+          wings={track([0, 0.5, 0.6, 0.7, 1], { r: [0, 0, -4, 0, 0] })}
+        />
+      </M>
+      <M a={track([0, 0.08, 0.28, 0.45, 0.62, 1], { r: [0, 0, -7, -7, 0, 0] })} o={[250, 216]}>
+        <Younger x={250} y={216} s={1.18} pose="hold" flip />
+      </M>
       <Grass c={c} y={210} seed={6} color="#3F6A2A" count={8} />
       <Finish c={c} vignette={0.2} />
     </G>
@@ -522,12 +586,17 @@ const pages = [
       <SeaSparkles c={c} y={154} seed={42} count={10} />
       <Glow c={c} name="gold" cx={286} cy={146} r={60} color={c.p.glow} opacity={0.8} />
       <GoldIsland x={290} y={156} s={0.8} />
-      <Phoenix x={164} y={104} s={1.0} wing="up" />
-      <Younger x={156} y={100} s={0.72} sitting pose="hold" />
-      <ClothBag x={169} y={95} s={0.65} />
-      {[[100, 60], [82, 74]].map(([bx, by], i) => (
-        <Path key={i} d={`M${bx},${by} q8,-4 16,0`} stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.7} strokeLinecap="round" />
-      ))}
+      {/* The bird beats its wings and glides over the sea, carrying the brother and his small bag. */}
+      <M a={both(bob(4, 1), drift(8, -2))} o={[164, 104]}>
+        <Phoenix x={164} y={104} s={1.0} wing="up" wings={sway(12, 2)} />
+        <Younger x={156} y={100} s={0.72} sitting pose="hold" />
+        <ClothBag x={169} y={95} s={0.65} />
+      </M>
+      <M a={track([0, 0.7, 0.75, 1], { x: [0, -18, -18, 0], o: [1, 0, 0, 1] })}>
+        {[[100, 60], [82, 74]].map(([bx, by], i) => (
+          <Path key={i} d={`M${bx},${by} q8,-4 16,0`} stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.7} strokeLinecap="round" />
+        ))}
+      </M>
       <Finish c={c} vignette={0.16} />
     </G>
   ),
@@ -545,12 +614,21 @@ const pages = [
       {/* rice sacks */}
       <Path d="M150,214 Q146,200 154,196 L164,196 Q172,200 168,214 Z" fill="#EADBB8" />
       <Path d="M126,214 Q122,202 130,198 L138,198 Q146,202 142,214 Z" fill="#EADBB8" />
-      <Younger x={180} y={218} s={0.98} pose="out" />
-      <Figure x={214} y={218} s={0.94} top="#5E8C7A" bottom="#3A4A3A" hairStyle="bun" hat="nonla" hatColor={NONLA} pose="out" flip />
-      <Figure x={240} y={220} s={0.64} top="#D9785A" bottom="#5E4430" hairStyle="topknot" pose="hold" flip />
-      <ClothBag x={232} y={204} s={0.55} />
-      {/* older brother peeking from behind the fence */}
-      <Older x={306} y={234} s={1.06} pose="hold" flip />
+      {/* He leans out to share the rice; the neighbour bows her thanks; the child hops with the bag. */}
+      <M a={track([0, 0.15, 0.4, 0.6, 1], { r: [0, 5, 5, 0, 0] })} o={[180, 218]}>
+        <Younger x={180} y={218} s={0.98} pose="out" />
+      </M>
+      <M a={track([0, 0.4, 0.55, 0.75, 1], { r: [0, 0, -6, 0, 0] })} o={[214, 218]}>
+        <Figure x={214} y={218} s={0.94} top="#5E8C7A" bottom="#3A4A3A" hairStyle="bun" hat="nonla" hatColor={NONLA} pose="out" flip />
+      </M>
+      <M a={hops(5, [[0.55, 0.72], [0.76, 0.93]])} o={[240, 220]}>
+        <Figure x={240} y={220} s={0.64} top="#D9785A" bottom="#5E4430" hairStyle="topknot" pose="hold" flip />
+        <ClothBag x={232} y={204} s={0.55} />
+      </M>
+      {/* older brother ducks, then peeks over the fence */}
+      <M a={track([0, 0.15, 0.35, 0.55, 0.8, 1], { y: [0, 6, 6, -2, -2, 0], r: [0, 0, 0, -5, -5, 0] })} o={[306, 234]}>
+        <Older x={306} y={234} s={1.06} pose="hold" flip />
+      </M>
       <Fence x={268} y={232} w={92} h={42} />
       <Finish c={c} vignette={0.18} />
     </G>
@@ -567,9 +645,15 @@ const pages = [
       {Array.from({ length: 12 }, (_, i) => (
         <Ellipse key={i} cx={164 + ((i * 37) % 140)} cy={180 + ((i * 13) % 20)} rx={4} ry={2.4} fill={i % 2 ? GOLD_DEEP : GOLD_LIGHT} />
       ))}
-      <Phoenix x={92} y={170} s={0.92} wing="fold" worried legs />
-      <ClothBag x={232} y={212} s={1.1} big />
-      <Older x={278} y={218} s={1.1} pose="hold" flip />
+      {/* The worried bird shakes its head and fidgets its wing. */}
+      <Phoenix x={92} y={170} s={0.92} wing="fold" worried legs head={sway(5, 3)} wings={sway(4, 2, 0.25)} />
+      {/* He bends to stuff gold in, twice, and the enormous bag bulges bigger. */}
+      <M a={track([0, 0.2, 0.4, 0.6, 0.85, 1], { sx: [1, 1, 1.06, 1.06, 1.12, 1], sy: [1, 1, 1.05, 1.05, 1.1, 1] })} o={[232, 212]}>
+        <ClothBag x={232} y={212} s={1.1} big />
+      </M>
+      <M a={track([0, 0.12, 0.3, 0.45, 0.62, 0.8, 1], { r: [0, -10, 0, 0, -10, 0, 0] })} o={[278, 218]}>
+        <Older x={278} y={218} s={1.1} pose="hold" flip />
+      </M>
       <Sparkle x={210} y={148} r={6} />
       <Sparkle x={300} y={160} r={4} />
       <Sparkle x={170} y={160} r={3.6} />
@@ -587,17 +671,24 @@ const pages = [
       <WaveBand c={c} y={190} amp={3} len={50} color={SEA_TOP} />
       <WaveBand c={c} y={206} amp={3} len={44} phase={18} color={SEA_DEEP} opacity={0.6} />
       <SeaSparkles c={c} y={194} seed={71} count={8} />
-      <Phoenix x={190} y={90} s={1.0} wing="level" />
-      <Older x={182} y={86} s={0.72} sitting pose="out" />
+      {/* The bird flies on steadily with slow wingbeats, the brother riding on its back. */}
+      <M a={both(bob(3, 1), drift(6, 0))} o={[190, 90]}>
+        <Phoenix x={190} y={90} s={1.0} wing="level" wings={sway(8, 2)} />
+        <Older x={182} y={86} s={0.72} sitting pose="out" />
+      </M>
       {/* gold pieces drifting down, with soft rings where they meet the sea */}
       {[[150, 112], [162, 132], [146, 152], [170, 168], [156, 182]].map(([gx, gy], i) => (
-        <G key={i}>
+        <M key={i} a={fallGold(10 + i * 2, i % 2 ? 40 : -40)} o={[gx, gy]}>
           <Ellipse cx={gx} cy={gy} rx={3.4} ry={2.2} fill={GOLD} transform={`rotate(${i * 30} ${gx} ${gy})`} />
           <Sparkle x={gx + 5} y={gy - 4} r={2.4} color={GOLD_LIGHT} />
-        </G>
+        </M>
       ))}
-      <Ellipse cx={152} cy={198} rx={14} ry={3} stroke="#FFFFFF" strokeWidth={1} fill="none" opacity={0.7} />
-      <Ellipse cx={172} cy={204} rx={9} ry={2} stroke="#FFFFFF" strokeWidth={1} fill="none" opacity={0.5} />
+      <M a={track([0, 0.8, 0.81, 1], { s: [1, 1.4, 1, 1], o: [1, 0, 0, 1] })} o={[152, 198]}>
+        <Ellipse cx={152} cy={198} rx={14} ry={3} stroke="#FFFFFF" strokeWidth={1} fill="none" opacity={0.7} />
+      </M>
+      <M a={delay(track([0, 0.8, 0.81, 1], { s: [1, 1.4, 1, 1], o: [1, 0, 0, 1] }), 0.4)} o={[172, 204]}>
+        <Ellipse cx={172} cy={204} rx={9} ry={2} stroke="#FFFFFF" strokeWidth={1} fill="none" opacity={0.5} />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -609,12 +700,22 @@ const pages = [
       <Sun cx={60} cy={150} r={20} color="#FFD98A" />
       <Ridge c={c} y={164} amp={10} seed={81} color="#C9A86A" opacity={0.7} />
       <Paddies c={c} y={184} color="#9AAE58" line={c.p.groundDeep} rows={3} />
-      <StarFruitTree x={188} y={212} s={1.18} c={c} seed={88} count={22} />
-      <Phoenix x={252} y={88} s={0.48} wing="fold" legs flip />
+      {/* The tree rustles as fruit is picked; the bird resting on its branch nods along. */}
+      <M a={sway(0.8, 2)} o={[188, 212]}>
+        <StarFruitTree x={188} y={212} s={1.18} c={c} seed={88} count={22} />
+        <Phoenix x={252} y={88} s={0.48} wing="fold" legs flip head={track([0, 0.3, 0.42, 0.54, 0.66, 1], { r: [0, 0, 10, 0, 10, 0] })} />
+      </M>
       <Rect x={0} y={206} width={c.W} height={40} fill={c.p.groundDeep} />
-      <Older x={138} y={222} s={1.06} pose="up" />
-      <Younger x={238} y={222} s={0.98} pose="up" flip />
-      <Basket x={188} y={224} s={1.1} seed={9} />
+      {/* The brothers take turns stretching up on tiptoe to pick fruit. */}
+      <M a={track([0, 0.1, 0.25, 0.4, 0.5, 1], { y: [0, -4, -4, 0, 0, 0], sy: [1, 1.04, 1.04, 1, 1, 1] })} o={[138, 222]}>
+        <Older x={138} y={222} s={1.06} pose="up" />
+      </M>
+      <M a={track([0, 0.5, 0.6, 0.75, 0.9, 1], { y: [0, 0, -4, -4, 0, 0], sy: [1, 1, 1.04, 1.04, 1, 1] })} o={[238, 222]}>
+        <Younger x={238} y={222} s={0.98} pose="up" flip />
+      </M>
+      <M a={track([0, 0.4, 0.45, 0.5, 0.9, 0.95, 1], { r: [0, 0, -3, 0, 0, 3, 0] })} o={[188, 224]}>
+        <Basket x={188} y={224} s={1.1} seed={9} />
+      </M>
       <Grass c={c} y={212} seed={18} color="#3A5E28" count={8} />
       <Finish c={c} vignette={0.24} />
     </G>

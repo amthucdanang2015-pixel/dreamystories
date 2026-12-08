@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   SectionHeader,
 } from '../../src/components/ui';
-import { ALL_STORIES } from '../../src/data/stories';
+import { useAllStories } from '../../src/hooks/useFreeStories';
 import { Story } from '../../src/types/story';
 import { usePlaybackStore } from '../../src/store/playbackStore';
 import { useProgressStore } from '../../src/store/progressStore';
@@ -42,23 +42,25 @@ export default function HomeScreen() {
   const getActiveProgress = useProgressStore((s) => s.getActiveProgress);
 
   const openStory = (story: Story) => router.push(`/story/${story.id}`);
+  // Free stories (Cloudinary) first, then the bundled premium shelf.
+  const allStories = useAllStories();
   const premiumGate = usePremiumGate();
 
   const activeProgress = useMemo(() => getActiveProgress(), [progressMap, getActiveProgress]);
   const activeStory = activeProgress
-    ? ALL_STORIES.find((s) => s.id === activeProgress.storyId) ?? null
+    ? allStories.find((s) => s.id === activeProgress.storyId) ?? null
     : null;
   const continueInfo = activeStory && activeProgress ? describeProgress(activeStory, activeProgress) : null;
 
   // A different story each night, never the one already being read.
   const featuredStory = useMemo(() => {
     const day = Math.floor(Date.now() / 86_400_000);
-    const pool = ALL_STORIES.filter((s) => s.id !== activeStory?.id);
-    return pool[day % pool.length] ?? ALL_STORIES[0];
-  }, [activeStory?.id]);
+    const pool = allStories.filter((s) => s.id !== activeStory?.id);
+    return pool[day % pool.length] ?? allStories[0];
+  }, [activeStory?.id, allStories]);
 
-  const legends = ALL_STORIES.filter((s) => s.category === 'Legend' || s.category === 'Tết Tale');
-  const fables = ALL_STORIES.filter((s) => s.category === 'Fable');
+  const legends = allStories.filter((s) => s.category === 'Legend' || s.category === 'Tết Tale');
+  const fables = allStories.filter((s) => s.category === 'Fable');
   const finishedCount = Object.values(progressMap).filter((p) => p.completed).length;
   const greeting = greetingPeriod(new Date().getHours());
   // Phones keep the original shelf; wider windows fit whole covers plus a peek.
@@ -146,8 +148,8 @@ export default function HomeScreen() {
         <SectionHeader
           eyebrow={
             finishedCount
-              ? t('home.shelfEyebrowFinished', { count: ALL_STORIES.length, finished: finishedCount })
-              : t('home.shelfEyebrow', { count: ALL_STORIES.length })
+              ? t('home.shelfEyebrowFinished', { count: allStories.length, finished: finishedCount })
+              : t('home.shelfEyebrow', { count: allStories.length })
           }
           title={t('home.shelfTitle')}
           actionLabel={t('home.seeAll')}
@@ -156,12 +158,13 @@ export default function HomeScreen() {
         />
         <ScrollView
           horizontal
+          style={{ marginLeft: inset, width: layout.width - inset, overflow: 'hidden' }}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[styles.shelf, pad]}
+          contentContainerStyle={[styles.shelf, { paddingRight: inset }]}
           decelerationRate="fast"
           snapToInterval={shelfW + SHELF_GAP}
         >
-          {ALL_STORIES.map((story) => (
+          {allStories.map((story) => (
             <StoryCard key={story.id} story={story} onPress={openStory} width={shelfW} />
           ))}
         </ScrollView>

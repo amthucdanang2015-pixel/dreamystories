@@ -6,6 +6,7 @@
 import React from 'react';
 import { Circle, Ellipse, G, Path } from 'react-native-svg';
 import { Finish, Glow, Rain, Ridge, SceneCtx, Sky, StoryScenes, Sun, rng } from '../kit';
+import { M, MotionFn, both, bob, breathe, drift, flicker, sway, track } from '../motion';
 
 // ─── Colours ──────────────────────────────────────────────────
 
@@ -33,7 +34,7 @@ const DRIZZLE = '#E9F2FA';
 type CloudMood = 'shy' | 'worried' | 'calm' | 'happy' | 'awed';
 
 /** Bông, the little cloud. (x, y) = centre of her flat underside; s = 1 is ~70 wide. */
-function Bong({ x, y, s = 1, mood = 'shy' }: { x: number; y: number; s?: number; mood?: CloudMood }) {
+function Bong({ x, y, s = 1, mood = 'shy', blink }: { x: number; y: number; s?: number; mood?: CloudMood; blink?: MotionFn }) {
   const eyes =
     mood === 'awed' ? (
       <G>
@@ -71,7 +72,9 @@ function Bong({ x, y, s = 1, mood = 'shy' }: { x: number; y: number; s?: number;
       <Circle cx={30} cy={-8} r={9} fill={CLOUD} />
       <Ellipse cx={0} cy={-8} rx={34} ry={8} fill={CLOUD} />
       <Circle cx={-10} cy={-30} r={6} fill="#FFFFFF" opacity={0.8} />
-      {eyes}
+      <M a={blink} o={[0, -15]}>
+        {eyes}
+      </M>
       {mouth}
       <Ellipse cx={-14} cy={-10} rx={4.4} ry={2.6} fill={CLOUD_BLUSH} opacity={mood === 'shy' ? 0.75 : 0.45} />
       <Ellipse cx={14} cy={-10} rx={4.4} ry={2.6} fill={CLOUD_BLUSH} opacity={mood === 'shy' ? 0.75 : 0.45} />
@@ -184,7 +187,7 @@ function TeaHill({
   );
 }
 
-function Flowers({ seed, area, droop = false, n = 10 }: { seed: number; area: [number, number, number, number]; droop?: boolean; n?: number }) {
+function Flowers({ seed, area, droop = false, n = 10, nod }: { seed: number; area: [number, number, number, number]; droop?: boolean; n?: number; nod?: (i: number) => MotionFn }) {
   const r = rng(seed);
   const [ax, ay, aw, ah] = area;
   return (
@@ -194,11 +197,11 @@ function Flowers({ seed, area, droop = false, n = 10 }: { seed: number; area: [n
         const y = ay + r() * ah;
         const col = FLOWERS[i % FLOWERS.length];
         return (
-          <G key={i}>
+          <M key={i} a={nod?.(i)} o={[x, y]}>
             <Path d={droop ? `M${x},${y} q1,-6 5,-7` : `M${x},${y} l0,-8`} stroke={droop ? TEA_DRY_DARK : TEA} strokeWidth={1} fill="none" />
             <Circle cx={droop ? x + 5 : x} cy={droop ? y - 5 : y - 9} r={2.2} fill={droop ? '#D9B98C' : col} />
             {!droop ? <Circle cx={x} cy={y - 9} r={0.8} fill="#F4C24E" /> : null}
-          </G>
+          </M>
         );
       })}
     </G>
@@ -241,7 +244,7 @@ function Drop({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 /** A ribbon of breeze with a kind face and a few tea leaves. */
-function Breeze({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function Breeze({ x, y, s = 1, leaf }: { x: number; y: number; s?: number; leaf?: (i: number) => MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
       <Path d="M-70,10 C-40,-20 -10,30 20,0 C40,-20 60,-16 70,-4 C56,-10 40,-8 26,8 C-4,40 -40,4 -70,10 Z" fill={MINT} opacity={0.85} />
@@ -253,7 +256,9 @@ function Breeze({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
         [-6, 22, -30],
         [36, -18, 50],
       ].map(([lx, ly, rot], i) => (
-        <Path key={i} d="M0,0 Q4,-5 10,0 Q4,4 0,0 Z" fill={TEA_LIGHT} transform={`translate(${lx},${ly}) rotate(${rot})`} />
+        <M key={i} a={leaf?.(i)} o={[lx + 5, ly]}>
+          <Path d="M0,0 Q4,-5 10,0 Q4,4 0,0 Z" fill={TEA_LIGHT} transform={`translate(${lx},${ly}) rotate(${rot})`} />
+        </M>
       ))}
     </G>
   );
@@ -267,6 +272,11 @@ function DaySky({ c, warm = false }: { c: SceneCtx; warm?: boolean }) {
     </G>
   );
 }
+
+// ─── Motion helpers ───────────────────────────────────────────
+
+/** A slow, single blink of Bông's eyes late in the loop. */
+const blinkOnce = track([0, 0.62, 0.66, 0.7, 1], { sy: [1, 1, 0.15, 1, 1] });
 
 // ─── Scenes ───────────────────────────────────────────────────
 
@@ -288,9 +298,12 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <DaySky c={c} />
-      <Bong x={196} y={120} s={1.3} mood="shy" />
+      {/* Bông rises shyly to peek over the hill, tilts, blinks and ducks back down. */}
+      <M a={track([0, 0.12, 0.35, 0.55, 0.8, 1], { y: [0, 0, -12, -12, 0, 0], r: [0, 0, -4, 3, 0, 0] })} o={[196, 100]}>
+        <Bong x={196} y={120} s={1.3} mood="shy" blink={blinkOnce} />
+      </M>
       <TeaHill x0={20} x1={340} top={104} base={170} bottom={240} rows={5} seed={11} />
-      <Flowers seed={12} area={[60, 214, 240, 20]} n={8} />
+      <Flowers seed={12} area={[60, 214, 240, 20]} n={8} nod={(i) => sway(5, 1, i * 0.12)} />
       <Finish c={c} vignette={0.16} />
     </G>
   ),
@@ -298,11 +311,22 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <DaySky c={c} />
-      <Rain c={c} seed={21} color="#6F7B95" count={50} maxY={190} opacity={0.5} />
-      <BigCloud x={150} y={74} s={1.1} />
-      <BigCloud x={60} y={58} s={0.8} />
+      {/* The rain pours down in sheets (falls a little, fades, starts again). */}
+      <M a={track([0, 0.8, 0.95, 1], { y: [0, 10, 12, 0], o: [1, 1, 0.5, 1] })}>
+        <Rain c={c} seed={21} color="#6F7B95" count={50} maxY={190} opacity={0.5} />
+      </M>
+      {/* The big clouds rumble: a heavy swell and a shudder. */}
+      <M a={both(track([0, 0.3, 0.35, 0.4, 0.45, 0.5, 1], { x: [0, 0, 2, -2, 2, 0, 0] }), track([0, 0.5, 1], { s: [1, 1.03, 1] }))} o={[150, 74]}>
+        <BigCloud x={150} y={74} s={1.1} />
+      </M>
+      <M a={both(track([0, 0.55, 0.6, 0.65, 0.7, 0.75, 1], { x: [0, 0, -2, 2, -2, 0, 0] }), bob(2, 1, 0.5))} o={[60, 58]}>
+        <BigCloud x={60} y={58} s={0.8} />
+      </M>
       <Ridge c={c} y={176} amp={14} seed={22} color={TEA} />
-      <Bong x={236} y={150} s={0.8} mood="awed" />
+      {/* Bông, wide-eyed, startles back at each rumble. */}
+      <M a={track([0, 0.32, 0.4, 0.6, 0.7, 1], { x: [0, 0, 5, 5, 0, 0], y: [0, 0, -3, -3, 0, 0], sy: [1, 1, 1.05, 1, 1, 1] })} o={[236, 150]}>
+        <Bong x={236} y={150} s={0.8} mood="awed" />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -311,10 +335,17 @@ const pages = [
     <G>
       <DaySky c={c} warm />
       <Sun cx={270} cy={46} r={18} color="#FCE7A6" />
-      <Glow c={c} name="heat" cx={270} cy={46} r={60} color="#FFF4CF" opacity={0.5} />
+      {/* The hot sun's glare pulses slowly. */}
+      <M a={track([0, 0.5, 1], { s: [1, 1.08, 1], o: [1, 0.8, 1] })} o={[270, 46]}>
+        <Glow c={c} name="heat" cx={270} cy={46} r={60} color="#FFF4CF" opacity={0.5} />
+      </M>
       <TeaHill x0={-20} x1={380} top={120} base={180} bottom={240} dry rows={4} seed={31} />
-      <Flowers seed={32} area={[80, 206, 120, 16]} droop n={6} />
-      <Sprout x={200} y={222} s={2} mood="thirsty" />
+      {/* The dry flowers bow lower and lift again, one after another. */}
+      <Flowers seed={32} area={[80, 206, 120, 16]} droop n={6} nod={(i) => track([0, 0.1 + i * 0.06, 0.4 + i * 0.06, 0.7 + i * 0.04, 1], { r: [0, 0, 10, 0, 0] })} />
+      {/* The thirsty sprout sags with a sigh, then perks up a little hopefully. */}
+      <M a={track([0, 0.15, 0.45, 0.65, 0.85, 1], { r: [0, 0, 7, 7, -2, 0], sy: [1, 1, 0.94, 0.94, 1.02, 1] })} o={[200, 222]}>
+        <Sprout x={200} y={222} s={2} mood="thirsty" />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -322,9 +353,15 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <DaySky c={c} warm />
-      <Bong x={180} y={92} s={1.3} mood="worried" />
+      {/* Bông edges down toward the sprout, hesitates, and floats back up, rocking unsure. */}
+      <M a={both(track([0, 0.1, 0.4, 0.55, 0.85, 1], { y: [0, 0, 14, 14, 0, 0] }), sway(4, 2))} o={[180, 72]}>
+        <Bong x={180} y={92} s={1.3} mood="worried" blink={blinkOnce} />
+      </M>
       <TeaHill x0={-20} x1={380} top={150} base={196} bottom={240} dry rows={3} seed={41} />
-      <Sprout x={180} y={226} s={1.2} mood="thirsty" />
+      {/* The little sprout lifts its head toward her, then droops again. */}
+      <M a={track([0, 0.2, 0.45, 0.6, 0.85, 1], { r: [0, 0, -10, -10, 0, 0] })} o={[180, 226]}>
+        <Sprout x={180} y={226} s={1.2} mood="thirsty" />
+      </M>
       <Finish c={c} vignette={0.18} />
     </G>
   ),
@@ -332,8 +369,14 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <DaySky c={c} />
-      <Breeze x={180} y={128} s={1.25} />
-      <Bong x={168} y={108} s={1.2} mood="calm" />
+      {/* Chị Gió swirls past in a long ribbon, her tea leaves twirling. */}
+      <M a={both(drift(16, -4), track([0, 0.5, 1], { sx: [1, 1.06, 1] }))} o={[180, 128]}>
+        <Breeze x={180} y={128} s={1.25} leaf={(i) => both(sway(25, 1, i * 0.3), bob(3, 2, i * 0.2))} />
+      </M>
+      {/* Bông is nudged along by the breeze and listens, calm. */}
+      <M a={both(drift(8, -3), sway(3, 1))} o={[168, 92]}>
+        <Bong x={168} y={108} s={1.2} mood="calm" />
+      </M>
       <TeaHill x0={-20} x1={380} top={170} base={206} bottom={240} dry rows={3} seed={51} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -343,10 +386,21 @@ const pages = [
     <G>
       <Sky c={c} top="#B8CDE0" bottom="#E3EAF0" />
       <Ridge c={c} y={c.H * 0.56} amp={18} seed={4} color={FAR_HILL} opacity={0.6} />
-      <Drizzle x={110} y={80} w={140} h={120} seed={61} n={60} />
-      <Drop x={150} y={96} s={1.2} />
-      <Drop x={196} y={110} />
-      <Bong x={180} y={78} s={1.3} mood="calm" />
+      {/* The fine drizzle falls, fading and refilling. */}
+      <M a={track([0, 0.85, 1], { y: [0, 10, 0], o: [1, 0.6, 1] })}>
+        <Drizzle x={110} y={80} w={140} h={120} seed={61} n={60} />
+      </M>
+      {/* One drop falls… then another. */}
+      <M a={track([0, 0.1, 0.55, 0.6, 0.61, 0.7, 1], { y: [0, 0, 60, 64, 0, 0, 0], o: [1, 1, 1, 0, 0, 1, 1] })} o={[150, 96]}>
+        <Drop x={150} y={96} s={1.2} />
+      </M>
+      <M a={track([0, 0.35, 0.8, 0.85, 0.86, 0.95, 1], { y: [0, 0, 50, 54, 0, 0, 0], o: [1, 1, 1, 0, 0, 1, 1] })} o={[196, 110]}>
+        <Drop x={196} y={110} />
+      </M>
+      {/* Bông gives a gentle squeeze with each drop she lets go. */}
+      <M a={both(track([0, 0.05, 0.15, 0.3, 0.4, 0.5, 1], { sy: [1, 1, 0.95, 1, 0.95, 1, 1] }), bob(2, 1))} o={[180, 78]}>
+        <Bong x={180} y={78} s={1.3} mood="calm" />
+      </M>
       <TeaHill x0={-20} x1={380} top={150} base={196} bottom={240} rows={3} seed={62} />
       <Finish c={c} vignette={0.16} />
     </G>
@@ -355,13 +409,23 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <DaySky c={c} />
-      <Bong x={232} y={70} s={1} mood="happy" />
+      {/* Bông bobs happily at the thanks. */}
+      <M a={both(bob(3, 2), sway(4, 1))} o={[232, 55]}>
+        <Bong x={232} y={70} s={1} mood="happy" />
+      </M>
       <TeaHill x0={-20} x1={380} top={136} base={190} bottom={240} rows={4} seed={71} />
+      {/* Dewdrops on the fresh tea glint one by one. */}
       {[[90, 170], [130, 160], [250, 166], [286, 176]].map(([dx, dy], i) => (
-        <Drop key={i} x={dx} y={dy} s={0.8} />
+        <M key={i} a={both(flicker(0.5, 1, i * 0.25), bob(1, 1, i * 0.25))} o={[dx, dy]}>
+          <Drop x={dx} y={dy} s={0.8} />
+        </M>
       ))}
-      <Flowers seed={72} area={[80, 200, 200, 20]} n={10} />
-      <Sprout x={170} y={222} s={1.7} mood="up" />
+      {/* Flowers sway open again. */}
+      <Flowers seed={72} area={[80, 200, 200, 20]} n={10} nod={(i) => sway(6, 1, (i * 0.17) % 1)} />
+      {/* The sprout stretches tall and waves. */}
+      <M a={both(track([0, 0.1, 0.35, 0.65, 0.9, 1], { sy: [1, 1, 1.1, 1.1, 1, 1] }), track([0, 0.35, 0.45, 0.55, 0.65, 1], { r: [0, 0, 6, -6, 0, 0] }))} o={[170, 222]}>
+        <Sprout x={170} y={222} s={1.7} mood="up" />
+      </M>
       <Finish c={c} vignette={0.16} />
     </G>
   ),
@@ -369,11 +433,17 @@ const pages = [
   (c: SceneCtx) => (
     <G>
       <Sky c={c} top="#B9A7D6" mid="#F2C6B4" bottom="#FFE8C8" />
-      <Rainbow cx={180} cy={200} r={120} opacity={0.4} />
+      {/* The soft rainbow breathes faintly brighter and back. */}
+      <M a={track([0, 0.5, 1], { o: [1, 0.75, 1] })}>
+        <Rainbow cx={180} cy={200} r={120} opacity={0.4} />
+      </M>
       <Glow c={c} name="dusk" cx={180} cy={200} r={110} color="#FFE6B8" opacity={0.5} />
       <Ridge c={c} y={168} amp={14} seed={81} color="#9E9AB8" opacity={0.8} />
       <TeaHill x0={-30} x1={390} top={170} base={208} bottom={240} rows={3} seed={82} />
-      <Bong x={180} y={98} s={1.3} mood="happy" />
+      {/* Bông floats freely, drifting and rocking, light and happy. */}
+      <M a={both(drift(12, -6), sway(5, 2), breathe(0.03, 2))} o={[180, 98]}>
+        <Bong x={180} y={98} s={1.3} mood="happy" />
+      </M>
       <Finish c={c} vignette={0.2} />
     </G>
   ),

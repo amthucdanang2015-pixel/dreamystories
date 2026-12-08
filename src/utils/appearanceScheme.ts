@@ -12,9 +12,10 @@ export function resolveScheme(pref: AppAppearance, system: string | null | undef
 }
 
 /**
- * Splash background. The splash is always the Light design, whatever the
- * device or App Appearance (docs/SPLASH_APPEARANCE.md): this must equal the
- * expo-splash-screen backgroundColor in app.json and the background the
- * artwork in scripts/splash/generate-splash.swift is drawn for.
+ * Splash background: the deep blue-violet night sky of the app icon. The
+ * splash is one design whatever the device or App Appearance
+ * (docs/SPLASH_APPEARANCE.md): this must equal the expo-splash-screen
+ * backgroundColor in app.json and `splashNight` in
+ * scripts/splash/generate-splash.swift, which the artwork is drawn for.
  */
-export const SPLASH_BACKGROUND = '#F7F3E9'; // Palette.ivory / LightColors.background
+export const SPLASH_BACKGROUND = '#121452';

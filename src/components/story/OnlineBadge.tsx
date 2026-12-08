@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { BorderRadius, Palette } from '../../constants/theme';
 
 /**
- * "Online" mark for stories whose narration streams from HOST_ONLINE.
+ * "Online" mark for premium stories whose narration streams online
+ * (free stories show the FREE mark instead).
  * Same ink overlay pill as the Free / Premium marks so it reads on any cover.
  */
 export function OnlineBadge() {

@@ -21,6 +21,7 @@ import {
   StoryScenes,
   Sun,
 } from '../kit';
+import { M, MotionFn, both, bob, breathe, delay, drift, flicker, hops, sway, track } from '../motion';
 
 const LANG = { top: '#8A5A34', bottom: '#6A4426', hairStyle: 'topknot' as const, skin: '#C98E62' };
 const KING = {
@@ -135,10 +136,12 @@ function DrumSun({ x, y, r, color, opacity = 1 }: { x: number; y: number; r: num
 }
 
 /** Bronze incense urn with three sticks and curling smoke. (x, y) = base. */
-function Incense({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function Incense({ x, y, s = 1, smoke }: { x: number; y: number; s?: number; smoke?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
-      <Path d="M-4,-36 q-5,-8 0,-14 q5,-6 0,-12 M2,-36 q6,-8 1,-16" stroke="#F6E7CB" strokeWidth={1.2} fill="none" opacity={0.6} strokeLinecap="round" />
+      <M a={smoke} o={[0, -36]}>
+        <Path d="M-4,-36 q-5,-8 0,-14 q5,-6 0,-12 M2,-36 q6,-8 1,-16" stroke="#F6E7CB" strokeWidth={1.2} fill="none" opacity={0.6} strokeLinecap="round" />
+      </M>
       {[-3, 0, 3].map((sx) => (
         <G key={sx}>
           <Path d={`M${sx},-12 L${sx * 1.6},-34`} stroke="#B8372C" strokeWidth={1} />
@@ -216,13 +219,15 @@ function King({ x, y, s = 1, pose = 'down', flip = false, sitting = false }: { x
 }
 
 /** Small glass-less clay oil lamp with flame. (x, y) = base. */
-function OilLamp({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+function OilLamp({ x, y, s = 1, flame }: { x: number; y: number; s?: number; flame?: MotionFn }) {
   return (
     <G transform={`translate(${x},${y}) scale(${s})`}>
       <Path d="M-6,0 L6,0 L4,-4 L-4,-4 Z" fill="#8A5A34" />
       <Path d="M-8,-4 Q0,-1 8,-4 Q6,-9 0,-9 Q-6,-9 -8,-4 Z" fill="#A86A3A" />
-      <Path d="M5,-8 Q2,-14 5,-19 Q8,-14 5,-8 Z" fill="#FFC24A" />
-      <Path d="M5,-9 Q3.6,-12 5,-15 Q6.4,-12 5,-9 Z" fill="#FFF1C9" />
+      <M a={flame} o={[5, -8]}>
+        <Path d="M5,-8 Q2,-14 5,-19 Q8,-14 5,-8 Z" fill="#FFC24A" />
+        <Path d="M5,-9 Q3.6,-12 5,-15 Q6.4,-12 5,-9 Z" fill="#FFF1C9" />
+      </M>
     </G>
   );
 }
@@ -248,6 +253,14 @@ function Hall({ c, floorY, top = '#6E2E20', bottom = '#A9502E' }: { c: SceneCtx;
     </G>
   );
 }
+
+/** A small flame: quick, soft stretch-and-lean (seamless, rests at t = 0). */
+const flameDance: MotionFn = (t: number) => {
+  'worklet';
+  const a = Math.sin(Math.PI * 2 * 4 * t);
+  const b = Math.sin(Math.PI * 2 * 3 * t);
+  return { sy: 1 + 0.12 * a * a, sx: 1 - 0.05 * b * b, r: 5 * b };
+};
 
 const cover = (c: SceneCtx) => (
   <G>
@@ -290,18 +303,27 @@ const pages = [
       <Rect x={188} y={170} width={112} height={3} fill={GOLD} />
       <Rect x={222} y={134} width={36} height={38} rx={3} fill={LACQUER_DEEP} />
       <Rect x={222} y={134} width={36} height={4} rx={2} fill={GOLD} />
-      <King x={232} y={180} s={1.08} pose="out" flip sitting />
-      {/* sons, youngest Lang Liêu at the end in plain brown */}
+      {/* The old king leans toward his sons as he speaks, nodding slowly. */}
+      <M a={track([0, 0.15, 0.35, 0.5, 0.7, 0.85, 1], { r: [0, 0, -4, -1, -4, 0, 0] })} o={[232, 180]}>
+        <King x={232} y={180} s={1.08} pose="out" flip sitting />
+      </M>
+      {/* sons, youngest Lang Liêu at the end in plain brown: they bow their heads in turn */}
       {PRINCES.slice(0, 3).map((col, i) => (
-        <Figure key={col} x={62 + i * 32} y={214} s={0.9} top={col} bottom="#3A2A2A" hairStyle="topknot" />
+        <M key={col} a={delay(track([0, 0.1, 0.25, 0.4, 1], { r: [0, 0, 5, 0, 0] }), 0.3 + i * 0.1)} o={[62 + i * 32, 214]}>
+          <Figure x={62 + i * 32} y={214} s={0.9} top={col} bottom="#3A2A2A" hairStyle="topknot" />
+        </M>
       ))}
-      <Lang x={160} y={214} s={0.9} />
+      <M a={track([0, 0.6, 0.75, 0.9, 1], { r: [0, 0, 6, 6, 0] })} o={[160, 214]}>
+        <Lang x={160} y={214} s={0.9} />
+      </M>
       {/* peach blossom in a vase */}
       <Path d="M310,186 Q302,176 306,166 L322,166 Q326,176 318,186 Z" fill="#D9A84E" />
-      <Path d="M314,166 Q310,140 296,120 M314,166 Q320,136 334,118" stroke={WOOD_DARK} strokeWidth={2} fill="none" strokeLinecap="round" />
-      {[[296, 120, 3.4], [302, 134, 3], [334, 118, 3.4], [326, 136, 3], [312, 146, 2.6]].map(([bx, by, r], i) => (
-        <Blossom key={i} x={bx} y={by} r={r} />
-      ))}
+      <M a={sway(2.5, 1)} o={[314, 166]}>
+        <Path d="M314,166 Q310,140 296,120 M314,166 Q320,136 334,118" stroke={WOOD_DARK} strokeWidth={2} fill="none" strokeLinecap="round" />
+        {[[296, 120, 3.4], [302, 134, 3], [334, 118, 3.4], [326, 136, 3], [312, 146, 2.6]].map(([bx, by, r], i) => (
+          <Blossom key={i} x={bx} y={by} r={r} />
+        ))}
+      </M>
       <Finish c={c} vignette={0.32} />
     </G>
   ),
@@ -315,15 +337,20 @@ const pages = [
       <StiltHouse x={316} y={110} s={0.6} wood="#9A6A3E" roof="#6A4A2E" dark={WOOD_DARK} />
       {/* the dike path the princes hurry along */}
       <Rect x={0} y={106} width={c.W} height={14} fill="#C9A26E" />
-      {PRINCES.slice(0, 3).map((col, i) => (
-        <G key={col}>
-          <G transform={`rotate(-8 ${64 + i * 30} 114)`}>
-            <Figure x={64 + i * 30} y={114} s={0.5} top={col} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
-          </G>
-          <TreasureBasket x={56 + i * 30} y={100} s={0.6} />
-        </G>
-      ))}
-      <Path d="M150,104 l10,0 M146,110 l12,0" stroke={c.p.ink} strokeWidth={1} strokeLinecap="round" opacity={0.35} />
+      {/* The princes hurry off along the dike with their treasures, then fade into the distance. */}
+      <M a={track([0, 0.8, 0.9, 0.91, 1], { x: [0, -30, -34, 0, 0], o: [1, 1, 0, 0, 1] })}>
+        {PRINCES.slice(0, 3).map((col, i) => (
+          <M key={col} a={hops(1.5, [[0, 0.12], [0.16, 0.28], [0.32, 0.44], [0.48, 0.6], [0.64, 0.76]].map(([a, b]) => [a + i * 0.03, b + i * 0.03] as const), 0)} o={[64 + i * 30, 114]}>
+            <G transform={`rotate(-8 ${64 + i * 30} 114)`}>
+              <Figure x={64 + i * 30} y={114} s={0.5} top={col} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
+            </G>
+            <TreasureBasket x={56 + i * 30} y={100} s={0.6} />
+          </M>
+        ))}
+        <M a={flicker(0.3, 3)}>
+          <Path d="M150,104 l10,0 M146,110 l12,0" stroke={c.p.ink} strokeWidth={1} strokeLinecap="round" opacity={0.35} />
+        </M>
+      </M>
       <Paddies c={c} y={120} color="#6E9E5A" line={c.p.groundDeep} rows={5} />
       {Array.from({ length: 22 }, (_, i) => {
         const row = Math.floor(i / 6);
@@ -332,10 +359,15 @@ const pages = [
         return <Path key={i} d={`M${x},${y} l-3,-${8 + row * 2} M${x},${y} l0,-${10 + row * 2} M${x},${y} l3,-${8 + row * 2}`} stroke="#9CCB6A" strokeWidth={1.4} strokeLinecap="round" />;
       })}
       <Rect x={0} y={200} width={c.W} height={4} fill="#BFD8C8" opacity={0.5} />
-      <G transform="rotate(14 222 220)">
-        <Lang x={222} y={220} s={1.3} pose="hold" />
-      </G>
-      <Path d="M242,190 l-2,-10 M244,190 l1,-11 M246,190 l4,-9" stroke="#7FB84E" strokeWidth={2} strokeLinecap="round" />
+      {/* Lang Liêu bends to tend his rice, patiently, twice; the seedling he touches sways. */}
+      <M a={track([0, 0.15, 0.35, 0.5, 0.65, 0.85, 1], { r: [0, 0, 5, 0, 5, 0, 0] })} o={[222, 220]}>
+        <G transform="rotate(14 222 220)">
+          <Lang x={222} y={220} s={1.3} pose="hold" />
+        </G>
+      </M>
+      <M a={sway(8, 2, 0.1)} o={[244, 190]}>
+        <Path d="M242,190 l-2,-10 M244,190 l1,-11 M246,190 l4,-9" stroke="#7FB84E" strokeWidth={2} strokeLinecap="round" />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -363,20 +395,32 @@ const pages = [
       <Rect x={110} y={186} width={50} height={6} rx={2} fill={WOOD} />
       <Rect x={114} y={192} width={4} height={14} fill={WOOD_DARK} />
       <Rect x={152} y={192} width={4} height={14} fill={WOOD_DARK} />
-      <OilLamp x={130} y={186} s={1.2} />
-      <Lang x={196} y={214} s={1.1} pose="hold" flip sitting />
+      <OilLamp x={130} y={186} s={1.2} flame={flameDance} />
+      {/* Lang Liêu rocks slowly, worrying, with a deep sigh. */}
+      <M a={both(sway(-2.5, 1), breathe(0.025, 1))} o={[196, 214]}>
+        <Lang x={196} y={214} s={1.1} pose="hold" flip sitting />
+      </M>
       {/* dream puffs rising to a soft golden cloud */}
-      <Circle cx={212} cy={140} r={3} fill="#F6E2B0" opacity={0.7} />
-      <Circle cx={224} cy={124} r={5} fill="#F6E2B0" opacity={0.7} />
+      <M a={both(bob(2, 1), flicker(0.4, 1))} o={[212, 140]}>
+        <Circle cx={212} cy={140} r={3} fill="#F6E2B0" opacity={0.7} />
+      </M>
+      <M a={both(bob(2.5, 1, 0.15), flicker(0.4, 1, 0.15))} o={[224, 124]}>
+        <Circle cx={224} cy={124} r={5} fill="#F6E2B0" opacity={0.7} />
+      </M>
       <Glow c={c} name="dream" cx={272} cy={78} r={70} color={c.p.glow} opacity={0.6} />
-      <G opacity={0.85}>
-        <Ellipse cx={252} cy={84} rx={26} ry={16} fill="#F6E2B0" />
-        <Ellipse cx={278} cy={72} rx={28} ry={22} fill="#F6E2B0" />
-        <Ellipse cx={302} cy={86} rx={22} ry={14} fill="#F6E2B0" />
-      </G>
-      {[[262, 74], [284, 64], [296, 84], [274, 88]].map(([x, y], i) => (
-        <Ellipse key={i} cx={x} cy={y} rx={2.4} ry={1.4} fill="#FFFFFF" />
-      ))}
+      {/* the dream cloud gathers: it swells softly and twinkles */}
+      <M a={both(track([0, 0.5, 1], { s: [1, 1.06, 1] }), bob(1.5, 1, 0.25))} o={[278, 84]}>
+        <G opacity={0.85}>
+          <Ellipse cx={252} cy={84} rx={26} ry={16} fill="#F6E2B0" />
+          <Ellipse cx={278} cy={72} rx={28} ry={22} fill="#F6E2B0" />
+          <Ellipse cx={302} cy={86} rx={22} ry={14} fill="#F6E2B0" />
+        </G>
+        {[[262, 74], [284, 64], [296, 84], [274, 88]].map(([x, y], i) => (
+          <M key={i} a={flicker(0.3, 1, i * 0.25)}>
+            <Ellipse cx={x} cy={y} rx={2.4} ry={1.4} fill="#FFFFFF" />
+          </M>
+        ))}
+      </M>
       <Finish c={c} vignette={0.4} />
     </G>
   ),
@@ -386,28 +430,40 @@ const pages = [
       <Sky c={c} top="#3A2416" mid="#6A3A22" bottom="#8A4E2A" />
       <Glow c={c} name="spirit" cx={190} cy={100} r={170} color={c.p.glow} opacity={0.75} />
       <DrumSun x={190} y={96} r={64} color="#FBE3A8" opacity={0.35} />
-      <RibbonCloud x={110} y={60} s={1.1} color="#F6D68A" opacity={0.8} />
-      <RibbonCloud x={290} y={70} s={1} color="#F6D68A" opacity={0.8} flip />
-      <RibbonCloud x={190} y={146} s={1.5} color="#FBE3A8" />
-      <Figure x={190} y={142} s={1.2} top="#F6D68A" bottom="#F0C46A" hair="#FFF6DE" hairStyle="topknot" beard="#FFF6DE" dress pose="out" skin="#F6D2A8" />
-      <Path d="M184,85 Q190,108 196,85 Q190,90 184,85 Z" fill="#FFF6DE" />
-      {[[214, 98], [218, 104], [222, 98], [166, 98], [162, 104], [158, 100]].map(([x, y], i) => (
-        <Ellipse key={i} cx={x} cy={y} rx={2} ry={1.2} fill="#FFFFFF" />
-      ))}
+      <M a={drift(6, 0)}>
+        <RibbonCloud x={110} y={60} s={1.1} color="#F6D68A" opacity={0.8} />
+      </M>
+      <M a={drift(-6, 0)}>
+        <RibbonCloud x={290} y={70} s={1} color="#F6D68A" opacity={0.8} flip />
+      </M>
+      {/* The golden spirit floats on his cloud, offering rice from both hands. */}
+      <M a={bob(3, 1)}>
+        <RibbonCloud x={190} y={146} s={1.5} color="#FBE3A8" />
+        <Figure x={190} y={142} s={1.2} top="#F6D68A" bottom="#F0C46A" hair="#FFF6DE" hairStyle="topknot" beard="#FFF6DE" dress pose="out" skin="#F6D2A8" />
+        <Path d="M184,85 Q190,108 196,85 Q190,90 184,85 Z" fill="#FFF6DE" />
+        {[[214, 98], [218, 104], [222, 98], [166, 98], [162, 104], [158, 100]].map(([x, y], i) => (
+          <M key={i} a={flicker(0.4, 1, i * 0.16)}>
+            <Ellipse cx={x} cy={y} rx={2} ry={1.2} fill="#FFFFFF" />
+          </M>
+        ))}
+      </M>
+      {/* Shining grains drift down toward the sleeping prince. */}
       {[[206, 124], [196, 150], [178, 170], [160, 184], [222, 140]].map(([x, y], i) => (
-        <G key={i}>
+        <M key={i} a={delay(track([0, 0.6, 0.75, 0.76, 1], { x: [0, -8, -9, 0, 0], y: [0, 12, 14, 0, 0], o: [1, 1, 0, 0, 1] }), i * 0.2)}>
           <Circle cx={x} cy={y} r={4} fill="#FFF1C9" opacity={0.3} />
           <Ellipse cx={x} cy={y} rx={2} ry={1.2} fill="#FFFFFF" />
-        </G>
+        </M>
       ))}
-      {/* the sleeping prince on his mat */}
+      {/* the sleeping prince on his mat, breathing slowly under his blanket */}
       <Rect x={60} y={208} width={200} height={14} rx={3} fill="#B08A4E" />
       <Ellipse cx={94} cy={208} rx={13} ry={6} fill="#E8D4AE" />
-      <G transform="rotate(-90 160 200)">
-        <Lang x={160} y={200} s={1.15} />
-      </G>
-      <Rect x={120} y={188} width={60} height={22} rx={8} fill={LACQUER} />
-      <Rect x={120} y={188} width={60} height={3} rx={1.5} fill={GOLD} opacity={0.8} />
+      <M a={breathe(0.05, 1)} o={[150, 210]}>
+        <G transform="rotate(-90 160 200)">
+          <Lang x={160} y={200} s={1.15} />
+        </G>
+        <Rect x={120} y={188} width={60} height={22} rx={8} fill={LACQUER} />
+        <Rect x={120} y={188} width={60} height={3} rx={1.5} fill={GOLD} opacity={0.8} />
+      </M>
       <Finish c={c} vignette={0.42} />
     </G>
   ),
@@ -421,7 +477,9 @@ const pages = [
       {/* thatch eave framing the top-left */}
       <Path d="M-10,-10 L210,-10 L190,30 Q100,42 -10,52 Z" fill="#8A6A3E" />
       <Path d="M-10,48 Q100,38 192,28" stroke="#6A4A2E" strokeWidth={3} fill="none" />
-      <PeachBranch x={370} y={40} s={0.9} flip />
+      <M a={sway(2, 1)} o={[370, 40]}>
+        <PeachBranch x={370} y={40} s={0.9} flip />
+      </M>
       <Rect x={0} y={160} width={c.W} height={84} fill="#C9A26E" />
       {/* the work mat */}
       <Path d="M24,196 L200,196 L214,232 L10,232 Z" fill="#B08A4E" />
@@ -432,17 +490,33 @@ const pages = [
       <Path d="M100,222 Q100,230 110,230 Q120,230 120,222 Z" fill="#8A5A34" />
       <Ellipse cx={110} cy={222} rx={10} ry={3.4} fill="#F2CD4A" />
       <BanhChung x={184} y={216} s={0.6} />
-      <Lang x={138} y={216} s={1.3} pose="hold" sitting />
-      <BanhChung x={152} y={190} s={0.85} rot={8} />
-      <DongLeaf x={144} y={188} s={0.75} rot={-40} />
+      {/* Lang Liêu turns the square cake in his hands, folding the dong leaf around it. */}
+      <M a={sway(1.5, 2)} o={[138, 216]}>
+        <Lang x={138} y={216} s={1.3} pose="hold" sitting />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, 0, -8, -8, 0, 0], y: [0, 0, -2, -2, 0, 0] })} o={[152, 196]}>
+        <BanhChung x={152} y={190} s={0.85} rot={8} />
+      </M>
+      <M a={track([0, 0.15, 0.4, 0.6, 0.85, 1], { r: [0, 0, 30, 30, 0, 0] })} o={[144, 188]}>
+        <DongLeaf x={144} y={188} s={0.75} rot={-40} />
+      </M>
       {/* mortar, pestle and the round white cakes */}
       <Path d="M236,226 L240,194 L280,194 L284,226 Z" fill={WOOD} />
       <Ellipse cx={260} cy={194} rx={20} ry={5} fill={WOOD_DARK} />
-      <Ellipse cx={260} cy={194} rx={15} ry={3.4} fill="#FBF7EE" />
-      <Path d="M262,192 L292,128" stroke="#A8784A" strokeWidth={6} strokeLinecap="round" />
-      <Path d="M266,170 q8,-6 6,-14" stroke={c.p.ink} strokeWidth={1.2} fill="none" opacity={0.3} strokeLinecap="round" />
-      <BanhGiay x={306} y={226} s={1} />
-      <BanhGiay x={322} y={214} s={0.75} />
+      <M a={track([0, 0.2, 0.25, 0.3, 0.65, 0.7, 0.75, 1], { sy: [1, 1, 0.8, 1, 1, 0.8, 1, 1] })} o={[260, 196]}>
+        <Ellipse cx={260} cy={194} rx={15} ry={3.4} fill="#FBF7EE" />
+      </M>
+      {/* The pestle lifts and thumps down into the rice: two strokes per loop. */}
+      <M a={track([0, 0.12, 0.22, 0.57, 0.67, 1], { x: [0, 4.6, 0, 4.6, 0, 0], y: [0, -10, 0, -10, 0, 0] })}>
+        <Path d="M262,192 L292,128" stroke="#A8784A" strokeWidth={6} strokeLinecap="round" />
+      </M>
+      <M a={track([0, 0.2, 0.25, 0.45, 0.65, 0.7, 0.9, 1], { o: [0.2, 0.2, 1, 0.2, 0.2, 1, 0.2, 0.2], x: [0, 0, 0, 3, 0, 0, 3, 0] })}>
+        <Path d="M266,170 q8,-6 6,-14" stroke={c.p.ink} strokeWidth={1.2} fill="none" opacity={0.3} strokeLinecap="round" />
+      </M>
+      <M a={track([0, 0.22, 0.27, 0.32, 0.67, 0.72, 0.77, 1], { y: [0, 0, -2, 0, 0, -2, 0, 0] })} o={[306, 226]}>
+        <BanhGiay x={306} y={226} s={1} />
+        <BanhGiay x={322} y={214} s={0.75} />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -474,12 +548,22 @@ const pages = [
       <Tray x={182} y={142} w={60} />
       <BanhChung x={168} y={120} s={0.95} />
       <BanhGiay x={198} y={134} s={0.9} />
-      <Incense x={244} y={128} s={0.8} />
+      <Incense x={244} y={128} s={0.8} smoke={both(bob(3, 1), sway(6, 1), flicker(0.5, 1))} />
       <Rect x={109} y={128} width={4} height={14} fill="#F6E7CB" />
-      <Path d="M111,128 q-2,-4 0,-7 q2,3 0,7 Z" fill="#FFB24A" />
-      <Lang x={78} y={222} s={1.05} pose="out" />
-      <King x={286} y={222} s={1.1} pose="hold" flip />
-      <PeachBranch x={370} y={110} s={0.7} flip />
+      <M a={flameDance} o={[111, 128]}>
+        <Path d="M111,128 q-2,-4 0,-7 q2,3 0,7 Z" fill="#FFB24A" />
+      </M>
+      {/* Lang Liêu presents his simple cakes with a humble bow. */}
+      <M a={track([0, 0.15, 0.35, 0.6, 0.8, 1], { r: [0, 0, 7, 7, 0, 0] })} o={[78, 222]}>
+        <Lang x={78} y={222} s={1.05} pose="out" />
+      </M>
+      {/* The king leans in to look, then nods with a smile. */}
+      <M a={track([0, 0.3, 0.5, 0.62, 0.74, 0.86, 1], { r: [0, 0, -5, -2, -5, 0, 0] })} o={[286, 222]}>
+        <King x={286} y={222} s={1.1} pose="hold" flip />
+      </M>
+      <M a={sway(2, 1)} o={[370, 110]}>
+        <PeachBranch x={370} y={110} s={0.7} flip />
+      </M>
       <Finish c={c} vignette={0.34} />
     </G>
   ),
@@ -492,8 +576,10 @@ const pages = [
       {[40, 320].map((px, i) => (
         <G key={px}>
           <Path d={`M${px},164 L${px},40`} stroke={WOOD_DARK} strokeWidth={2.4} />
-          <Path d={`M${px},42 Q${px + (i ? -24 : 24)},50 ${px + (i ? -30 : 30)},64 L${px},70 Z`} fill={LACQUER} />
-          <Circle cx={px + (i ? -10 : 10)} cy={56} r={3} fill={GOLD} />
+          <M a={sway(i ? -5 : 5, 2, i * 0.25)} o={[px, 42]}>
+            <Path d={`M${px},42 Q${px + (i ? -24 : 24)},50 ${px + (i ? -30 : 30)},64 L${px},70 Z`} fill={LACQUER} />
+            <Circle cx={px + (i ? -10 : 10)} cy={56} r={3} fill={GOLD} />
+          </M>
         </G>
       ))}
       <PeachBranch x={-6} y={30} s={0.8} />
@@ -504,20 +590,34 @@ const pages = [
       <Rect x={164} y={142} width={32} height={10} fill={LACQUER} />
       <BanhChung x={172} y={132} s={0.5} />
       <BanhGiay x={188} y={140} s={0.5} />
-      <G transform="rotate(12 84 216)">
-        <Figure x={84} y={216} s={0.88} top={PRINCES[0]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" />
-      </G>
-      <G transform="rotate(11 116 214)">
-        <Figure x={116} y={214} s={0.88} top={PRINCES[1]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" />
-      </G>
-      <G transform="rotate(-11 250 214)">
-        <Figure x={250} y={214} s={0.88} top={PRINCES[2]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
-      </G>
-      <G transform="rotate(-12 282 216)">
-        <Figure x={282} y={216} s={0.88} top={PRINCES[3]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
-      </G>
-      <Lang x={164} y={220} s={1.08} />
-      <King x={198} y={220} s={1.22} pose="out" flip />
+      {/* The princes bow a little deeper, one after another. */}
+      <M a={track([0, 0.1, 0.3, 0.6, 0.8, 1], { r: [0, 0, 6, 6, 0, 0] })} o={[84, 216]}>
+        <G transform="rotate(12 84 216)">
+          <Figure x={84} y={216} s={0.88} top={PRINCES[0]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" />
+        </G>
+      </M>
+      <M a={track([0, 0.15, 0.35, 0.65, 0.85, 1], { r: [0, 0, 6, 6, 0, 0] })} o={[116, 214]}>
+        <G transform="rotate(11 116 214)">
+          <Figure x={116} y={214} s={0.88} top={PRINCES[1]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" />
+        </G>
+      </M>
+      <M a={track([0, 0.15, 0.35, 0.65, 0.85, 1], { r: [0, 0, -6, -6, 0, 0] })} o={[250, 214]}>
+        <G transform="rotate(-11 250 214)">
+          <Figure x={250} y={214} s={0.88} top={PRINCES[2]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
+        </G>
+      </M>
+      <M a={track([0, 0.1, 0.3, 0.6, 0.8, 1], { r: [0, 0, -6, -6, 0, 0] })} o={[282, 216]}>
+        <G transform="rotate(-12 282 216)">
+          <Figure x={282} y={216} s={0.88} top={PRINCES[3]} bottom="#3A2A2A" hairStyle="topknot" pose="hold" flip />
+        </G>
+      </M>
+      {/* The moved king leans in, hands on Lang Liêu's shoulders; Lang Liêu stands tall and proud. */}
+      <M a={track([0, 0.2, 0.45, 0.75, 1], { y: [0, 0, -1.5, -1.5, 0] })} o={[164, 220]}>
+        <Lang x={164} y={220} s={1.08} />
+      </M>
+      <M a={track([0, 0.2, 0.45, 0.75, 1], { r: [0, 0, -3, -3, 0], y: [0, 0, -1.5, -1.5, 0] })} o={[198, 220]}>
+        <King x={198} y={220} s={1.22} pose="out" flip />
+      </M>
       <Finish c={c} vignette={0.24} />
     </G>
   ),
@@ -539,26 +639,54 @@ const pages = [
         <Blossom key={i} x={bx} y={by} r={r} />
       ))}
       {/* hearth: stones, logs, flames, big pot of cakes */}
-      <Path d="M148,124 q-6,-10 0,-20 q6,-10 0,-20 M212,124 q6,-10 0,-20" stroke="#E8D4B0" strokeWidth={1.6} fill="none" opacity={0.4} strokeLinecap="round" />
+      <M a={both(bob(4, 1), flicker(0.4, 1))} o={[180, 124]}>
+        <Path d="M148,124 q-6,-10 0,-20 q6,-10 0,-20 M212,124 q6,-10 0,-20" stroke="#E8D4B0" strokeWidth={1.6} fill="none" opacity={0.4} strokeLinecap="round" />
+      </M>
       <Path d="M146,134 L214,134 L208,184 Q180,190 152,184 Z" fill="#2A1E18" />
       <Rect x={142} y={130} width={76} height={6} rx={3} fill="#4A3A30" />
-      <BanhChung x={166} y={124} s={0.42} />
-      <BanhChung x={184} y={122} s={0.42} rot={6} />
-      <BanhChung x={200} y={125} s={0.42} rot={-4} />
-      <Path d="M150,206 Q160,182 172,206 Z M168,208 Q182,174 196,208 Z M190,206 Q202,184 212,206 Z" fill="#F07A2E" />
-      <Path d="M172,208 Q182,188 192,208 Z" fill="#FFD25A" />
+      {/* the cakes bob gently in the simmering pot */}
+      <M a={bob(1.2, 2)}>
+        <BanhChung x={166} y={124} s={0.42} />
+      </M>
+      <M a={bob(1.2, 2, 0.3)}>
+        <BanhChung x={184} y={122} s={0.42} rot={6} />
+        <BanhChung x={200} y={125} s={0.42} rot={-4} />
+      </M>
+      {/* the hearth fire dances */}
+      <M a={flameDance} o={[181, 207]}>
+        <Path d="M150,206 Q160,182 172,206 Z M168,208 Q182,174 196,208 Z M190,206 Q202,184 212,206 Z" fill="#F07A2E" />
+      </M>
+      <M a={delay(flameDance, 0.13)} o={[182, 208]}>
+        <Path d="M172,208 Q182,188 192,208 Z" fill="#FFD25A" />
+      </M>
       <Rect x={146} y={204} width={70} height={6} rx={3} fill="#5A3420" transform="rotate(-6 180 207)" />
       {[[146, 206], [214, 206], [180, 212]].map(([sx, sy], i) => (
         <Ellipse key={i} cx={sx} cy={sy} rx={9} ry={6} fill="#6A5A50" />
       ))}
       {/* the family */}
-      <Figure x={84} y={218} s={1.05} top="#C8463E" bottom="#5A2A22" hairStyle="long" sitting pose="hold" />
-      <BanhChung x={98} y={196} s={0.65} />
-      <Figure x={122} y={222} s={0.72} top="#E9B44C" bottom="#5A3A2A" hairStyle="bob" sitting pose="hold" />
-      <DongLeaf x={124} y={208} s={0.6} rot={-20} />
-      <Figure x={238} y={222} s={0.72} top="#5E8A6A" bottom="#3A2A22" hairStyle="short" sitting pose="out" flip />
-      <Figure x={278} y={218} s={1.08} top="#4E6A8A" bottom="#2A2A30" hairStyle="short" sitting pose="hold" flip />
-      <BanhChung x={262} y={198} s={0.62} />
+      {/* Mother turns the cake she is wrapping; the little girl waves her dong leaf. */}
+      <M a={sway(2, 1)} o={[84, 218]}>
+        <Figure x={84} y={218} s={1.05} top="#C8463E" bottom="#5A2A22" hairStyle="long" sitting pose="hold" />
+      </M>
+      <M a={track([0, 0.2, 0.4, 0.6, 0.8, 1], { r: [0, 0, -10, -10, 0, 0] })} o={[98, 200]}>
+        <BanhChung x={98} y={196} s={0.65} />
+      </M>
+      <M a={bob(1.5, 2)} o={[122, 222]}>
+        <Figure x={122} y={222} s={0.72} top="#E9B44C" bottom="#5A3A2A" hairStyle="bob" sitting pose="hold" />
+      </M>
+      <M a={sway(14, 2)} o={[124, 208]}>
+        <DongLeaf x={124} y={208} s={0.6} rot={-20} />
+      </M>
+      {/* The little boy reaches toward the warm fire; father ties his cake. */}
+      <M a={track([0, 0.25, 0.45, 0.7, 0.9, 1], { x: [0, 0, -3, -3, 0, 0], r: [0, 0, -4, -4, 0, 0] })} o={[238, 222]}>
+        <Figure x={238} y={222} s={0.72} top="#5E8A6A" bottom="#3A2A22" hairStyle="short" sitting pose="out" flip />
+      </M>
+      <M a={sway(-2, 1, 0.25)} o={[278, 218]}>
+        <Figure x={278} y={218} s={1.08} top="#4E6A8A" bottom="#2A2A30" hairStyle="short" sitting pose="hold" flip />
+      </M>
+      <M a={track([0, 0.4, 0.6, 0.8, 1], { r: [0, 0, 8, 8, 0] })} o={[262, 202]}>
+        <BanhChung x={262} y={198} s={0.62} />
+      </M>
       <DongLeaf x={40} y={228} s={1.1} rot={-12} />
       <DongLeaf x={44} y={234} s={1} rot={14} />
       <BanhChung x={318} y={220} s={0.6} />
